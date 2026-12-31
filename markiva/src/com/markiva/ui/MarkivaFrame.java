@@ -519,28 +519,33 @@ public class MarkivaFrame extends JFrame {
         hero.setBorder(Theme.cardBorder());
         hero.setAlignmentX(Component.LEFT_ALIGNMENT);
 
-        JLabel welcome = new JLabel("Welcome back, " + p.getLearnerName() + "!");
+        JLabel welcome = new JLabel("Markiva — Explore Heritage Bookmarks • Works Offline");
         welcome.setFont(Theme.FONT_TITLE);
         welcome.setForeground(Color.BLACK);
 
-        JLabel sub = new JLabel(p.getLearningClass().getDisplayName() + "  •  " + p.getLearningClass().getFocusNote());
+        JLabel sub = new JLabel(p.getLearnerName() + "  •  " + p.getLearningClass().getDisplayName());
         sub.setFont(Theme.FONT_BODY);
         sub.setForeground(Theme.TEXT_MUTED);
 
         JPanel quickRow = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 0));
         quickRow.setOpaque(false);
-        JButton goSearch = Theme.primaryButton("Open Search Page");
-        goSearch.addActionListener(e -> showExploreView(false));
-        JButton goTextbook = Theme.secondaryButton("Textbook Helper");
-        goTextbook.addActionListener(e -> showTextbookView());
-        JButton goBookmarks = Theme.secondaryButton("My Bookmarks");
+        JButton scanBtn = Theme.primaryButton("Scan Heritage Bookmark");
+        scanBtn.addActionListener(e -> JOptionPane.showMessageDialog(
+                this,
+                "Scan any physical bookmark to uncover its history and origin (works offline with saved cards).\nOpen any lesson from Search or Bookmarks to view its visual cards!",
+                "Scan Heritage Bookmark",
+                JOptionPane.INFORMATION_MESSAGE
+        ));
+        JButton go60sQuiz = Theme.secondaryButton("60s Quiz (+20 XP)");
+        go60sQuiz.addActionListener(e -> startQuiz(null));
+        JButton goHistoryNotes = Theme.secondaryButton("History Notes");
+        goHistoryNotes.addActionListener(e -> showTextbookView());
+        JButton goBookmarks = Theme.secondaryButton("Bookmarks");
         goBookmarks.addActionListener(e -> showExploreView(true));
-        JButton goAccount = Theme.secondaryButton("User Account");
-        goAccount.addActionListener(e -> showProgressView());
-        quickRow.add(goSearch);
-        quickRow.add(goTextbook);
+        quickRow.add(scanBtn);
+        quickRow.add(go60sQuiz);
+        quickRow.add(goHistoryNotes);
         quickRow.add(goBookmarks);
-        quickRow.add(goAccount);
 
         hero.add(welcome);
         hero.add(Box.createVerticalStrut(6));

@@ -30,6 +30,42 @@ const CATEGORIES = [
 
 const LESSONS = [
   {
+    id: "silk-road-bookmark",
+    title: "The Ancient Silk Road Bookmark",
+    subtitle: "Ornate Patterns, Traditional Dyes, and Centuries of Travel and Trade",
+    region: "Asia",
+    category: "Crafts & Textiles",
+    recommendedClass: "MIDDLE",
+    schoolSubject: "History & Civics",
+    schoolTopic: "Ancient Trade Routes & Cultural Exchange",
+    textbookChapter: "History Ch. 4: The Silk Road & Ancient Trade Networks",
+    textbookExplanation: "In your History textbook, the Silk Road was a network of land and sea routes linking East Asia, India, Persia, and the Mediterranean. Traders carried silk, spices, paper, and ideas—and left shared art patterns across continents.",
+    examTakeaways: ["Silk Road connected Asia, the Middle East, and Europe.", "Trade spread both goods and cultural traditions."],
+    flashcards: [
+      { front: "Silk Road", back: "Ancient trade network linking China, Central Asia, India, Persia, and Europe." },
+      { front: "Natural Dyes", back: "Colors made from plants, roots, and minerals used in traditional woven textiles." }
+    ],
+    era: "2nd Century BCE – 15th Century CE",
+    origin: "Xi'an to Samarkand & Mediterranean",
+    minutes: 5,
+    summary: "Explore ornate patterns, traditional dyes, and centuries of travel and trade along the Silk Road.",
+    sections: [
+      {
+        heading: "A Road of Ideas and Art",
+        body: "The Silk Road was not one single road. It was a web of caravan trails and oasis cities where merchants, scholars, and artists met and shared textiles, stories, and designs."
+      },
+      {
+        heading: "Traditional Dyes and Patterns",
+        body: "Weavers used natural plant and mineral dyes—like indigo, madder root, and walnut—to create lasting geometric and floral motifs on silk and paper bookmarks."
+      }
+    ],
+    keyFacts: [
+      "Connected East Asia with the Mediterranean for over 1,500 years.",
+      "Carried silk, paper-making, spices, and artistic motifs.",
+      "Saved offline for quick 5-minute reading."
+    ]
+  },
+  {
     id: "indus-stepwells",
     title: "Stepwells of Western India",
     subtitle: "Rani ki Vav and the Sacred Geometry of Water",
@@ -490,7 +526,6 @@ function loadState() {
 
 function saveState() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  document.getElementById("headerXpPill").textContent = `${state.totalXp} XP`;
 }
 
 function getRankTitle(xp) {
@@ -589,7 +624,7 @@ function init() {
 function updateOfflineBadge() {
   const pill = document.getElementById("offlinePill");
   if (!pill) return;
-  pill.textContent = navigator.onLine ? "Offline Ready" : "Offline Mode";
+  pill.textContent = "✓ Offline";
 }
 
 function registerOfflineWorker() {
@@ -641,6 +676,10 @@ function render() {
     renderLessonList(main, false);
   } else if (activeTab === "bookmarks") {
     renderLessonList(main, true);
+  } else if (activeTab === "scan") {
+    renderScanBookmarkPage(main);
+  } else if (activeTab === "myth") {
+    renderMythOrFact(main);
   } else if (activeTab === "textbook") {
     renderTextbookHelper(main);
   } else if (activeTab === "quiz") {
@@ -650,60 +689,201 @@ function render() {
   }
 }
 
+function getScanIllustrationSvg() {
+  return `
+    <svg viewBox="0 0 110 115" width="100%" height="108" role="img" aria-label="Phone scanning a heritage bookmark">
+      <path d="M8,18 Q35,10 52,22 L52,98 Q30,90 8,98 Z" fill="#fff" stroke="#111" stroke-width="1.5"/>
+      <path d="M52,22 Q76,10 102,18 L102,98 Q78,90 52,98 Z" fill="#fff" stroke="#111" stroke-width="1.5"/>
+      <rect x="34" y="14" width="42" height="84" rx="7" fill="#fff" stroke="#111" stroke-width="2"/>
+      <rect x="39" y="24" width="32" height="60" rx="3" fill="#f2f2f2" stroke="#111" stroke-width="1"/>
+      <rect x="48" y="30" width="14" height="44" rx="2" fill="#111"/>
+      <polygon points="55,36 59,46 55,56 51,46" fill="#fff"/>
+      <circle cx="55" cy="91" r="3" fill="#111"/>
+      <line x1="22" y1="12" x2="28" y2="18" stroke="#111" stroke-width="1.5"/>
+      <line x1="16" y1="22" x2="24" y2="24" stroke="#111" stroke-width="1.5"/>
+    </svg>`;
+}
+
+function getSilkRoadBookmarkSvg() {
+  return `
+    <svg viewBox="0 0 96 112" width="100%" height="102" role="img" aria-label="Ancient Silk Road Bookmark">
+      <path d="M62,10 Q76,10 72,26" fill="none" stroke="#111" stroke-width="1.5"/>
+      <line x1="72" y1="26" x2="68" y2="42" stroke="#111" stroke-width="1.5"/>
+      <line x1="72" y1="26" x2="75" y2="42" stroke="#111" stroke-width="1.5"/>
+      <rect x="28" y="14" width="36" height="86" rx="4" fill="#fff" stroke="#111" stroke-width="1.8"/>
+      <rect x="32" y="18" width="28" height="78" fill="#f2f2f2" stroke="#111" stroke-width="1"/>
+      <polygon points="46,26 54,42 46,58 38,42" fill="#111"/>
+      <circle cx="46" cy="42" r="4" fill="#fff"/>
+      <polygon points="46,62 54,76 46,90 38,76" fill="#fff" stroke="#111" stroke-width="1.5"/>
+      <circle cx="46" cy="76" r="3" fill="#111"/>
+    </svg>`;
+}
+
 function renderHomePage(container) {
-  const activeClassInfo = CLASS_META[state.learningClass] || CLASS_META.MIDDLE;
-  const hero = document.createElement("div");
-  hero.className = "lesson-card";
-  hero.innerHTML = `
-    <h2 class="section-heading" style="margin-bottom:4px;">Welcome, ${state.learnerName}!</h2>
-    <p class="lesson-meta">${activeClassInfo.label} • ${activeClassInfo.note}</p>
-    <div class="btn-row" style="margin-top:10px;">
-      <button class="btn btn-primary" id="homeSearchBtn">Search Topics</button>
-      <button class="btn btn-secondary" id="homeTextbookBtn">Textbook Helper</button>
-      <button class="btn btn-secondary" id="homeBookmarksBtn">Bookmarks (${state.bookmarked.length})</button>
-      <button class="btn btn-secondary" id="homeAccountBtn">User Account</button>
+  const scanCard = document.createElement("section");
+  scanCard.className = "ref-card";
+  scanCard.innerHTML = `
+    <div class="ref-card-header">
+      <h2 class="ref-card-title">Scan Heritage Bookmark</h2>
+    </div>
+    <div class="scan-grid">
+      <div class="scan-art-box">${getScanIllustrationSvg()}</div>
+      <div>
+        <p class="ref-body-text">Scan any physical bookmark to uncover its history and origin</p>
+        <button class="btn btn-primary" id="homeScanBtn" style="width:100%;">📷 Scan Bookmark</button>
+        <p class="ref-note-small">Works offline with saved cards</p>
+      </div>
     </div>
   `;
-  hero.querySelector("#homeSearchBtn").addEventListener("click", () => { activeTab = "search"; render(); });
-  hero.querySelector("#homeTextbookBtn").addEventListener("click", () => { activeTab = "textbook"; render(); });
-  hero.querySelector("#homeBookmarksBtn").addEventListener("click", () => { activeTab = "bookmarks"; render(); });
-  hero.querySelector("#homeAccountBtn").addEventListener("click", () => { activeTab = "account"; render(); });
-  container.appendChild(hero);
+  scanCard.querySelector("#homeScanBtn").addEventListener("click", () => {
+    activeTab = "scan";
+    render();
+  });
+  container.appendChild(scanCard);
 
-  const stats = document.createElement("div");
-  stats.className = "stats-grid";
-  stats.innerHTML = `
-    <div class="stat-box"><div class="stat-val">${state.completed.length}/${LESSONS.length}</div><div class="stat-lbl">Completed</div></div>
-    <div class="stat-box"><div class="stat-val">${state.bookmarked.length}</div><div class="stat-lbl">Bookmarks</div></div>
-    <div class="stat-box"><div class="stat-val">${state.totalXp}</div><div class="stat-lbl">Total XP</div></div>
-  `;
-  container.appendChild(stats);
-
-  const recHeading = document.createElement("h3");
-  recHeading.className = "section-heading";
-  recHeading.textContent = `Recommended for ${activeClassInfo.label}`;
-  container.appendChild(recHeading);
-
-  const recLessons = LESSONS.filter((l) => l.recommendedClass === state.learningClass);
-  recLessons.forEach((lesson) => {
-    const card = document.createElement("article");
-    card.className = "lesson-card";
-    card.innerHTML = `
-      <div class="card-thumb">${getTopicPictureSvg(lesson, 0)}</div>
-      <div class="badge-row">
-        <span class="badge badge-subject">${lesson.schoolSubject}</span>
-        <span class="badge badge-region">${lesson.textbookChapter}</span>
+  const featuredLesson = LESSONS.find((l) => l.id === "silk-road-bookmark") || LESSONS[0];
+  const featCard = document.createElement("section");
+  featCard.className = "ref-card";
+  featCard.style.cursor = "pointer";
+  featCard.innerHTML = `
+    <div class="ref-card-header">
+      <h2 class="ref-card-title">Featured Bookmark of the Day</h2>
+      <span class="ref-pill">★ Pick of the Week</span>
+    </div>
+    <div class="featured-grid">
+      <div class="featured-art-box">${getSilkRoadBookmarkSvg()}</div>
+      <div>
+        <h3 class="lesson-title">${featuredLesson.title}</h3>
+        <p class="ref-body-text" style="margin-bottom:6px;">${featuredLesson.summary}</p>
+        <div class="meta-inline">
+          <span>✓ Saved Offline</span>
+          <span>◷ ${featuredLesson.minutes} min read</span>
+        </div>
       </div>
-      <h4 class="lesson-title">${lesson.title}</h4>
-      <p class="lesson-summary">${lesson.summary}</p>
-      <button class="btn btn-primary open-home-btn">Open Lesson</button>
+    </div>
+  `;
+  featCard.addEventListener("click", () => {
+    activeLessonId = featuredLesson.id;
+    render();
+  });
+  container.appendChild(featCard);
+
+  const actCard = document.createElement("section");
+  actCard.className = "ref-card";
+  actCard.innerHTML = `
+    <div class="ref-card-header" style="margin-bottom:4px;">
+      <h2 class="ref-card-title">Activities &amp; Quizzes</h2>
+    </div>
+    <p class="ref-body-text" style="margin-bottom:8px;">Test your knowledge and earn badges</p>
+    <div class="activity-chips">
+      <button class="activity-chip" id="act60sQuiz">⚡ 60s Quiz</button>
+      <button class="activity-chip" id="actHistoryNotes">💬 History Notes</button>
+      <button class="activity-chip" id="actMythFact">✓ Myth or Fact</button>
+    </div>
+    <div class="xp-banner-bar">✦ Earn <strong>+20 XP</strong> for completing today's challenge</div>
+  `;
+  actCard.querySelector("#act60sQuiz").addEventListener("click", () => {
+    activeTab = "quiz";
+    startQuiz(null);
+  });
+  actCard.querySelector("#actHistoryNotes").addEventListener("click", () => {
+    activeTab = "textbook";
+    render();
+  });
+  actCard.querySelector("#actMythFact").addEventListener("click", () => {
+    activeTab = "myth";
+    render();
+  });
+  container.appendChild(actCard);
+}
+
+function renderScanBookmarkPage(container) {
+  const card = document.createElement("div");
+  card.className = "ref-card";
+  card.innerHTML = `
+    <div class="btn-row" style="margin-bottom:10px;">
+      <button class="btn btn-secondary" id="scanBackBtn">← Home</button>
+    </div>
+    <h2 class="section-heading">Scan Heritage Bookmark</h2>
+    <p class="ref-body-text">Take a photo of your physical bookmark or tap a saved heritage card below to uncover its history offline.</p>
+    <input type="file" accept="image/*" capture="environment" id="cameraInput" class="search-input" style="margin-bottom:12px;" />
+    <div id="scanPreview" class="ref-note-small"></div>
+  `;
+  card.querySelector("#scanBackBtn").addEventListener("click", () => {
+    activeTab = "home";
+    render();
+  });
+  card.querySelector("#cameraInput").addEventListener("change", (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (file) {
+      card.querySelector("#scanPreview").textContent = `Captured "${file.name}". Select matching bookmark card below to open its offline story:`;
+    }
+  });
+  container.appendChild(card);
+
+  LESSONS.forEach((lesson) => {
+    const item = document.createElement("div");
+    item.className = "lesson-card";
+    item.innerHTML = `
+      <h3 class="lesson-title">${lesson.title}</h3>
+      <p class="lesson-meta">${lesson.origin} • ${lesson.textbookChapter}</p>
+      <button class="btn btn-primary open-scan-btn">Uncover History &amp; Origin</button>
     `;
-    card.querySelector(".open-home-btn").addEventListener("click", () => {
+    item.querySelector(".open-scan-btn").addEventListener("click", () => {
       activeLessonId = lesson.id;
       render();
     });
-    container.appendChild(card);
+    container.appendChild(item);
   });
+}
+
+function renderMythOrFact(container) {
+  const items = [
+    { statement: "Inca quipus used knots in groups of 10 to count hundreds, tens, and ones.", isFact: true, note: "Fact! Quipus used a base-10 place value system." },
+    { statement: "In Japanese Kintsugi, broken bowls are thrown away and replaced with plastic.", isFact: false, note: "Myth! Kintsugi repairs broken pottery with tree sap and gold." },
+    { statement: "The Alhambra palace in Spain shows all 17 wallpaper symmetry groups.", isFact: true, note: "Fact! Its geometric tiles use rotations and mirror flips with zero gaps." }
+  ];
+  let idx = 0;
+
+  const box = document.createElement("div");
+  box.className = "quiz-card";
+  const draw = () => {
+    const cur = items[idx];
+    box.innerHTML = `
+      <div class="btn-row" style="margin-bottom:10px;">
+        <button class="btn btn-secondary" id="mfBackBtn">← Home</button>
+      </div>
+      <h2 class="section-heading">Myth or Fact Challenge</h2>
+      <p class="lesson-title" style="margin:10px 0 14px;">"${cur.statement}"</p>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="mfFactBtn">✓ Fact</button>
+        <button class="btn btn-secondary" id="mfMythBtn">✕ Myth</button>
+      </div>
+      <div id="mfFeedback" style="margin-top:12px;"></div>
+    `;
+    box.querySelector("#mfBackBtn").addEventListener("click", () => { activeTab = "home"; render(); });
+    const answer = (choice) => {
+      const ok = choice === cur.isFact;
+      if (ok) {
+        state.totalXp += 20;
+        saveState();
+      }
+      box.querySelector("#mfFeedback").innerHTML = `
+        <div class="feedback-banner feedback-ok">
+          <strong>${ok ? "Correct! +20 XP" : "Good try!"}</strong> ${cur.note}
+          <div style="margin-top:8px;"><button class="btn btn-primary" id="mfNextBtn">${idx < items.length - 1 ? "Next Card →" : "Back to Home"}</button></div>
+        </div>
+      `;
+      box.querySelector("#mfNextBtn").addEventListener("click", () => {
+        if (idx < items.length - 1) { idx++; draw(); }
+        else { activeTab = "home"; render(); }
+      });
+    };
+    box.querySelector("#mfFactBtn").addEventListener("click", () => answer(true));
+    box.querySelector("#mfMythBtn").addEventListener("click", () => answer(false));
+  };
+  draw();
+  container.appendChild(box);
 }
 
 let textbookQuery = "";

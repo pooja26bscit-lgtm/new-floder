@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Markiva — Culture &amp; Heritage Learning</title>
+  <title>Markiva — Explore Heritage Bookmarks</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <section id="loginScreen" class="login-screen">
     <div class="login-card">
-      <h1 class="brand-title" style="color: var(--terracotta);">MARKIVA</h1>
+      <h1 class="brand-title">Markiva 🔖</h1>
       <h2 class="login-heading">Sign in to Culture &amp; Heritage</h2>
-      <p class="login-sub">User login is required to access lessons and quizzes.</p>
+      <p class="login-sub">User login is required to access lessons, bookmarks, and quizzes.</p>
       <form id="loginForm" novalidate>
         <label class="field-label" for="loginName">Full Name *</label>
         <input type="text" id="loginName" class="search-input" placeholder="Enter your full name" required />
@@ -42,21 +42,20 @@
     <header class="top-bar">
       <div class="brand-row">
         <div>
-          <h1 class="brand-title">MARKIVA</h1>
-          <p class="brand-sub">Culture &amp; Heritage Learning</p>
+          <h1 class="brand-title-header">Markiva <span class="brand-bookmark-icon" aria-hidden="true">▯</span></h1>
+          <p class="brand-sub">Explore Heritage Bookmarks • Works Offline</p>
         </div>
         <div class="header-pills">
-          <span class="offline-pill" id="offlinePill">Offline Ready</span>
-          <div class="xp-pill" id="headerXpPill">0 XP</div>
+          <span class="offline-pill" id="offlinePill">✓ Offline</span>
         </div>
       </div>
 
-      <div id="filterControls" class="filter-controls">
+      <div id="filterControls" class="filter-controls hidden">
         <input
           type="search"
           id="searchInput"
           class="search-input"
-          placeholder="Search lessons, regions, origins..."
+          placeholder="Search lessons, textbook chapters, origins..."
           aria-label="Search heritage lessons"
         />
         <div class="select-row">
@@ -66,7 +65,7 @@
         <select id="subjectSelect" aria-label="Filter by school subject"></select>
         <label class="class-toggle">
           <input type="checkbox" id="myClassOnlyToggle" />
-          <span>Show lessons tailored for my class only</span>
+          <span>Show lessons for my class only</span>
         </label>
       </div>
     </header>
@@ -79,22 +78,22 @@
       <button class="nav-btn active" data-tab="home" id="navHome">
         <span class="nav-icon">⌂</span>
         <span>Home</span>
+        <span class="nav-dot"></span>
       </button>
       <button class="nav-btn" data-tab="search" id="navSearch">
         <span class="nav-icon">⌕</span>
         <span>Search</span>
-      </button>
-      <button class="nav-btn" data-tab="quiz" id="navQuiz">
-        <span class="nav-icon">✓</span>
-        <span>Quiz</span>
+        <span class="nav-dot"></span>
       </button>
       <button class="nav-btn" data-tab="bookmarks" id="navBookmarks">
-        <span class="nav-icon">★</span>
+        <span class="nav-icon">🔖</span>
         <span>Bookmarks</span>
+        <span class="nav-dot"></span>
       </button>
       <button class="nav-btn" data-tab="account" id="navAccount">
-        <span class="nav-icon">●</span>
+        <span class="nav-icon">○</span>
         <span>Account</span>
+        <span class="nav-dot"></span>
       </button>
     </nav>
   </div>
