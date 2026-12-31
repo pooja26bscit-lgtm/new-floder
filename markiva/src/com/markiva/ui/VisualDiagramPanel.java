@@ -50,9 +50,12 @@ public class VisualDiagramPanel extends JPanel {
         } else if (pictureIndex == 1) {
             g2.drawString("FIG 2: HOW IT WORKS", 12, 20);
             drawProcessPicture(g2, w, h);
-        } else {
+        } else if (pictureIndex == 2) {
             g2.drawString("FIG 3: TEXTBOOK CONCEPT", 12, 20);
             drawTextbookPicture(g2, w, h);
+        } else {
+            g2.drawString("FIG 4: CULTURAL DETAIL", 12, 20);
+            drawDetailPicture(g2, w, h);
         }
         g2.dispose();
     }
@@ -173,5 +176,19 @@ public class VisualDiagramPanel extends JPanel {
         g2.drawString("Textbook Link:", 26, 123);
         String ch = lesson.getTextbookChapter();
         g2.drawString(ch.length() > 36 ? ch.substring(0, 36) + "..." : ch, 26, 140);
+    }
+
+    private void drawDetailPicture(Graphics2D g2, int w, int h) {
+        g2.setColor(Theme.PARCHMENT_BG);
+        g2.fillRoundRect(16, 36, w - 32, h - 52, 10, 10);
+        g2.setColor(Color.BLACK);
+        g2.drawRoundRect(16, 36, w - 32, h - 52, 10, 10);
+        int cx = w / 2;
+        int cy = 92;
+        g2.drawOval(cx - 26, cy - 26, 52, 52);
+        g2.drawLine(cx - 26, cy, cx + 26, cy);
+        g2.drawLine(cx, cy - 26, cx, cy + 26);
+        g2.setFont(Theme.FONT_SMALL);
+        g2.drawString("Era: " + lesson.getEra(), 24, h - 22);
     }
 }
