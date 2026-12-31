@@ -798,6 +798,34 @@ function renderHomePage(container) {
     render();
   });
   container.appendChild(actCard);
+
+  // 4. Visual Heritage Gallery Strip on Home
+  const galleryCard = document.createElement("section");
+  galleryCard.className = "ref-card";
+  galleryCard.innerHTML = `
+    <div class="ref-card-header" style="margin-bottom:4px;">
+      <h2 class="ref-card-title">Visual Heritage Gallery</h2>
+      <span class="ref-pill">${LESSONS.length} Illustrated Topics</span>
+    </div>
+    <p class="ref-body-text" style="margin-bottom:6px;">Tap any picture to explore its story and textbook guide</p>
+    <div class="home-showcase-grid" id="homeShowcaseGrid"></div>
+  `;
+  const grid = galleryCard.querySelector("#homeShowcaseGrid");
+  LESSONS.slice(1, 7).forEach((lesson) => {
+    const tile = document.createElement("button");
+    tile.type = "button";
+    tile.className = "showcase-tile";
+    tile.innerHTML = `
+      ${getTopicPictureSvg(lesson, 0)}
+      <div class="showcase-tile-title">${lesson.title}</div>
+    `;
+    tile.addEventListener("click", () => {
+      activeLessonId = lesson.id;
+      render();
+    });
+    grid.appendChild(tile);
+  });
+  container.appendChild(galleryCard);
 }
 
 function renderScanBookmarkPage(container) {
@@ -1134,12 +1162,22 @@ function getTopicPictureSvg(lesson, index) {
         <text x="232" y="49" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">3. Master</text>
       </svg>`;
   }
+  if (index === 2) {
+    return `
+      <svg viewBox="0 0 280 92" width="100%" height="88" role="img" aria-label="${lesson.schoolTopic}">
+        <rect x="8" y="10" width="264" height="32" rx="6" fill="#000"/>
+        <text x="140" y="30" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">${lesson.schoolSubject}</text>
+        <rect x="8" y="50" width="264" height="32" rx="6" fill="#f4f4f4" stroke="#000"/>
+        <text x="140" y="70" text-anchor="middle" font-size="10" font-weight="700" fill="#000">${lesson.schoolTopic}</text>
+      </svg>`;
+  }
   return `
-    <svg viewBox="0 0 280 92" width="100%" height="88" role="img" aria-label="${lesson.schoolTopic}">
-      <rect x="8" y="10" width="264" height="32" rx="6" fill="#000"/>
-      <text x="140" y="30" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">${lesson.schoolSubject}</text>
-      <rect x="8" y="50" width="264" height="32" rx="6" fill="#f4f4f4" stroke="#000"/>
-      <text x="140" y="70" text-anchor="middle" font-size="10" font-weight="700" fill="#000">${lesson.schoolTopic}</text>
+    <svg viewBox="0 0 280 92" width="100%" height="88" role="img" aria-label="Cultural Detail">
+      <rect x="8" y="8" width="264" height="76" rx="8" fill="#fafafa" stroke="#000"/>
+      <circle cx="52" cy="46" r="22" fill="#fff" stroke="#000" stroke-width="1.5"/>
+      <polygon points="52,28 60,46 52,64 44,46" fill="#000"/>
+      <text x="90" y="38" font-size="10" font-weight="700" fill="#000">${lesson.region} • ${lesson.era.slice(0, 18)}</text>
+      <text x="90" y="56" font-size="9.5" fill="#444">${lesson.origin.slice(0, 30)}</text>
     </svg>`;
 }
 
@@ -1159,6 +1197,10 @@ function buildDiagramSvg(lesson) {
         <div class="picture-card">
           ${getTopicPictureSvg(lesson, 2)}
           <div class="picture-caption">Fig 3: Textbook Concept (${lesson.schoolSubject})</div>
+        </div>
+        <div class="picture-card">
+          ${getTopicPictureSvg(lesson, 3)}
+          <div class="picture-caption">Fig 4: Cultural Detail (${lesson.era})</div>
         </div>
       </div>
     </div>
