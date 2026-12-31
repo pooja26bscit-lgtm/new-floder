@@ -114,6 +114,7 @@ public class MarkivaFrame extends JFrame {
     // Textbook helper
     private JPanel textbookResultsContainer;
     private JTextField textbookQueryField;
+    private JLabel statusFeedbackLabel;
 
     public MarkivaFrame(LearningService service) {
         super("Markiva — Culture & Heritage Digital Learning Platform");
@@ -170,6 +171,16 @@ public class MarkivaFrame extends JFrame {
         contentCards.add(buildProgressCard(), CARD_PROGRESS);
 
         mainShell.add(contentCards, BorderLayout.CENTER);
+        statusFeedbackLabel = new JLabel("Ready — Markiva Offline Learning Platform");
+        statusFeedbackLabel.setFont(Theme.FONT_SMALL);
+        statusFeedbackLabel.setForeground(Theme.TEXT_MUTED);
+        statusFeedbackLabel.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createMatteBorder(1, 0, 0, 0, Theme.BORDER_WARM),
+                BorderFactory.createEmptyBorder(6, 18, 6, 18)
+        ));
+        statusFeedbackLabel.setOpaque(true);
+        statusFeedbackLabel.setBackground(Color.WHITE);
+        mainShell.add(statusFeedbackLabel, BorderLayout.SOUTH);
         appShell.add(mainShell, BorderLayout.CENTER);
 
         rootCards.add(buildLoginScreen(), ROOT_LOGIN);
@@ -809,7 +820,8 @@ public class MarkivaFrame extends JFrame {
 
         JButton bookmarkBtn = Theme.secondaryButton(bookmarked ? "Saved" : "Save");
         bookmarkBtn.addActionListener(e -> {
-            service.toggleBookmark(lesson.getId());
+            boolean nowSaved = service.toggleBookmark(lesson.getId());
+            setStatus(nowSaved ? "Saved '" + lesson.getTitle() + "' to Bookmarks." : "Removed from Bookmarks.");
             refreshLessonList();
         });
 
@@ -852,6 +864,7 @@ public class MarkivaFrame extends JFrame {
         completeBtn.addActionListener(e -> {
             service.markLessonCompleted(lesson.getId());
             refreshSidebarStats();
+            setStatus("Completed '" + lesson.getTitle() + "' (+50 XP)!");
             openLessonReader(lesson);
         });
 
@@ -1487,6 +1500,12 @@ public class MarkivaFrame extends JFrame {
         card.add(Box.createVerticalStrut(4));
         card.add(titleLabel);
         return card;
+    }
+
+    private void setStatus(String message) {
+        if (statusFeedbackLabel != null) {
+            statusFeedbackLabel.setText(message);
+        }
     }
 
     private void refreshSidebarStats() {

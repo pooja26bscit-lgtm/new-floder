@@ -524,6 +524,16 @@ function loadState() {
   return { learnerName: "Heritage Learner", learnerEmail: "", learningClass: "MIDDLE", loggedIn: false, completed: [], bookmarked: [], quizScores: {}, totalXp: 0 };
 }
 
+let toastTimer = null;
+function showToast(message) {
+  const el = document.getElementById("appToast");
+  if (!el) return;
+  el.textContent = message;
+  el.classList.remove("hidden");
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.add("hidden"), 2400);
+}
+
 function saveState() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
 }
@@ -615,6 +625,7 @@ function init() {
     saveState();
     syncAuthGate();
     render();
+    showToast(`Welcome, ${name}!`);
   });
 
   saveState();
@@ -1308,6 +1319,7 @@ function renderLessonReader(container, lessonId) {
       state.totalXp += XP_PER_LESSON;
       saveState();
       render();
+      showToast(`Lesson completed! +${XP_PER_LESSON} XP`);
     }
   });
   card.querySelector("#lessonQuizBtn").addEventListener("click", () => {
@@ -1321,8 +1333,13 @@ function renderLessonReader(container, lessonId) {
 
 function toggleBookmark(lessonId) {
   const idx = state.bookmarked.indexOf(lessonId);
-  if (idx >= 0) state.bookmarked.splice(idx, 1);
-  else state.bookmarked.push(lessonId);
+  if (idx >= 0) {
+    state.bookmarked.splice(idx, 1);
+    showToast("Removed from Bookmarks");
+  } else {
+    state.bookmarked.push(lessonId);
+    showToast("Saved to Bookmarks");
+  }
   saveState();
 }
 
@@ -1471,12 +1488,14 @@ function renderProgress(container) {
       state.learnerName = val;
       saveState();
       render();
+      showToast("Profile name updated!");
     }
   });
   profile.querySelector("#logoutBtn").addEventListener("click", () => {
     state.loggedIn = false;
     saveState();
     syncAuthGate();
+    showToast("Signed out");
   });
   container.appendChild(profile);
 }

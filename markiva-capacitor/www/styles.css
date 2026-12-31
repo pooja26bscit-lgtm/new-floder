@@ -686,6 +686,43 @@ select {
   cursor: pointer;
 }
 
+/* Responsive small-screen adjustments & instant press feedback */
+button {
+  transition: transform 0.08s ease, opacity 0.12s ease;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+.app-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  background: #000000;
+  color: #ffffff;
+  padding: 9px 16px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  z-index: 50;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+  max-width: 90%;
+  text-align: center;
+}
+
+@media (max-width: 400px) {
+  .scan-grid,
+  .featured-grid,
+  .select-row {
+    grid-template-columns: 1fr;
+  }
+  .stats-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
 /* Bottom Navigation matching reference UI */
 .bottom-nav {
   position: fixed;
