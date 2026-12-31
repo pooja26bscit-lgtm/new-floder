@@ -1,40 +1,40 @@
-# <App Name>
+# Markiva — Indian Culture & Heritage Digital Learning Platform
 
-> **Chest No:** `<Chest Number>`  
-> **Platform:** Android (Flutter)  
-> **Latest Release:** `v1.0.0` — `apk/<AppName>.apk`  
-> **Status:** `<Completed / Prototype / In Progress>`
+> **App Name:** `Markiva`  
+> **App ID:** `com.markiva.heritage`  
+> **Chest No:** `248`  
+> **Platform:** Android APK (Capacitor + Gradle) & Java 21 Desktop App (Swing)  
+> **Latest Release:** `v1.0.0` — [`apk/Markiva.apk`](apk/Markiva.apk)  
+> **Status:** `Completed (100% Offline Ready)`
 
 ---
 
 ## Description
 
-<!-- Write a clear, engaging 6–8 line description covering:
-  1. What the app is and the real-world problem it solves.
-  2. Who the target users are.
-  3. Core workflows (what a user can actually do end-to-end).
-  4. What makes the experience smooth, safe, or practical.
-  5. Whether it runs offline/locally or connects to a backend.
-  6. The overall design approach (e.g., accessible Material 3 UI). -->
+**Markiva** is an offline-first digital learning platform built to help students and learners explore **Indian Culture & Heritage** alongside their **school textbook topics** in **easy, clear English**. Designed in a high-contrast **Black & White** editorial theme, Markiva combines visual storytelling with structured school learning across every region of India (*North, South, East, West, Northeast, and Pan-India*).
 
-`<Line 1: Introduce the app and the problem it addresses.>`
-`<Line 2: Explain who the primary users are and how they benefit.>`
-`<Line 3: Describe the core end-to-end workflow.>`
-`<Line 4: Highlight key capabilities such as search, filtering, tracking, or alerts.>`
-`<Line 5: Explain data storage/persistence and offline support.>`
-`<Line 6: Mention the UI/UX design focus (accessibility, clarity, light/dark mode).>`
-`<Line 7: Note privacy, validation, or safety safeguards included.>`
-`<Line 8: Summarize the current scope (e.g., local demo vs. live multi-user backend).>`
+Learners begin with a **compulsory login** (Name, Email ID, Password, and Learning Class), and the app tailors lessons, textbook explanations, 3-step visual process diagrams, interactive flashcards, and quizzes to their class level. Every lesson can be starred (`☆ Star` → `★ Starred`) and stored on a dedicated **Bookmarks** page, with progress, XP, and rank tracked locally by the **Learner Progressor**—requiring **zero internet connection**.
 
 ---
 
-## Outcome
+## End Users
 
-<!-- Summarize the concrete results achieved by this application in 3–5 lines or bullets. -->
+- **School Students (Primary Classes 1–5, Middle School Classes 6–8, High School Classes 9–12):** Connect textbook chapters in History, Geography, Mathematics, Science, and Art to real-world Indian heritage with easy-English notes, exam tips, and visual diagrams.
+- **College & Adult Learners:** Explore deeper Indian knowledge systems such as *Nalanda Mahavihara*, *Aryabhata's Zero & Decimal System*, and *Northeast Living Root Bridges*.
+- **Teachers & Rural/Offline Classrooms:** Use Markiva without Wi-Fi or mobile data (`INTERNET` permission removed from the Android APK) for classroom demonstrations, audio read-aloud, and quick quizzes.
 
-- **User Impact:** `<How the app simplifies, speeds up, or improves the target task.>`
-- **Functional Deliverable:** `<Fully working Flutter prototype with X screens, local persistence, and release APK.>`
-- **Quality & Reliability:** `<Verified with flutter analyze, unit/widget tests, and device/emulator testing.>`
+---
+
+## App Features
+
+- **Compulsory User Login & Class Selection:** Requires Full Name, Email ID, Password (min 6 characters), and Learning Class (`Primary`, `Middle School`, `High School`, or `College & Adult`) to personalize content.
+- **Indian Culture & Heritage Curriculum (10 Lessons, 20 Quiz Questions):** Covers *Stepwells of Western India (Rani ki Vav)*, *Zero & Decimal System*, *Madhubani Folk Art*, *Bharatanatyam*, *Nalanda University*, *Ayurveda & Spices*, *Kalamkari Handloom*, *Diwali & Pongal*, *Northeast Bamboo & Living Root Bridges*, and *Warli Traditional Art*.
+- **Visual Picture Galleries & 3-Step Process Diagrams:** Every lesson includes 4 visual illustrations—*Heritage Structure*, *3-Step How It Works Process*, *Textbook Concept*, and *Cultural Detail*—plus card thumbnails and a Home gallery.
+- **Textbook Topic Helper & Exam Takeaways:** Dedicated search and quick-topic chips mapping cultural heritage directly to school textbook chapters with exam-ready tips.
+- **Indian Traditional Art Studio:** Dedicated Home showcase for *Madhubani (Bihar)*, *Warli (Maharashtra)*, and *Kalamkari (Andhra Pradesh)*.
+- **Star-to-Bookmark Separate Page:** Tap `☆ Star` on any lesson, gallery tile, or scan card to store it on the dedicated **Bookmarks** page (`★ Starred Bookmarks`).
+- **Learner Progressor & Activities:** Tracks overall completion %, subject mastery breakdown, XP, ranks (*Apprentice Traveler* → *Heritage Explorer* → *Cultural Archivist* → *Master Heritage Curator*), *60s Quiz*, and *Myth or Fact* challenges.
+- **100% Offline & Responsive:** Bundled local assets, Service Worker (`sw.js`), zero `INTERNET` permission in `AndroidManifest.xml`, audio read-aloud, and instant toast/status feedback.
 
 ---
 
@@ -42,58 +42,22 @@
 
 | Category | Technology / Tool |
 |---|---|
-| **Framework & Language** | Flutter, Dart |
-| **UI & Design** | Material 3 (`ThemeData`, light/dark themes, responsive layout) |
-| **State Management** | `<e.g., Provider / Riverpod / ChangeNotifier>` |
-| **Local Storage / DB** | `<e.g., SQLite (sqflite) / SharedPreferences / Hive>` |
-| **Media & Device APIs** | `<e.g., image_picker, path_provider, notifications, location>` |
-| **Testing & Quality** | `flutter_test`, `flutter analyze` |
-| **Version Control** | Git, GitHub (`commit-progression-changelog-builder` workflow) |
-
----
-
-## Key Features
-
-- **<Feature 1 Name>:** `<1–2 line explanation of what it does and why it matters.>`
-- **<Feature 2 Name>:** `<1–2 line explanation.>`
-- **<Feature 3 Name>:** `<1–2 line explanation.>`
-- **<Feature 4 Name>:** `<1–2 line explanation.>`
-- **<Feature 5 Name>:** `<1–2 line explanation.>`
-- **<Feature 6 Name>:** `<1–2 line explanation.>`
-
----
-
-## Screenshots
-
-<!-- Replace or add screenshots saved inside assets/screenshots/ -->
-
-| App Shell | `<Screen 2>` | `<Screen 3>` |
-| :---: | :---: | :---: |
-| ![App Shell](assets/screenshots/01-app-shell.png) | `<!-- assets/screenshots/02-...png -->` | `<!-- assets/screenshots/03-...png -->` |
-
----
-
-## App Icon (Optional)
-
-To set a custom Android app icon:
-1. Upload a square PNG image to `assets/icon.png` (recommended `1024×1024`).
-2. Run inside `Source-Code/`:
-   ```bash
-   flutter pub get
-   dart run flutter_launcher_icons
-   ```
-3. Rebuild the app/APK.
-
-> **No image?** Just leave it — if `assets/icon.png` isn't added, the default Flutter icon stays as-is and nothing breaks.
+| **Android Mobile Build** | Capacitor 6 (`com.markiva.heritage`), Gradle (`gradlew.bat assembleDebug`), HTML5, CSS3, JavaScript |
+| **Desktop Application** | Java 21 (JDK 21), Swing UI, `Graphics2D` custom visual diagrams |
+| **Offline Storage** | `localStorage` + Service Worker (`sw.js`) on Android; `~/.markiva/progress.properties` in Java |
+| **App Icon & Branding** | Custom Markiva emblem ([`assets/icon.png`](assets/icon.png)) across Android mipmaps, Web UI, and Java `JFrame` |
+| **Testing & Verification** | `com.markiva.MarkivaTest` (Java unit & persistence suite), Gradle APK build |
+| **Version Control** | Git & GitHub (`https://github.com/pooja26bscit-lgtm/new-floder.git`) |
 
 ---
 
 ## Latest Release & APK
 
+- **App Name:** `Markiva`
+- **App ID:** `com.markiva.heritage`
+- **Chest No:** `248`
 - **Version:** `v1.0.0`
-- **Build Command:** `flutter build apk --release`
-- **APK File:** [`apk/`](apk/) → `apk/<AppName>.apk`
-- **Changelog Entry:** See the top section of [CHANGELOG.md](CHANGELOG.md) for the latest release notes and commit progression.
+- **APK File:** [`apk/Markiva.apk`](apk/Markiva.apk)
 
 ---
 
@@ -101,45 +65,45 @@ To set a custom Android app icon:
 
 ```text
 .
-├── Source-Code/        # Flutter application (lib/, android/, web/, test/, pubspec.yaml)
-├── apk/                # Compiled release APK build output
+├── markiva/                  # Java 21 Swing Desktop App (src/, test/, resources/, docs/)
+├── markiva-capacitor/        # Capacitor + Gradle Android App (www/, android/, capacitor.config.json)
+├── apk/
+│   └── Markiva.apk           # Compiled offline Android APK (com.markiva.heritage)
 ├── assets/
-│   └── screenshots/    # App screenshots embedded in README & documentation
-├── .agents/            # Commit progression changelog builder skill
-├── setup/              # Setup scripts (setup.ps1, setup.sh) & workflow instructions
-├── CHANGELOG.md        # Two-commit progression log & release history
-└── README.md           # Project overview & latest release documentation
+│   └── icon.png              # 1024x1024 Markiva app logo
+├── CHANGELOG.md              # Release & progression history
+└── README.md                 # Project overview & documentation
 ```
 
 ---
 
 ## Getting Started (How to Run)
 
-### Prerequisites
-- Flutter SDK (latest stable)
-- Android Studio / Android SDK & JDK (for Android builds)
-- Git
+### 1. Run the Java 21 Desktop App
+```powershell
+# Compile application and tests
+New-Item -ItemType Directory -Force -Path markiva\out | Out-Null
+$src = Get-ChildItem -Recurse markiva\src -Filter *.java | ForEach-Object { $_.FullName }
+javac -encoding UTF-8 -d markiva\out $src
+$tst = Get-ChildItem -Recurse markiva\test -Filter *.java | ForEach-Object { $_.FullName }
+javac -encoding UTF-8 -cp markiva\out -d markiva\out $tst
 
-### Run Locally
-```bash
-# 1. Clone the repository
-git clone <your-repo-url>
-cd <repo-folder>
+# Run automated tests
+java -cp markiva\out com.markiva.MarkivaTest
 
-# 2. Install Flutter dependencies
-cd Source-Code
-flutter pub get
-
-# 3. Run the app
-flutter run
+# Launch Markiva GUI
+java -cp markiva\out com.markiva.Main
 ```
 
-### Build Release APK
-```bash
-cd Source-Code
-flutter build apk --release
+### 2. Build the Android APK (Capacitor + Gradle)
+```powershell
+cd markiva-capacitor
+npm.cmd install
+npx.cmd cap sync android
+cd android
+.\gradlew.bat assembleDebug
 ```
-Copy the generated APK from `Source-Code/build/app/outputs/flutter-apk/app-release.apk` into `apk/<AppName>.apk`.
+The compiled APK is output to `markiva-capacitor/android/app/build/outputs/apk/debug/app-debug.apk` and copied to [`apk/Markiva.apk`](apk/Markiva.apk).
 
 ---
 
@@ -147,21 +111,11 @@ Copy the generated APK from `Source-Code/build/app/outputs/flutter-apk/app-relea
 
 | Check | Command | Result |
 |---|---|---|
-| Static Analysis | `flutter analyze` | `<PASS / Notes>` |
-| Unit & Widget Tests | `flutter test` | `<PASS / X tests passed>` |
-| Release Build | `flutter build apk --release` | `<PASS / File size>` |
-| Device / Emulator Test | `flutter run` | `<Device model & notes>` |
-
----
-
-## Limitations & Future Scope
-
-- **Current Limitations:** `<e.g., Local demo data only; no live cloud backend or push notifications yet.>`
-- **Future Enhancements:** `<e.g., Cloud sync, authentication, real-time notifications, analytics.>`
+| Java Unit & Persistence Tests | `java -cp markiva\out com.markiva.MarkivaTest` | `PASS` (10 lessons, 20 questions, login, class filter, offline & persistence verified) |
+| Android Gradle APK Build | `.\gradlew.bat assembleDebug` | `BUILD SUCCESSFUL` (`apk/Markiva.apk`) |
 
 ---
 
 ## Changelog
 
-Every milestone is tracked using a two-commit progression workflow.  
-View the full history in [CHANGELOG.md](CHANGELOG.md).
+View the full release history in [CHANGELOG.md](CHANGELOG.md).
