@@ -1106,16 +1106,34 @@ function getTopicPictureSvg(lesson, index) {
     return `<svg viewBox="0 0 280 92" width="100%" height="88" role="img" aria-label="${lesson.title} illustration">${artByLesson[lesson.id] || ""}</svg>`;
   }
   if (index === 1) {
+    const processSteps = {
+      "indus-stepwells": ["1. Rain Falls", "2. Fills Steps", "3. Cool Water"],
+      "india-zero-decimal": ["1. Empty Spot", "2. Add 0", "3. 10, 100, 1000"],
+      "madhubani-folk-art": ["1. Turmeric", "2. Bamboo Twig", "3. Wall Art"],
+      "bharatanatyam-dance": ["1. Hand Mudra", "2. Beat (Tala)", "3. Tell Story"],
+      "nalanda-university": ["1. Read Books", "2. Ask & Debate", "3. Share Ideas"],
+      "ayurveda-spices": ["1. Pick Spice", "2. Warm Cup", "3. Stay Well"],
+      "kalamkari-textiles": ["1. Bamboo Pen", "2. Alum Fixer", "3. Plant Dye"],
+      "diwali-pongal-festivals": ["1. Clay Diya", "2. Add Oil", "3. Light Up"],
+      "northeast-bamboo-craft": ["1. Guide Roots", "2. Weave Strong", "3. Cross River"],
+      "warli-tribal-art": ["1. Rice Paste", "2. Draw ○ △ □", "3. Village Art"]
+    };
+    const steps = processSteps[lesson.id] || ["1. Observe", "2. Apply", "3. Master"];
     return `
-      <svg viewBox="0 0 280 92" width="100%" height="88" role="img" aria-label="How it works">
-        <rect x="8" y="24" width="76" height="42" rx="6" fill="#f4f4f4" stroke="#000"/>
-        <text x="46" y="49" text-anchor="middle" font-size="10" font-weight="700" fill="#000">1. Observe</text>
+      <svg viewBox="0 0 280 92" width="100%" height="88" role="img" aria-label="Easy visual process for ${lesson.title}">
+        <rect x="6" y="18" width="78" height="54" rx="8" fill="#f4f4f4" stroke="#000" stroke-width="1.3"/>
+        <circle cx="45" cy="34" r="6" fill="#fff" stroke="#000"/>
+        <text x="45" y="56" text-anchor="middle" font-size="9.5" font-weight="700" fill="#000">${steps[0]}</text>
         <line x1="84" y1="45" x2="100" y2="45" stroke="#000" stroke-width="2"/>
-        <rect x="100" y="24" width="76" height="42" rx="6" fill="#e6e6e6" stroke="#000"/>
-        <text x="138" y="49" text-anchor="middle" font-size="10" font-weight="700" fill="#000">2. Apply</text>
-        <line x1="176" y1="45" x2="192" y2="45" stroke="#000" stroke-width="2"/>
-        <rect x="192" y="24" width="80" height="42" rx="6" fill="#000" stroke="#000"/>
-        <text x="232" y="49" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">3. Master</text>
+        <polygon points="96,41 102,45 96,49" fill="#000"/>
+        <rect x="100" y="18" width="78" height="54" rx="8" fill="#e6e6e6" stroke="#000" stroke-width="1.3"/>
+        <rect x="133" y="28" width="12" height="12" fill="#fff" stroke="#000"/>
+        <text x="139" y="56" text-anchor="middle" font-size="9.5" font-weight="700" fill="#000">${steps[1]}</text>
+        <line x1="178" y1="45" x2="194" y2="45" stroke="#000" stroke-width="2"/>
+        <polygon points="190,41 196,45 190,49" fill="#000"/>
+        <rect x="194" y="18" width="80" height="54" rx="8" fill="#000" stroke="#000" stroke-width="1.3"/>
+        <polygon points="234,27 240,39 228,39" fill="#fff"/>
+        <text x="234" y="56" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">${steps[2]}</text>
       </svg>`;
   }
   if (index === 2) {

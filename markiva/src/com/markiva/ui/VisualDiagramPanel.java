@@ -145,7 +145,19 @@ public class VisualDiagramPanel extends JPanel {
     }
 
     private void drawProcessPicture(Graphics2D g2, int w, int h) {
-        String[] steps = {"1. Observe", "2. Apply", "3. Preserve"};
+        String[] steps = switch (lesson.getId()) {
+            case "indus-stepwells" -> new String[]{"1. Rain Falls", "2. Fills Steps", "3. Cool Water"};
+            case "india-zero-decimal" -> new String[]{"1. Empty Spot", "2. Add 0", "3. 10, 100, 1000"};
+            case "madhubani-folk-art" -> new String[]{"1. Turmeric", "2. Bamboo Twig", "3. Wall Art"};
+            case "bharatanatyam-dance" -> new String[]{"1. Hand Mudra", "2. Beat (Tala)", "3. Tell Story"};
+            case "nalanda-university" -> new String[]{"1. Read Books", "2. Ask & Debate", "3. Share Ideas"};
+            case "ayurveda-spices" -> new String[]{"1. Pick Spice", "2. Warm Cup", "3. Stay Well"};
+            case "kalamkari-textiles" -> new String[]{"1. Bamboo Pen", "2. Alum Fixer", "3. Plant Dye"};
+            case "diwali-pongal-festivals" -> new String[]{"1. Clay Diya", "2. Add Oil", "3. Light Up"};
+            case "northeast-bamboo-craft" -> new String[]{"1. Guide Roots", "2. Weave Strong", "3. Cross River"};
+            case "warli-tribal-art" -> new String[]{"1. Rice Paste", "2. Draw Shapes", "3. Village Art"};
+            default -> new String[]{"1. Observe", "2. Apply", "3. Master"};
+        };
         int boxW = Math.max(70, (w - 60) / 3);
         for (int i = 0; i < 3; i++) {
             int x = 14 + i * (boxW + 14);
@@ -155,7 +167,11 @@ public class VisualDiagramPanel extends JPanel {
             g2.drawRoundRect(x, 62, boxW, 54, 10, 10);
             g2.setColor(i == 2 ? Color.WHITE : Color.BLACK);
             g2.setFont(Theme.FONT_SMALL.deriveFont(Font.BOLD));
-            g2.drawString(steps[i], x + 10, 94);
+            g2.drawString(steps[i], x + 8, 94);
+            if (i < 2) {
+                g2.setColor(Color.BLACK);
+                g2.drawString("->", x + boxW + 2, 94);
+            }
         }
         g2.setColor(Theme.TEXT_MUTED);
         g2.setFont(Theme.FONT_SMALL);
