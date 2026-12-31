@@ -52,6 +52,7 @@ import java.util.Map;
 public class MarkivaFrame extends JFrame {
     private static final String ROOT_LOGIN = "root_login";
     private static final String ROOT_APP = "root_app";
+    private static final String CARD_HOME = "home";
     private static final String CARD_EXPLORE = "explore";
     private static final String CARD_TEXTBOOK = "textbook";
     private static final String CARD_READER = "reader";
@@ -73,6 +74,7 @@ public class MarkivaFrame extends JFrame {
     private JLabel sidebarXpLabel;
 
     // Navigation buttons
+    private JButton navHomeBtn;
     private JButton navExploreBtn;
     private JButton navTextbookBtn;
     private JButton navQuizBtn;
@@ -102,7 +104,8 @@ public class MarkivaFrame extends JFrame {
     private final List<Integer> selectedAnswers = new ArrayList<>();
     private boolean currentQuestionChecked = false;
 
-    // Progress dashboard
+    // Home & Progress dashboard
+    private JPanel homeContainer;
     private JPanel progressContainer;
 
     // Textbook helper
@@ -114,7 +117,7 @@ public class MarkivaFrame extends JFrame {
         this.service = service;
         initializeUi();
         refreshSidebarStats();
-        showExploreView(false);
+        showHomeView();
         rootLayout.show(rootCards, service.getProgress().isLoggedIn() ? ROOT_APP : ROOT_LOGIN);
     }
 
@@ -135,6 +138,7 @@ public class MarkivaFrame extends JFrame {
         mainShell.add(buildHeaderBar(), BorderLayout.NORTH);
 
         contentCards.setBackground(Theme.PARCHMENT_BG);
+        contentCards.add(buildHomeCard(), CARD_HOME);
         contentCards.add(buildExploreCard(), CARD_EXPLORE);
         contentCards.add(buildTextbookCard(), CARD_TEXTBOOK);
         contentCards.add(buildReaderCard(), CARD_READER);
@@ -221,7 +225,7 @@ public class MarkivaFrame extends JFrame {
             errorLabel.setText(" ");
             passwordField.setText("");
             refreshSidebarStats();
-            showExploreView(false);
+            showHomeView();
             rootLayout.show(rootCards, ROOT_APP);
         };
 
@@ -291,12 +295,15 @@ public class MarkivaFrame extends JFrame {
         topBrand.add(tagline);
         topBrand.add(Box.createVerticalStrut(28));
 
-        navExploreBtn = createNavButton("Explore Lessons", () -> showExploreView(false));
+        navHomeBtn = createNavButton("Home", this::showHomeView);
+        navExploreBtn = createNavButton("Search Page", () -> showExploreView(false));
         navTextbookBtn = createNavButton("Textbook Helper", this::showTextbookView);
         navQuizBtn = createNavButton("Quiz Arena", () -> startQuiz(null));
-        navBookmarksBtn = createNavButton("Saved Bookmarks", () -> showExploreView(true));
-        navProgressBtn = createNavButton("My Progress", this::showProgressView);
+        navBookmarksBtn = createNavButton("Bookmarks", () -> showExploreView(true));
+        navProgressBtn = createNavButton("User Account", this::showProgressView);
 
+        topBrand.add(navHomeBtn);
+        topBrand.add(Box.createVerticalStrut(8));
         topBrand.add(navExploreBtn);
         topBrand.add(Box.createVerticalStrut(8));
         topBrand.add(navTextbookBtn);
@@ -378,7 +385,7 @@ public class MarkivaFrame extends JFrame {
     }
 
     private void highlightNavButton(JButton active) {
-        JButton[] all = {navExploreBtn, navTextbookBtn, navQuizBtn, navBookmarksBtn, navProgressBtn};
+        JButton[] all = {navHomeBtn, navExploreBtn, navTextbookBtn, navQuizBtn, navBookmarksBtn, navProgressBtn};
         for (JButton b : all) {
             boolean isActive = b == active;
             b.setBackground(isActive ? Color.WHITE : Color.BLACK);
@@ -482,6 +489,96 @@ public class MarkivaFrame extends JFrame {
         return header;
     }
 
+    private JPanel buildHomeCard() {
+        homeContainer = new JPanel();
+        homeContainer.setLayout(new BoxLayout(homeContainer, BoxLayout.Y_AXIS));
+        homeContainer.setBackground(Theme.PARCHMENT_BG);
+        homeContainer.setBorder(BorderFactory.createEmptyBorder(20, 24, 24, 24));
+
+        JScrollPane scrollPane = new JScrollPane(homeContainer);
+        scrollPane.setBorder(null);
+        scrollPane.getVerticalScrollBar().setUnitIncrement(16);
+
+        JPanel wrapper = new JPanel(new BorderLayout());
+        wrapper.setBackground(Theme.PARCHMENT_BG);
+        wrapper.add(scrollPane, BorderLayout.CENTER);
+        return wrapper;
+    }
+
+    private void showHomeView() {
+        headerTitleLabel.setText("Markiva Home");
+        filterBarPanel.setVisible(false);
+        highlightNavButton(navHomeBtn);
+
+        homeContainer.removeAll();
+        LearnerProgress p = service.getProgress();
+
+        JPanel hero = new JPanel();
+        hero.setLayout(new BoxLayout(hero, BoxLayout.Y_AXIS));
+        hero.setBackground(Theme.CARD_BG);
+        hero.setBorder(Theme.cardBorder());
+        hero.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+        JLabel welcome = new JLabel("Welcome back, " + p.getLearnerName() + "!");
+        welcome.setFont(Theme.FONT_TITLE);
+        welcome.setForeground(Color.BLACK);
+
+        JLabel sub = new JLabel(p.getLearningClass().getDisplayName() + "  •  " + p.getLearningClass().getFocusNote());
+        sub.setFont(Theme.FONT_BODY);
+        sub.setForeground(Theme.TEXT_MUTED);
+
+        JPanel quickRow = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 0));
+        quickRow.setOpaque(false);
+        JButton goSearch = Theme.primaryButton("Open Search Page");
+        goSearch.addActionListener(e -> showExploreView(false));
+        JButton goTextbook = Theme.secondaryButton("Textbook Helper");
+        goTextbook.addActionListener(e -> showTextbookView());
+        JButton goBookmarks = Theme.secondaryButton("My Bookmarks");
+        goBookmarks.addActionListener(e -> showExploreView(true));
+        JButton goAccount = Theme.secondaryButton("User Account");
+        goAccount.addActionListener(e -> showProgressView());
+        quickRow.add(goSearch);
+        quickRow.add(goTextbook);
+        quickRow.add(goBookmarks);
+        quickRow.add(goAccount);
+
+        hero.add(welcome);
+        hero.add(Box.createVerticalStrut(6));
+        hero.add(sub);
+        hero.add(Box.createVerticalStrut(14));
+        hero.add(quickRow);
+
+        JPanel statsGrid = new JPanel(new GridLayout(1, 3, 14, 0));
+        statsGrid.setOpaque(false);
+        statsGrid.setAlignmentX(Component.LEFT_ALIGNMENT);
+        statsGrid.setMaximumSize(new Dimension(Integer.MAX_VALUE, 100));
+        statsGrid.add(createStatCard("Lessons Completed", p.getCompletedLessonIds().size() + " / " + service.getAllLessons().size()));
+        statsGrid.add(createStatCard("Saved Bookmarks", String.valueOf(p.getBookmarkedLessonIds().size())));
+        statsGrid.add(createStatCard("Total XP", p.getTotalXp() + " XP"));
+
+        JLabel recTitle = new JLabel("Recommended for Your Class (" + p.getLearningClass().getDisplayName() + ")");
+        recTitle.setFont(Theme.FONT_HEADING);
+        recTitle.setForeground(Color.BLACK);
+        recTitle.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+        homeContainer.add(hero);
+        homeContainer.add(Box.createVerticalStrut(14));
+        homeContainer.add(statsGrid);
+        homeContainer.add(Box.createVerticalStrut(16));
+        homeContainer.add(recTitle);
+        homeContainer.add(Box.createVerticalStrut(10));
+
+        List<Lesson> classLessons = service.searchLessons("", HeritageRegion.ALL, HeritageCategory.ALL, SchoolSubject.ALL, false, true);
+        for (Lesson lesson : classLessons) {
+            homeContainer.add(createLessonCard(lesson));
+            homeContainer.add(Box.createVerticalStrut(12));
+        }
+
+        homeContainer.revalidate();
+        homeContainer.repaint();
+        cardLayout.show(contentCards, CARD_HOME);
+    }
+
     private JPanel buildExploreCard() {
         lessonListContainer = new JPanel();
         lessonListContainer.setLayout(new BoxLayout(lessonListContainer, BoxLayout.Y_AXIS));
@@ -548,8 +645,8 @@ public class MarkivaFrame extends JFrame {
 
     private void showExploreView(boolean bookmarksOnly) {
         this.showingBookmarksOnly = bookmarksOnly;
-        headerTitleLabel.setText(bookmarksOnly ? "Saved Heritage Bookmarks" : "Explore Global Heritage");
-        filterBarPanel.setVisible(true);
+        headerTitleLabel.setText(bookmarksOnly ? "Saved Bookmarks" : "Search Culture & Heritage");
+        filterBarPanel.setVisible(!bookmarksOnly);
         highlightNavButton(bookmarksOnly ? navBookmarksBtn : navExploreBtn);
         refreshLessonList();
         cardLayout.show(contentCards, CARD_EXPLORE);
@@ -1204,7 +1301,7 @@ public class MarkivaFrame extends JFrame {
     }
 
     private void showProgressView() {
-        headerTitleLabel.setText("Learner Progress & Mastery");
+        headerTitleLabel.setText("User Account & Progress");
         filterBarPanel.setVisible(false);
         highlightNavButton(navProgressBtn);
 

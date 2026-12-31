@@ -464,7 +464,7 @@ const QUIZ_QUESTIONS = [
 ];
 
 let state = loadState();
-let activeTab = "explore";
+let activeTab = "home";
 let activeLessonId = null;
 let quizState = null;
 
@@ -624,7 +624,7 @@ function setActiveNav(tab) {
 function render() {
   setActiveNav(activeTab);
   const filterControls = document.getElementById("filterControls");
-  const showFilters = (activeTab === "explore" || activeTab === "bookmarks") && !activeLessonId;
+  const showFilters = activeTab === "search" && !activeLessonId;
   filterControls.classList.toggle("hidden", !showFilters);
 
   const main = document.getElementById("mainContent");
@@ -635,15 +635,74 @@ function render() {
     return;
   }
 
-  if (activeTab === "explore" || activeTab === "bookmarks") {
-    renderLessonList(main, activeTab === "bookmarks");
+  if (activeTab === "home") {
+    renderHomePage(main);
+  } else if (activeTab === "search") {
+    renderLessonList(main, false);
+  } else if (activeTab === "bookmarks") {
+    renderLessonList(main, true);
   } else if (activeTab === "textbook") {
     renderTextbookHelper(main);
   } else if (activeTab === "quiz") {
     renderQuiz(main);
-  } else if (activeTab === "progress") {
+  } else if (activeTab === "account") {
     renderProgress(main);
   }
+}
+
+function renderHomePage(container) {
+  const activeClassInfo = CLASS_META[state.learningClass] || CLASS_META.MIDDLE;
+  const hero = document.createElement("div");
+  hero.className = "lesson-card";
+  hero.innerHTML = `
+    <h2 class="section-heading" style="margin-bottom:4px;">Welcome, ${state.learnerName}!</h2>
+    <p class="lesson-meta">${activeClassInfo.label} • ${activeClassInfo.note}</p>
+    <div class="btn-row" style="margin-top:10px;">
+      <button class="btn btn-primary" id="homeSearchBtn">Search Topics</button>
+      <button class="btn btn-secondary" id="homeTextbookBtn">Textbook Helper</button>
+      <button class="btn btn-secondary" id="homeBookmarksBtn">Bookmarks (${state.bookmarked.length})</button>
+      <button class="btn btn-secondary" id="homeAccountBtn">User Account</button>
+    </div>
+  `;
+  hero.querySelector("#homeSearchBtn").addEventListener("click", () => { activeTab = "search"; render(); });
+  hero.querySelector("#homeTextbookBtn").addEventListener("click", () => { activeTab = "textbook"; render(); });
+  hero.querySelector("#homeBookmarksBtn").addEventListener("click", () => { activeTab = "bookmarks"; render(); });
+  hero.querySelector("#homeAccountBtn").addEventListener("click", () => { activeTab = "account"; render(); });
+  container.appendChild(hero);
+
+  const stats = document.createElement("div");
+  stats.className = "stats-grid";
+  stats.innerHTML = `
+    <div class="stat-box"><div class="stat-val">${state.completed.length}/${LESSONS.length}</div><div class="stat-lbl">Completed</div></div>
+    <div class="stat-box"><div class="stat-val">${state.bookmarked.length}</div><div class="stat-lbl">Bookmarks</div></div>
+    <div class="stat-box"><div class="stat-val">${state.totalXp}</div><div class="stat-lbl">Total XP</div></div>
+  `;
+  container.appendChild(stats);
+
+  const recHeading = document.createElement("h3");
+  recHeading.className = "section-heading";
+  recHeading.textContent = `Recommended for ${activeClassInfo.label}`;
+  container.appendChild(recHeading);
+
+  const recLessons = LESSONS.filter((l) => l.recommendedClass === state.learningClass);
+  recLessons.forEach((lesson) => {
+    const card = document.createElement("article");
+    card.className = "lesson-card";
+    card.innerHTML = `
+      <div class="badge-row">
+        <span class="badge badge-subject">${lesson.schoolSubject}</span>
+        <span class="badge badge-region">${lesson.textbookChapter}</span>
+      </div>
+      <h4 class="lesson-title">${lesson.title}</h4>
+      <p class="lesson-summary">${lesson.summary}</p>
+      <button class="btn btn-primary open-home-btn">Open Lesson</button>
+    `;
+    card.querySelector(".open-home-btn").addEventListener("click", () => {
+      activeLessonId = lesson.id;
+      render();
+    });
+    container.appendChild(card);
+  });
 }
 
 let textbookQuery = "";
@@ -733,7 +792,7 @@ function renderTextbookHelper(container) {
 function renderLessonList(container, bookmarksOnly) {
   const heading = document.createElement("h2");
   heading.className = "section-heading";
-  heading.textContent = bookmarksOnly ? "Saved Heritage Bookmarks" : "Explore Global Heritage";
+  heading.textContent = bookmarksOnly ? "Saved Bookmarks" : "Search Culture & Heritage";
   container.appendChild(heading);
 
   const activeClassInfo = CLASS_META[state.learningClass] || CLASS_META.MIDDLE;
@@ -1052,7 +1111,7 @@ function renderProgress(container) {
   const pct = Math.round((state.completed.length * 100) / LESSONS.length);
   const heading = document.createElement("h2");
   heading.className = "section-heading";
-  heading.textContent = "Learner Progress & Mastery";
+  heading.textContent = "User Account & Progress";
   container.appendChild(heading);
 
   const stats = document.createElement("div");
