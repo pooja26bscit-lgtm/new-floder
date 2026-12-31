@@ -334,6 +334,9 @@ public class MarkivaFrame extends JFrame {
         sidebarXpLabel.setFont(Theme.FONT_BADGE);
         sidebarXpLabel.setForeground(Theme.GOLD);
 
+        JLabel offlineBadge = Theme.badgeLabel("100% Offline Ready", Theme.OLIVE_SOFT, Theme.OLIVE_SUCCESS);
+        offlineBadge.setAlignmentX(Component.LEFT_ALIGNMENT);
+
         JButton logoutBtn = Theme.secondaryButton("Sign Out");
         logoutBtn.setAlignmentX(Component.LEFT_ALIGNMENT);
         logoutBtn.addActionListener(e -> {
@@ -350,6 +353,8 @@ public class MarkivaFrame extends JFrame {
         profileCard.add(sidebarRankLabel);
         profileCard.add(Box.createVerticalStrut(6));
         profileCard.add(sidebarXpLabel);
+        profileCard.add(Box.createVerticalStrut(8));
+        profileCard.add(offlineBadge);
         profileCard.add(Box.createVerticalStrut(10));
         profileCard.add(logoutBtn);
 
@@ -387,10 +392,29 @@ public class MarkivaFrame extends JFrame {
                 BorderFactory.createEmptyBorder(14, 22, 14, 22)
         ));
 
+        JPanel topHeaderRow = new JPanel(new BorderLayout());
+        topHeaderRow.setOpaque(false);
+
         headerTitleLabel = new JLabel("Explore Global Heritage");
         headerTitleLabel.setFont(Theme.FONT_TITLE);
         headerTitleLabel.setForeground(Theme.INDIGO_DARK);
-        header.add(headerTitleLabel, BorderLayout.NORTH);
+
+        JButton helpBtn = Theme.secondaryButton("? Student Guide (Offline)");
+        helpBtn.addActionListener(e -> JOptionPane.showMessageDialog(
+                this,
+                "Markiva works 100% offline—no internet needed!\n\n"
+                        + "1. Explore Lessons: Filter by Region, Topic, School Subject, or My Class.\n"
+                        + "2. Textbook Helper: Search any textbook chapter or topic for simple explanations & exam tips.\n"
+                        + "3. Visual Diagrams & Flashcards: Open any lesson to view diagrams and flip study cards.\n"
+                        + "4. Quiz Arena: Test your knowledge and earn XP.\n"
+                        + "5. Saved Progress: Your bookmarks, XP, and scores are saved automatically on this device.",
+                "Markiva Offline Student Guide",
+                JOptionPane.INFORMATION_MESSAGE
+        ));
+
+        topHeaderRow.add(headerTitleLabel, BorderLayout.WEST);
+        topHeaderRow.add(helpBtn, BorderLayout.EAST);
+        header.add(topHeaderRow, BorderLayout.NORTH);
 
         filterBarPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 0));
         filterBarPanel.setOpaque(false);

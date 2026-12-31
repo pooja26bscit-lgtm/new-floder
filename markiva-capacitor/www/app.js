@@ -581,7 +581,23 @@ function init() {
 
   saveState();
   syncAuthGate();
+  updateOfflineBadge();
+  registerOfflineWorker();
   render();
+}
+
+function updateOfflineBadge() {
+  const pill = document.getElementById("offlinePill");
+  if (!pill) return;
+  pill.textContent = navigator.onLine ? "Offline Ready" : "Offline Mode";
+}
+
+function registerOfflineWorker() {
+  window.addEventListener("online", updateOfflineBadge);
+  window.addEventListener("offline", updateOfflineBadge);
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  }
 }
 
 function syncAuthGate() {
@@ -1058,6 +1074,10 @@ function renderProgress(container) {
     </div>
     <p style="font-size:0.9rem; font-weight:700;">Curriculum Mastery: ${pct}%</p>
     <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+    <div class="facts-box" style="margin-top:14px;">
+      <h4>100% Offline &amp; Student-Friendly</h4>
+      <p style="font-size:0.86rem;">All 8 lessons, textbook explanations, visual diagrams, flashcards, and quizzes are stored inside this app—no internet required. Your XP and bookmarks stay saved on your phone.</p>
+    </div>
     <button class="btn btn-secondary" id="logoutBtn" style="margin-top: 14px;">Sign Out</button>
   `;
   profile.querySelector("#saveNameBtn").addEventListener("click", () => {

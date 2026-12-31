@@ -115,6 +115,21 @@ body {
   color: #c8d0dc;
 }
 
+.header-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.offline-pill {
+  background: var(--olive-soft);
+  color: var(--olive);
+  font-weight: 700;
+  font-size: 0.72rem;
+  padding: 4px 9px;
+  border-radius: 999px;
+}
+
 .xp-pill {
   background: var(--indigo-mid);
   border: 1px solid rgba(197, 139, 42, 0.45);
