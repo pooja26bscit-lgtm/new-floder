@@ -123,6 +123,12 @@ public final class MarkivaTest {
         require("Heritage Explorer".equals(summary.getNextRank()), "Expected Heritage Explorer as next rank");
         require(summary.getNextRecommendedLesson() != null, "Expected next recommended lesson");
 
+        // Offline check: verify all lessons are bundled locally with no external URLs
+        for (Lesson lesson : lessons) {
+            require(!lesson.getSummary().contains("http://") && !lesson.getSummary().contains("https://"),
+                    "Lesson summary must not depend on external URLs: " + lesson.getId());
+        }
+
         service.logout();
         require(!service.getProgress().isLoggedIn(), "Logout should clear loggedIn flag");
 
