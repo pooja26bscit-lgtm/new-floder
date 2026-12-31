@@ -13,3 +13,8 @@ Install on a connected phone with `adb install -r <file>.apk`, or with
 
 Release builds currently use the Flutter debug signing config. Configure a production
 keystore before publishing to a store.
+
+## Markiva APK
+
+- **File:** Markiva.apk (Capacitor + Gradle Android Debug Build)
+- **Package ID:** com.markiva.heritage`n
