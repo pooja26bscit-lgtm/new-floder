@@ -9,23 +9,23 @@ import java.awt.Cursor;
 import java.awt.Font;
 
 /**
- * Heritage-inspired color palette, typography, and Swing component styling helpers for Markiva.
+ * High-contrast monochrome Black & White color palette, typography, and Swing component helpers for Markiva.
  */
 public final class Theme {
-    public static final Color PARCHMENT_BG = new Color(0xFA, 0xF6, 0xEE);
-    public static final Color SANDSTONE_BG = new Color(0xF1, 0xE8, 0xD8);
+    public static final Color PARCHMENT_BG = new Color(0xF5, 0xF5, 0xF5);
+    public static final Color SANDSTONE_BG = new Color(0xE8, 0xE8, 0xE8);
     public static final Color CARD_BG = Color.WHITE;
-    public static final Color BORDER_WARM = new Color(0xDE, 0xD2, 0xBE);
+    public static final Color BORDER_WARM = new Color(0x22, 0x22, 0x22);
 
-    public static final Color INDIGO_DARK = new Color(0x1E, 0x2A, 0x3A);
-    public static final Color INDIGO_MID = new Color(0x2C, 0x3D, 0x52);
-    public static final Color TERRACOTTA = new Color(0xB8, 0x4A, 0x39);
-    public static final Color GOLD = new Color(0xC5, 0x8B, 0x2A);
-    public static final Color OLIVE_SUCCESS = new Color(0x3D, 0x6B, 0x4F);
-    public static final Color OLIVE_SOFT = new Color(0xE8, 0xF2, 0xEC);
+    public static final Color INDIGO_DARK = Color.BLACK;
+    public static final Color INDIGO_MID = new Color(0x1A, 0x1A, 0x1A);
+    public static final Color TERRACOTTA = Color.BLACK;
+    public static final Color GOLD = Color.WHITE;
+    public static final Color OLIVE_SUCCESS = Color.BLACK;
+    public static final Color OLIVE_SOFT = new Color(0xEA, 0xEA, 0xEA);
 
-    public static final Color TEXT_PRIMARY = new Color(0x22, 0x25, 0x2A);
-    public static final Color TEXT_MUTED = new Color(0x5E, 0x66, 0x72);
+    public static final Color TEXT_PRIMARY = Color.BLACK;
+    public static final Color TEXT_MUTED = new Color(0x4A, 0x4A, 0x4A);
 
     public static final Font FONT_BRAND = new Font("Serif", Font.BOLD, 24);
     public static final Font FONT_TITLE = new Font("Serif", Font.BOLD, 22);
@@ -48,10 +48,13 @@ public final class Theme {
     public static JButton primaryButton(String text) {
         JButton btn = new JButton(text);
         btn.setFont(FONT_SUBHEADING);
-        btn.setBackground(TERRACOTTA);
+        btn.setBackground(Color.BLACK);
         btn.setForeground(Color.WHITE);
         btn.setFocusPainted(false);
-        btn.setBorder(BorderFactory.createEmptyBorder(8, 16, 8, 16));
+        btn.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(Color.BLACK, 1),
+                BorderFactory.createEmptyBorder(8, 16, 8, 16)
+        ));
         btn.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         return btn;
     }
@@ -59,11 +62,11 @@ public final class Theme {
     public static JButton secondaryButton(String text) {
         JButton btn = new JButton(text);
         btn.setFont(FONT_SMALL.deriveFont(Font.BOLD));
-        btn.setBackground(SANDSTONE_BG);
-        btn.setForeground(TEXT_PRIMARY);
+        btn.setBackground(Color.WHITE);
+        btn.setForeground(Color.BLACK);
         btn.setFocusPainted(false);
         btn.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(BORDER_WARM, 1),
+                BorderFactory.createLineBorder(Color.BLACK, 1),
                 BorderFactory.createEmptyBorder(7, 14, 7, 14)
         ));
         btn.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
@@ -76,7 +79,10 @@ public final class Theme {
         label.setOpaque(true);
         label.setBackground(bg);
         label.setForeground(fg);
-        label.setBorder(BorderFactory.createEmptyBorder(3, 8, 3, 8));
+        label.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(Color.BLACK, 1),
+                BorderFactory.createEmptyBorder(3, 8, 3, 8)
+        ));
         return label;
     }
 }

@@ -814,16 +814,16 @@ function buildDiagramSvg(lesson) {
     <div class="diagram-box">
       <div class="diagram-title">Visual School Topic: ${lesson.schoolTopic}</div>
       <svg viewBox="0 0 360 110" width="100%" height="105" role="img" aria-label="${lesson.schoolTopic}">
-        <rect x="4" y="6" width="104" height="44" rx="8" fill="#ffffff" stroke="#b84a39" stroke-width="1.5"/>
-        <text x="56" y="32" text-anchor="middle" font-size="10" font-weight="700" fill="#1e2a3a">${lesson.schoolSubject}</text>
-        <line x1="108" y1="28" x2="128" y2="28" stroke="#c58b2a" stroke-width="2"/>
-        <rect x="128" y="6" width="104" height="44" rx="8" fill="#ffffff" stroke="#c58b2a" stroke-width="1.5"/>
-        <text x="180" y="32" text-anchor="middle" font-size="10" font-weight="700" fill="#1e2a3a">${lesson.region}</text>
-        <line x1="232" y1="28" x2="252" y2="28" stroke="#3d6b4f" stroke-width="2"/>
-        <rect x="252" y="6" width="104" height="44" rx="8" fill="#e8f2ec" stroke="#3d6b4f" stroke-width="1.5"/>
-        <text x="304" y="32" text-anchor="middle" font-size="10" font-weight="700" fill="#3d6b4f">${lesson.era.slice(0, 16)}</text>
-        <rect x="4" y="62" width="352" height="38" rx="8" fill="#f1e8d8" stroke="#ded2be"/>
-        <text x="180" y="85" text-anchor="middle" font-size="10" font-weight="600" fill="#22252a">${lesson.schoolTopic}</text>
+        <rect x="4" y="6" width="104" height="44" rx="8" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+        <text x="56" y="32" text-anchor="middle" font-size="10" font-weight="700" fill="#000000">${lesson.schoolSubject}</text>
+        <line x1="108" y1="28" x2="128" y2="28" stroke="#000000" stroke-width="2"/>
+        <rect x="128" y="6" width="104" height="44" rx="8" fill="#f4f4f4" stroke="#000000" stroke-width="1.5"/>
+        <text x="180" y="32" text-anchor="middle" font-size="10" font-weight="700" fill="#000000">${lesson.region}</text>
+        <line x1="232" y1="28" x2="252" y2="28" stroke="#000000" stroke-width="2"/>
+        <rect x="252" y="6" width="104" height="44" rx="8" fill="#000000" stroke="#000000" stroke-width="1.5"/>
+        <text x="304" y="32" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">${lesson.era.slice(0, 16)}</text>
+        <rect x="4" y="62" width="352" height="38" rx="8" fill="#e6e6e6" stroke="#000000"/>
+        <text x="180" y="85" text-anchor="middle" font-size="10" font-weight="700" fill="#000000">${lesson.schoolTopic}</text>
       </svg>
     </div>
   `;

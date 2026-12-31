@@ -380,7 +380,9 @@ public class MarkivaFrame extends JFrame {
     private void highlightNavButton(JButton active) {
         JButton[] all = {navExploreBtn, navTextbookBtn, navQuizBtn, navBookmarksBtn, navProgressBtn};
         for (JButton b : all) {
-            b.setBackground(b == active ? Theme.TERRACOTTA : Theme.INDIGO_DARK);
+            boolean isActive = b == active;
+            b.setBackground(isActive ? Color.WHITE : Color.BLACK);
+            b.setForeground(isActive ? Color.BLACK : Color.WHITE);
         }
     }
 
@@ -613,12 +615,12 @@ public class MarkivaFrame extends JFrame {
 
         JPanel topBadges = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
         topBadges.setOpaque(false);
-        topBadges.add(Theme.badgeLabel(lesson.getRegion().getDisplayName(), Theme.SANDSTONE_BG, Theme.INDIGO_DARK));
-        topBadges.add(Theme.badgeLabel(lesson.getSchoolSubject().getDisplayName(), new Color(0xE6, 0xEE, 0xF8), Theme.INDIGO_DARK));
-        topBadges.add(Theme.badgeLabel(lesson.getCategory().getDisplayName(), new Color(0xF6, 0xE7, 0xE4), Theme.TERRACOTTA));
-        topBadges.add(Theme.badgeLabel(lesson.getEstimatedMinutes() + " min read", Theme.PARCHMENT_BG, Theme.TEXT_MUTED));
+        topBadges.add(Theme.badgeLabel(lesson.getRegion().getDisplayName(), Theme.SANDSTONE_BG, Color.BLACK));
+        topBadges.add(Theme.badgeLabel(lesson.getSchoolSubject().getDisplayName(), Color.WHITE, Color.BLACK));
+        topBadges.add(Theme.badgeLabel(lesson.getCategory().getDisplayName(), Theme.PARCHMENT_BG, Color.BLACK));
+        topBadges.add(Theme.badgeLabel(lesson.getEstimatedMinutes() + " min read", Color.WHITE, Theme.TEXT_MUTED));
         if (lesson.getRecommendedClass() == progress.getLearningClass()) {
-            topBadges.add(Theme.badgeLabel("Recommended for Your Class", new Color(0xFB, 0xF1, 0xDC), Theme.GOLD));
+            topBadges.add(Theme.badgeLabel("Recommended for Your Class", Color.BLACK, Color.WHITE));
         }
         if (completed) {
             topBadges.add(Theme.badgeLabel("Completed", Theme.OLIVE_SOFT, Theme.OLIVE_SUCCESS));
@@ -792,9 +794,9 @@ public class MarkivaFrame extends JFrame {
     private JPanel buildTextbookCompanionBox(Lesson lesson) {
         JPanel box = new JPanel();
         box.setLayout(new BoxLayout(box, BoxLayout.Y_AXIS));
-        box.setBackground(new Color(0xEE, 0xF4, 0xFA));
+        box.setBackground(Theme.PARCHMENT_BG);
         box.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(Theme.INDIGO_MID, 1),
+                BorderFactory.createLineBorder(Color.BLACK, 1),
                 BorderFactory.createEmptyBorder(12, 14, 12, 14)
         ));
         box.setAlignmentX(Component.LEFT_ALIGNMENT);
@@ -900,8 +902,8 @@ public class MarkivaFrame extends JFrame {
 
                 JPanel top = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
                 top.setOpaque(false);
-                top.add(Theme.badgeLabel(lesson.getSchoolSubject().getDisplayName(), new Color(0xE6, 0xEE, 0xF8), Theme.INDIGO_DARK));
-                top.add(Theme.badgeLabel(lesson.getTextbookChapter(), Theme.SANDSTONE_BG, Theme.TERRACOTTA));
+                top.add(Theme.badgeLabel(lesson.getSchoolSubject().getDisplayName(), Color.WHITE, Color.BLACK));
+                top.add(Theme.badgeLabel(lesson.getTextbookChapter(), Theme.SANDSTONE_BG, Color.BLACK));
 
                 JTextArea expl = new JTextArea(lesson.getTextbookExplanation());
                 expl.setFont(Theme.FONT_BODY);

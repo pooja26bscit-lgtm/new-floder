@@ -61,7 +61,7 @@ public class VisualDiagramPanel extends JPanel {
             int y = 45 + i * 24;
             g2.drawRect(30, y, stepW, 20);
         }
-        g2.setColor(new Color(0x2D, 0x7D, 0xB8));
+        g2.setColor(new Color(0x33, 0x33, 0x33));
         g2.fillRect(210, 118, 170, 38);
         g2.setColor(Color.WHITE);
         g2.setFont(Theme.FONT_SMALL);
@@ -73,7 +73,7 @@ public class VisualDiagramPanel extends JPanel {
     private void drawKintsugiDiagram(Graphics2D g2, int w, int h) {
         g2.setColor(Theme.INDIGO_MID);
         g2.fillArc(45, 45, 130, 95, 180, 180);
-        g2.setColor(Theme.GOLD);
+        g2.setColor(Color.WHITE);
         g2.setStroke(new BasicStroke(3f));
         g2.drawLine(95, 92, 112, 114);
         g2.drawLine(112, 114, 102, 138);
@@ -85,9 +85,10 @@ public class VisualDiagramPanel extends JPanel {
     }
 
     private void drawKoraDiagram(Graphics2D g2, int w, int h) {
-        g2.setColor(Theme.GOLD);
+        g2.setColor(Theme.SANDSTONE_BG);
         g2.fillOval(45, 55, 90, 90);
         g2.setColor(Theme.INDIGO_DARK);
+        g2.drawOval(45, 55, 90, 90);
         g2.fillRect(130, 95, 160, 10);
         g2.setColor(Theme.TERRACOTTA);
         for (int i = 0; i < 6; i++) {
@@ -109,7 +110,7 @@ public class VisualDiagramPanel extends JPanel {
         for (int i = 0; i < xs.length; i++) {
             g2.setColor(Theme.TERRACOTTA);
             g2.drawLine(xs[i], 52, xs[i], 140);
-            g2.setColor(Theme.GOLD);
+            g2.setColor(Theme.INDIGO_DARK);
             g2.fillOval(xs[i] - 6, 70 + i * 22, 12, 12);
             g2.setColor(Theme.TEXT_PRIMARY);
             g2.setFont(Theme.FONT_SMALL);
@@ -124,8 +125,10 @@ public class VisualDiagramPanel extends JPanel {
             for (int col = 0; col < 5; col++) {
                 int x = 40 + col * 36;
                 int y = 45 + row * 36;
-                g2.setColor((row + col) % 2 == 0 ? Theme.INDIGO_MID : Theme.GOLD);
+                g2.setColor((row + col) % 2 == 0 ? Color.BLACK : Color.WHITE);
                 g2.fillRect(x, y, 32, 32);
+                g2.setColor(Color.BLACK);
+                g2.drawRect(x, y, 32, 32);
             }
         }
         g2.setColor(Theme.TEXT_PRIMARY);

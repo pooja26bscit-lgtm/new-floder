@@ -3,7 +3,7 @@
   "short_name": "Markiva",
   "start_url": "index.html",
   "display": "standalone",
-  "background_color": "#faf6ee",
-  "theme_color": "#1e2a3a",
+  "background_color": "#ffffff",
+  "theme_color": "#000000",
   "description": "100% offline-first digital learning platform for school students to explore culture, heritage, and textbook topics."
 }

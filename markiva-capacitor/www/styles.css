@@ -1,16 +1,16 @@
 :root {
-  --parchment: #faf6ee;
-  --sandstone: #f1e8d8;
+  --parchment: #f4f4f4;
+  --sandstone: #e6e6e6;
   --card: #ffffff;
-  --border: #ded2be;
-  --indigo: #1e2a3a;
-  --indigo-mid: #2c3d52;
-  --terracotta: #b84a39;
-  --gold: #c58b2a;
-  --olive: #3d6b4f;
-  --olive-soft: #e8f2ec;
-  --text: #22252a;
-  --muted: #5e6672;
+  --border: #1a1a1a;
+  --indigo: #000000;
+  --indigo-mid: #1a1a1a;
+  --terracotta: #000000;
+  --gold: #ffffff;
+  --olive: #000000;
+  --olive-soft: #eaeaea;
+  --text: #000000;
+  --muted: #4a4a4a;
 }
 
 * {
@@ -188,13 +188,14 @@ select {
 }
 
 .badge-rec {
-  background: #fbf1dc;
-  color: var(--gold);
+  background: #000000;
+  color: #ffffff;
 }
 
 .badge-subject {
-  background: #e6eef8;
-  color: var(--indigo);
+  background: #ffffff;
+  color: #000000;
+  border: 1px solid #000000;
 }
 
 .diagram-box {
@@ -237,8 +238,8 @@ select {
 
 .textbook-box {
   margin-top: 14px;
-  background: #eef4fa;
-  border: 1px solid var(--indigo-mid);
+  background: #f4f4f4;
+  border: 1px solid #000000;
   border-radius: 12px;
   padding: 14px;
 }
@@ -320,18 +321,20 @@ select {
 }
 
 .badge-category {
-  background: #f6e7e4;
-  color: var(--terracotta);
+  background: #ffffff;
+  color: #000000;
+  border: 1px solid #000000;
 }
 
 .badge-time {
   background: var(--parchment);
   color: var(--muted);
+  border: 1px solid #cccccc;
 }
 
 .badge-done {
-  background: var(--olive-soft);
-  color: var(--olive);
+  background: #000000;
+  color: #ffffff;
 }
 
 .lesson-title {
@@ -462,9 +465,9 @@ select {
 }
 
 .feedback-err {
-  background: #f9e8e6;
-  color: var(--terracotta);
-  border: 1px solid var(--terracotta);
+  background: #f2f2f2;
+  color: #000000;
+  border: 1px solid #000000;
 }
 
 .stats-grid {
