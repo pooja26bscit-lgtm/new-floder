@@ -585,15 +585,15 @@ function renderHomePage(container) {
   container.appendChild(scanCard);
 
   const featuredLesson = LESSONS[0];
+  const featSaved = state.bookmarked.includes(featuredLesson.id);
   const featCard = document.createElement("section");
   featCard.className = "ref-card";
-  featCard.style.cursor = "pointer";
   featCard.innerHTML = `
     <div class="ref-card-header">
       <h2 class="ref-card-title">Featured Bookmark of the Day</h2>
-      <span class="ref-pill">★ Pick of the Week</span>
+      <button type="button" class="ref-pill" id="featStarBtn">${featSaved ? "★ Starred" : "☆ Star"}</button>
     </div>
-    <div class="featured-grid">
+    <div class="featured-grid" id="featOpenArea" style="cursor:pointer;">
       <div class="featured-art-box">${getFeaturedIndianBookmarkSvg()}</div>
       <div>
         <h3 class="lesson-title">${featuredLesson.title}</h3>
@@ -605,7 +605,12 @@ function renderHomePage(container) {
       </div>
     </div>
   `;
-  featCard.addEventListener("click", () => {
+  featCard.querySelector("#featStarBtn").addEventListener("click", (e) => {
+    e.stopPropagation();
+    toggleBookmark(featuredLesson.id);
+    render();
+  });
+  featCard.querySelector("#featOpenArea").addEventListener("click", () => {
     activeLessonId = featuredLesson.id;
     render();
   });
@@ -651,15 +656,22 @@ function renderHomePage(container) {
   `;
   const grid = galleryCard.querySelector("#homeShowcaseGrid");
   LESSONS.slice(1, 7).forEach((lesson) => {
-    const tile = document.createElement("button");
-    tile.type = "button";
+    const isStarred = state.bookmarked.includes(lesson.id);
+    const tile = document.createElement("div");
     tile.className = "showcase-tile";
     tile.innerHTML = `
-      ${getTopicPictureSvg(lesson, 0)}
-      <div class="showcase-tile-title">${lesson.title}</div>
+      <div class="tile-open" style="cursor:pointer;">
+        ${getTopicPictureSvg(lesson, 0)}
+        <div class="showcase-tile-title">${lesson.title}</div>
+      </div>
+      <button type="button" class="chip-btn tile-star-btn" style="margin-top:6px; width:100%;">${isStarred ? "★ Starred" : "☆ Star"}</button>
     `;
-    tile.addEventListener("click", () => {
+    tile.querySelector(".tile-open").addEventListener("click", () => {
       activeLessonId = lesson.id;
+      render();
+    });
+    tile.querySelector(".tile-star-btn").addEventListener("click", () => {
+      toggleBookmark(lesson.id);
       render();
     });
     grid.appendChild(tile);
@@ -711,15 +723,23 @@ function renderScanBookmarkPage(container) {
   container.appendChild(card);
 
   LESSONS.forEach((lesson) => {
+    const isStarred = state.bookmarked.includes(lesson.id);
     const item = document.createElement("div");
     item.className = "lesson-card";
     item.innerHTML = `
       <h3 class="lesson-title">${lesson.title}</h3>
       <p class="lesson-meta">${lesson.origin} • ${lesson.textbookChapter}</p>
-      <button class="btn btn-primary open-scan-btn">Uncover History &amp; Origin</button>
+      <div class="btn-row">
+        <button class="btn btn-primary open-scan-btn">Uncover History &amp; Origin</button>
+        <button class="btn btn-secondary scan-star-btn">${isStarred ? "★ Starred" : "☆ Star"}</button>
+      </div>
     `;
     item.querySelector(".open-scan-btn").addEventListener("click", () => {
       activeLessonId = lesson.id;
+      render();
+    });
+    item.querySelector(".scan-star-btn").addEventListener("click", () => {
+      toggleBookmark(lesson.id);
       render();
     });
     container.appendChild(item);
@@ -960,7 +980,7 @@ function renderLessonList(container, bookmarksOnly) {
       <p class="lesson-summary">${lesson.summary}</p>
       <div class="btn-row">
         <button class="btn btn-primary open-btn">Open Lesson</button>
-        <button class="btn btn-secondary save-btn">${saved ? "Saved" : "Save"}</button>
+        <button class="btn btn-secondary save-btn">${saved ? "★ Starred" : "☆ Star"}</button>
       </div>
     `;
     card.querySelector(".open-btn").addEventListener("click", () => {
@@ -1092,7 +1112,7 @@ function renderLessonReader(container, lessonId) {
     <div class="btn-row" style="margin-bottom: 12px;">
       <button class="btn btn-secondary" id="backBtn">← Back</button>
       <button class="btn btn-secondary" id="listenBtn">🔊 Listen</button>
-      <button class="btn btn-secondary" id="bookmarkBtn">${saved ? "Bookmarked" : "Bookmark"}</button>
+      <button class="btn btn-secondary" id="bookmarkBtn">${saved ? "★ Starred" : "☆ Star"}</button>
       <button class="btn btn-primary" id="completeBtn" ${done ? "disabled" : ""}>
         ${done ? "Completed (+50 XP)" : "Mark Complete (+50 XP)"}
       </button>
@@ -1187,10 +1207,10 @@ function toggleBookmark(lessonId) {
   const idx = state.bookmarked.indexOf(lessonId);
   if (idx >= 0) {
     state.bookmarked.splice(idx, 1);
-    showToast("Removed from Bookmarks");
+    showToast("☆ Removed from Bookmarks");
   } else {
     state.bookmarked.push(lessonId);
-    showToast("Saved to Bookmarks");
+    showToast("★ Starred & saved to Bookmarks");
   }
   saveState();
 }

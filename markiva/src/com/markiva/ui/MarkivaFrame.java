@@ -826,10 +826,10 @@ public class MarkivaFrame extends JFrame {
         JPanel actions = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
         actions.setOpaque(false);
 
-        JButton bookmarkBtn = Theme.secondaryButton(bookmarked ? "Saved" : "Save");
+        JButton bookmarkBtn = Theme.secondaryButton(bookmarked ? "★ Starred" : "☆ Star");
         bookmarkBtn.addActionListener(e -> {
             boolean nowSaved = service.toggleBookmark(lesson.getId());
-            setStatus(nowSaved ? "Saved '" + lesson.getTitle() + "' to Bookmarks." : "Removed from Bookmarks.");
+            setStatus(nowSaved ? "★ Starred '" + lesson.getTitle() + "' in Bookmarks." : "☆ Removed from Bookmarks.");
             refreshLessonList();
         });
 
@@ -860,7 +860,7 @@ public class MarkivaFrame extends JFrame {
         backBtn.addActionListener(e -> showExploreView(showingBookmarksOnly));
 
         boolean bookmarked = service.getProgress().isBookmarked(lesson.getId());
-        JButton bookmarkBtn = Theme.secondaryButton(bookmarked ? "Bookmarked" : "Bookmark");
+        JButton bookmarkBtn = Theme.secondaryButton(bookmarked ? "★ Starred" : "☆ Star");
         bookmarkBtn.addActionListener(e -> {
             service.toggleBookmark(lesson.getId());
             openLessonReader(lesson);
