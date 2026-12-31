@@ -1,0 +1,101 @@
+package com.markiva;
+
+import com.markiva.data.CurriculumRepository;
+import com.markiva.model.HeritageCategory;
+import com.markiva.model.HeritageRegion;
+import com.markiva.model.LearnerProgress;
+import com.markiva.model.Lesson;
+import com.markiva.model.QuizQuestion;
+import com.markiva.service.LearningService;
+import com.markiva.service.LearningService.QuizResult;
+import com.markiva.service.ProgressStorage;
+
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.List;
+
+/**
+ * Standalone verification suite for Markiva's curriculum, search, quiz, and persistence.
+ */
+public final class MarkivaTest {
+    private MarkivaTest() {
+    }
+
+    public static void main(String[] args) throws Exception {
+        Path tempDir = Files.createTempDirectory("markiva-test");
+        Path storageFile = tempDir.resolve("progress.properties");
+
+        CurriculumRepository repo = new CurriculumRepository();
+        ProgressStorage storage = new ProgressStorage(storageFile);
+        LearningService service = new LearningService(repo, storage);
+
+        // 1. Curriculum integrity
+        List<Lesson> lessons = service.getAllLessons();
+        require(lessons.size() == 8, "Expected 8 lessons, found " + lessons.size());
+        List<QuizQuestion> allQuestions = service.getAllQuestions();
+        require(allQuestions.size() == 16, "Expected 16 quiz questions, found " + allQuestions.size());
+
+        for (Lesson lesson : lessons) {
+            require(!lesson.getSections().isEmpty(), "Lesson missing sections: " + lesson.getId());
+            require(!lesson.getKeyFacts().isEmpty(), "Lesson missing key facts: " + lesson.getId());
+            List<QuizQuestion> lessonQuestions = service.getQuestionsForLesson(lesson.getId());
+            require(lessonQuestions.size() == 2, "Expected 2 questions for " + lesson.getId());
+        }
+
+        // 2. Search & filter
+        List<Lesson> asiaArch = service.searchLessons("", HeritageRegion.ASIA, HeritageCategory.ARCHITECTURE, false);
+        require(asiaArch.size() == 1 && "indus-stepwells".equals(asiaArch.get(0).getId()),
+                "Asia + Architecture filter failed");
+
+        List<Lesson> kintsugiQuery = service.searchLessons("imperfection", HeritageRegion.ALL, HeritageCategory.ALL, false);
+        require(kintsugiQuery.size() == 1 && "japanese-kintsugi".equals(kintsugiQuery.get(0).getId()),
+                "Keyword search failed for 'imperfection'");
+        // Wait: check if 'kintsugi' matches
+        List<Lesson> kintsugiTitle = service.searchLessons("Kintsugi", HeritageRegion.ALL, HeritageCategory.ALL, false);
+        require(kintsugiTitle.size() == 1, "Keyword search failed for 'Kintsugi'");
+
+        // 3. Bookmarks & Completion XP
+        boolean bookmarked = service.toggleBookmark("indus-stepwells");
+        require(bookmarked, "Expected bookmark to be enabled");
+        require(service.searchLessons("", HeritageRegion.ALL, HeritageCategory.ALL, true).size() == 1,
+                "Bookmarked filter should return 1 lesson");
+
+        boolean newlyCompleted = service.markLessonCompleted("indus-stepwells");
+        require(newlyCompleted, "Expected lesson completion to succeed");
+        require(service.getProgress().getTotalXp() == LearningService.XP_PER_LESSON,
+                "Expected 50 XP after completing 1 lesson");
+        require(!service.markLessonCompleted("indus-stepwells"),
+                "Completing same lesson twice should not award duplicate XP");
+        require(service.getProgress().getTotalXp() == LearningService.XP_PER_LESSON,
+                "XP should remain 50 after duplicate completion");
+
+        // 4. Quiz grading
+        List<QuizQuestion> stepwellQuiz = service.getQuestionsForLesson("indus-stepwells");
+        QuizResult result = service.submitQuiz(
+                "indus-stepwells",
+                stepwellQuiz,
+                List.of(stepwellQuiz.get(0).getCorrectIndex(), 0)); // 1 right, 1 wrong (unless correctIndex is 0)
+        int expectedCorrect = stepwellQuiz.get(1).getCorrectIndex() == 0 ? 2 : 1;
+        require(result.getCorrectCount() == expectedCorrect, "Unexpected quiz correct count");
+        require(result.getXpEarned() == expectedCorrect * LearningService.XP_PER_CORRECT_ANSWER,
+                "Unexpected quiz XP");
+
+        // 5. Persistence round-trip
+        service.updateLearnerName("Aarav");
+        ProgressStorage reloadedStorage = new ProgressStorage(storageFile);
+        LearnerProgress reloaded = reloadedStorage.load();
+        require("Aarav".equals(reloaded.getLearnerName()), "Learner name did not persist");
+        require(reloaded.isCompleted("indus-stepwells"), "Completed lesson did not persist");
+        require(reloaded.isBookmarked("indus-stepwells"), "Bookmarked lesson did not persist");
+        require(reloaded.getTotalXp() == service.getProgress().getTotalXp(), "Total XP did not persist");
+
+        System.out.println("ALL MARKIVA TESTS PASSED (" + lessons.size() + " lessons, "
+                + allQuestions.size() + " questions, persistence verified).");
+    }
+
+    private static void require(boolean condition, String message) {
+        if (!condition) {
+            throw new AssertionError(message);
+        }
+    }
+}

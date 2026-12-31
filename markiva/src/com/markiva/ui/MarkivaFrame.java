@@ -1,0 +1,888 @@
+package com.markiva.ui;
+
+import com.markiva.model.HeritageCategory;
+import com.markiva.model.HeritageRegion;
+import com.markiva.model.LearnerProgress;
+import com.markiva.model.Lesson;
+import com.markiva.model.Lesson.LessonSection;
+import com.markiva.model.QuizQuestion;
+import com.markiva.service.LearningService;
+import com.markiva.service.LearningService.QuizResult;
+
+import javax.swing.BorderFactory;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
+import javax.swing.ButtonGroup;
+import javax.swing.JButton;
+import javax.swing.JComboBox;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JProgressBar;
+import javax.swing.JRadioButton;
+import javax.swing.JScrollPane;
+import javax.swing.JTextArea;
+import javax.swing.JTextField;
+import javax.swing.SwingConstants;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
+import java.awt.BorderLayout;
+import java.awt.CardLayout;
+import java.awt.Color;
+import java.awt.Component;
+import java.awt.Cursor;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+import java.awt.GridLayout;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * Main Swing desktop window for Markiva, a digital learning platform for global culture and heritage.
+ */
+public class MarkivaFrame extends JFrame {
+    private static final String CARD_EXPLORE = "explore";
+    private static final String CARD_READER = "reader";
+    private static final String CARD_QUIZ = "quiz";
+    private static final String CARD_PROGRESS = "progress";
+
+    private final LearningService service;
+
+    private final CardLayout cardLayout = new CardLayout();
+    private final JPanel contentCards = new JPanel(cardLayout);
+
+    // Sidebar status labels
+    private JLabel sidebarLearnerLabel;
+    private JLabel sidebarRankLabel;
+    private JLabel sidebarXpLabel;
+
+    // Navigation buttons
+    private JButton navExploreBtn;
+    private JButton navQuizBtn;
+    private JButton navBookmarksBtn;
+    private JButton navProgressBtn;
+
+    // Explore / Bookmarks controls
+    private JLabel headerTitleLabel;
+    private JPanel filterBarPanel;
+    private JTextField searchField;
+    private JComboBox<HeritageRegion> regionCombo;
+    private JComboBox<HeritageCategory> categoryCombo;
+    private JPanel lessonListContainer;
+    private boolean showingBookmarksOnly = false;
+
+    // Reader state
+    private JPanel readerContainer;
+    private Lesson currentLesson;
+
+    // Quiz state
+    private JPanel quizContainer;
+    private String activeQuizLessonId;
+    private List<QuizQuestion> activeQuizQuestions = new ArrayList<>();
+    private int activeQuestionIndex = 0;
+    private final List<Integer> selectedAnswers = new ArrayList<>();
+    private boolean currentQuestionChecked = false;
+
+    // Progress dashboard
+    private JPanel progressContainer;
+
+    public MarkivaFrame(LearningService service) {
+        super("Markiva — Culture & Heritage Digital Learning Platform");
+        this.service = service;
+        initializeUi();
+        refreshSidebarStats();
+        showExploreView(false);
+    }
+
+    private void initializeUi() {
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setSize(1160, 760);
+        setMinimumSize(new Dimension(920, 620));
+        setLocationRelativeTo(null);
+        getContentPane().setLayout(new BorderLayout());
+        getContentPane().setBackground(Theme.PARCHMENT_BG);
+
+        add(buildSidebar(), BorderLayout.WEST);
+
+        JPanel mainShell = new JPanel(new BorderLayout());
+        mainShell.setBackground(Theme.PARCHMENT_BG);
+        mainShell.add(buildHeaderBar(), BorderLayout.NORTH);
+
+        contentCards.setBackground(Theme.PARCHMENT_BG);
+        contentCards.add(buildExploreCard(), CARD_EXPLORE);
+        contentCards.add(buildReaderCard(), CARD_READER);
+        contentCards.add(buildQuizCard(), CARD_QUIZ);
+        contentCards.add(buildProgressCard(), CARD_PROGRESS);
+
+        mainShell.add(contentCards, BorderLayout.CENTER);
+        add(mainShell, BorderLayout.CENTER);
+    }
+
+    private JPanel buildSidebar() {
+        JPanel sidebar = new JPanel(new BorderLayout());
+        sidebar.setPreferredSize(new Dimension(235, 0));
+        sidebar.setBackground(Theme.INDIGO_DARK);
+        sidebar.setBorder(BorderFactory.createEmptyBorder(22, 16, 20, 16));
+
+        JPanel topBrand = new JPanel();
+        topBrand.setLayout(new BoxLayout(topBrand, BoxLayout.Y_AXIS));
+        topBrand.setOpaque(false);
+
+        JLabel brand = new JLabel("MARKIVA");
+        brand.setFont(Theme.FONT_BRAND);
+        brand.setForeground(Theme.GOLD);
+        brand.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+        JLabel tagline = new JLabel("Culture & Heritage Learning");
+        tagline.setFont(Theme.FONT_SMALL);
+        tagline.setForeground(new Color(0xC8, 0xD0, 0xDC));
+        tagline.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+        topBrand.add(brand);
+        topBrand.add(Box.createVerticalStrut(4));
+        topBrand.add(tagline);
+        topBrand.add(Box.createVerticalStrut(28));
+
+        navExploreBtn = createNavButton("Explore Lessons", () -> showExploreView(false));
+        navQuizBtn = createNavButton("Quiz Arena", () -> startQuiz(null));
+        navBookmarksBtn = createNavButton("Saved Bookmarks", () -> showExploreView(true));
+        navProgressBtn = createNavButton("My Progress", this::showProgressView);
+
+        topBrand.add(navExploreBtn);
+        topBrand.add(Box.createVerticalStrut(8));
+        topBrand.add(navQuizBtn);
+        topBrand.add(Box.createVerticalStrut(8));
+        topBrand.add(navBookmarksBtn);
+        topBrand.add(Box.createVerticalStrut(8));
+        topBrand.add(navProgressBtn);
+
+        sidebar.add(topBrand, BorderLayout.NORTH);
+
+        JPanel profileCard = new JPanel();
+        profileCard.setLayout(new BoxLayout(profileCard, BoxLayout.Y_AXIS));
+        profileCard.setBackground(Theme.INDIGO_MID);
+        profileCard.setBorder(BorderFactory.createEmptyBorder(12, 12, 12, 12));
+
+        sidebarLearnerLabel = new JLabel("Heritage Learner");
+        sidebarLearnerLabel.setFont(Theme.FONT_SUBHEADING);
+        sidebarLearnerLabel.setForeground(Color.WHITE);
+
+        sidebarRankLabel = new JLabel("Apprentice Traveler");
+        sidebarRankLabel.setFont(Theme.FONT_SMALL);
+        sidebarRankLabel.setForeground(new Color(0xD4, 0xDB, 0xE5));
+
+        sidebarXpLabel = new JLabel("0 XP");
+        sidebarXpLabel.setFont(Theme.FONT_BADGE);
+        sidebarXpLabel.setForeground(Theme.GOLD);
+
+        profileCard.add(sidebarLearnerLabel);
+        profileCard.add(Box.createVerticalStrut(4));
+        profileCard.add(sidebarRankLabel);
+        profileCard.add(Box.createVerticalStrut(6));
+        profileCard.add(sidebarXpLabel);
+
+        sidebar.add(profileCard, BorderLayout.SOUTH);
+        return sidebar;
+    }
+
+    private JButton createNavButton(String label, Runnable action) {
+        JButton btn = new JButton(label);
+        btn.setFont(Theme.FONT_SUBHEADING);
+        btn.setHorizontalAlignment(SwingConstants.LEFT);
+        btn.setMaximumSize(new Dimension(Integer.MAX_VALUE, 40));
+        btn.setAlignmentX(Component.LEFT_ALIGNMENT);
+        btn.setBackground(Theme.INDIGO_DARK);
+        btn.setForeground(Color.WHITE);
+        btn.setFocusPainted(false);
+        btn.setBorder(BorderFactory.createEmptyBorder(9, 12, 9, 12));
+        btn.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        btn.addActionListener(e -> action.run());
+        return btn;
+    }
+
+    private void highlightNavButton(JButton active) {
+        JButton[] all = {navExploreBtn, navQuizBtn, navBookmarksBtn, navProgressBtn};
+        for (JButton b : all) {
+            b.setBackground(b == active ? Theme.TERRACOTTA : Theme.INDIGO_DARK);
+        }
+    }
+
+    private JPanel buildHeaderBar() {
+        JPanel header = new JPanel(new BorderLayout(12, 10));
+        header.setBackground(Theme.CARD_BG);
+        header.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createMatteBorder(0, 0, 1, 0, Theme.BORDER_WARM),
+                BorderFactory.createEmptyBorder(14, 22, 14, 22)
+        ));
+
+        headerTitleLabel = new JLabel("Explore Global Heritage");
+        headerTitleLabel.setFont(Theme.FONT_TITLE);
+        headerTitleLabel.setForeground(Theme.INDIGO_DARK);
+        header.add(headerTitleLabel, BorderLayout.NORTH);
+
+        filterBarPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 0));
+        filterBarPanel.setOpaque(false);
+
+        searchField = new JTextField(22);
+        searchField.setFont(Theme.FONT_BODY);
+        searchField.setToolTipText("Search by title, region, origin, or keyword");
+        searchField.getDocument().addDocumentListener(new DocumentListener() {
+            @Override
+            public void insertUpdate(DocumentEvent e) {
+                refreshLessonList();
+            }
+
+            @Override
+            public void removeUpdate(DocumentEvent e) {
+                refreshLessonList();
+            }
+
+            @Override
+            public void changedUpdate(DocumentEvent e) {
+                refreshLessonList();
+            }
+        });
+
+        regionCombo = new JComboBox<>(HeritageRegion.values());
+        regionCombo.setFont(Theme.FONT_BODY);
+        regionCombo.addActionListener(e -> refreshLessonList());
+
+        categoryCombo = new JComboBox<>(HeritageCategory.values());
+        categoryCombo.setFont(Theme.FONT_BODY);
+        categoryCombo.addActionListener(e -> refreshLessonList());
+
+        JButton clearBtn = Theme.secondaryButton("Reset");
+        clearBtn.addActionListener(e -> {
+            searchField.setText("");
+            regionCombo.setSelectedItem(HeritageRegion.ALL);
+            categoryCombo.setSelectedItem(HeritageCategory.ALL);
+        });
+
+        filterBarPanel.add(new JLabel("Search:"));
+        filterBarPanel.add(searchField);
+        filterBarPanel.add(new JLabel("Region:"));
+        filterBarPanel.add(regionCombo);
+        filterBarPanel.add(new JLabel("Topic:"));
+        filterBarPanel.add(categoryCombo);
+        filterBarPanel.add(clearBtn);
+
+        header.add(filterBarPanel, BorderLayout.CENTER);
+        return header;
+    }
+
+    private JPanel buildExploreCard() {
+        lessonListContainer = new JPanel();
+        lessonListContainer.setLayout(new BoxLayout(lessonListContainer, BoxLayout.Y_AXIS));
+        lessonListContainer.setBackground(Theme.PARCHMENT_BG);
+        lessonListContainer.setBorder(BorderFactory.createEmptyBorder(18, 22, 22, 22));
+
+        JScrollPane scrollPane = new JScrollPane(lessonListContainer);
+        scrollPane.setBorder(null);
+        scrollPane.getVerticalScrollBar().setUnitIncrement(16);
+
+        JPanel wrapper = new JPanel(new BorderLayout());
+        wrapper.setBackground(Theme.PARCHMENT_BG);
+        wrapper.add(scrollPane, BorderLayout.CENTER);
+        return wrapper;
+    }
+
+    private JPanel buildReaderCard() {
+        readerContainer = new JPanel();
+        readerContainer.setLayout(new BoxLayout(readerContainer, BoxLayout.Y_AXIS));
+        readerContainer.setBackground(Theme.PARCHMENT_BG);
+        readerContainer.setBorder(BorderFactory.createEmptyBorder(18, 28, 28, 28));
+
+        JScrollPane scrollPane = new JScrollPane(readerContainer);
+        scrollPane.setBorder(null);
+        scrollPane.getVerticalScrollBar().setUnitIncrement(16);
+
+        JPanel wrapper = new JPanel(new BorderLayout());
+        wrapper.setBackground(Theme.PARCHMENT_BG);
+        wrapper.add(scrollPane, BorderLayout.CENTER);
+        return wrapper;
+    }
+
+    private JPanel buildQuizCard() {
+        quizContainer = new JPanel();
+        quizContainer.setLayout(new BoxLayout(quizContainer, BoxLayout.Y_AXIS));
+        quizContainer.setBackground(Theme.PARCHMENT_BG);
+        quizContainer.setBorder(BorderFactory.createEmptyBorder(20, 28, 28, 28));
+
+        JScrollPane scrollPane = new JScrollPane(quizContainer);
+        scrollPane.setBorder(null);
+        scrollPane.getVerticalScrollBar().setUnitIncrement(16);
+
+        JPanel wrapper = new JPanel(new BorderLayout());
+        wrapper.setBackground(Theme.PARCHMENT_BG);
+        wrapper.add(scrollPane, BorderLayout.CENTER);
+        return wrapper;
+    }
+
+    private JPanel buildProgressCard() {
+        progressContainer = new JPanel();
+        progressContainer.setLayout(new BoxLayout(progressContainer, BoxLayout.Y_AXIS));
+        progressContainer.setBackground(Theme.PARCHMENT_BG);
+        progressContainer.setBorder(BorderFactory.createEmptyBorder(20, 28, 28, 28));
+
+        JScrollPane scrollPane = new JScrollPane(progressContainer);
+        scrollPane.setBorder(null);
+        scrollPane.getVerticalScrollBar().setUnitIncrement(16);
+
+        JPanel wrapper = new JPanel(new BorderLayout());
+        wrapper.setBackground(Theme.PARCHMENT_BG);
+        wrapper.add(scrollPane, BorderLayout.CENTER);
+        return wrapper;
+    }
+
+    private void showExploreView(boolean bookmarksOnly) {
+        this.showingBookmarksOnly = bookmarksOnly;
+        headerTitleLabel.setText(bookmarksOnly ? "Saved Heritage Bookmarks" : "Explore Global Heritage");
+        filterBarPanel.setVisible(true);
+        highlightNavButton(bookmarksOnly ? navBookmarksBtn : navExploreBtn);
+        refreshLessonList();
+        cardLayout.show(contentCards, CARD_EXPLORE);
+    }
+
+    private void refreshLessonList() {
+        lessonListContainer.removeAll();
+        String query = searchField.getText();
+        HeritageRegion region = (HeritageRegion) regionCombo.getSelectedItem();
+        HeritageCategory category = (HeritageCategory) categoryCombo.getSelectedItem();
+
+        List<Lesson> lessons = service.searchLessons(query, region, category, showingBookmarksOnly);
+        if (lessons.isEmpty()) {
+            JPanel emptyPanel = new JPanel(new BorderLayout());
+            emptyPanel.setBackground(Theme.CARD_BG);
+            emptyPanel.setBorder(Theme.cardBorder());
+            emptyPanel.setMaximumSize(new Dimension(Integer.MAX_VALUE, 110));
+            JLabel msg = new JLabel(
+                    showingBookmarksOnly
+                            ? "No bookmarked lessons match your current filters. Bookmark lessons while exploring!"
+                            : "No heritage lessons match your search. Try resetting the filters.");
+            msg.setFont(Theme.FONT_BODY);
+            msg.setForeground(Theme.TEXT_MUTED);
+            emptyPanel.add(msg, BorderLayout.CENTER);
+            lessonListContainer.add(emptyPanel);
+        } else {
+            for (Lesson lesson : lessons) {
+                lessonListContainer.add(createLessonCard(lesson));
+                lessonListContainer.add(Box.createVerticalStrut(14));
+            }
+        }
+        lessonListContainer.revalidate();
+        lessonListContainer.repaint();
+    }
+
+    private JPanel createLessonCard(Lesson lesson) {
+        LearnerProgress progress = service.getProgress();
+        boolean completed = progress.isCompleted(lesson.getId());
+        boolean bookmarked = progress.isBookmarked(lesson.getId());
+
+        JPanel card = new JPanel(new BorderLayout(12, 10));
+        card.setBackground(Theme.CARD_BG);
+        card.setBorder(Theme.cardBorder());
+        card.setMaximumSize(new Dimension(Integer.MAX_VALUE, 185));
+
+        JPanel topBadges = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
+        topBadges.setOpaque(false);
+        topBadges.add(Theme.badgeLabel(lesson.getRegion().getDisplayName(), Theme.SANDSTONE_BG, Theme.INDIGO_DARK));
+        topBadges.add(Theme.badgeLabel(lesson.getCategory().getDisplayName(), new Color(0xF6, 0xE7, 0xE4), Theme.TERRACOTTA));
+        topBadges.add(Theme.badgeLabel(lesson.getEstimatedMinutes() + " min read", Theme.PARCHMENT_BG, Theme.TEXT_MUTED));
+        if (completed) {
+            topBadges.add(Theme.badgeLabel("Completed", Theme.OLIVE_SOFT, Theme.OLIVE_SUCCESS));
+        }
+
+        JPanel body = new JPanel();
+        body.setLayout(new BoxLayout(body, BoxLayout.Y_AXIS));
+        body.setOpaque(false);
+
+        JLabel title = new JLabel(lesson.getTitle());
+        title.setFont(Theme.FONT_HEADING);
+        title.setForeground(Theme.INDIGO_DARK);
+
+        JLabel meta = new JLabel(lesson.getOrigin() + "  •  " + lesson.getEra());
+        meta.setFont(Theme.FONT_SMALL);
+        meta.setForeground(Theme.TEXT_MUTED);
+
+        JTextArea summary = new JTextArea(lesson.getSummary());
+        summary.setFont(Theme.FONT_BODY);
+        summary.setForeground(Theme.TEXT_PRIMARY);
+        summary.setLineWrap(true);
+        summary.setWrapStyleWord(true);
+        summary.setEditable(false);
+        summary.setOpaque(false);
+
+        body.add(title);
+        body.add(Box.createVerticalStrut(3));
+        body.add(meta);
+        body.add(Box.createVerticalStrut(8));
+        body.add(summary);
+
+        JPanel actions = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
+        actions.setOpaque(false);
+
+        JButton bookmarkBtn = Theme.secondaryButton(bookmarked ? "Saved" : "Save");
+        bookmarkBtn.addActionListener(e -> {
+            service.toggleBookmark(lesson.getId());
+            refreshLessonList();
+        });
+
+        JButton openBtn = Theme.primaryButton("Open Lesson");
+        openBtn.addActionListener(e -> openLessonReader(lesson));
+
+        actions.add(bookmarkBtn);
+        actions.add(openBtn);
+
+        card.add(topBadges, BorderLayout.NORTH);
+        card.add(body, BorderLayout.CENTER);
+        card.add(actions, BorderLayout.SOUTH);
+        return card;
+    }
+
+    private void openLessonReader(Lesson lesson) {
+        this.currentLesson = lesson;
+        headerTitleLabel.setText(lesson.getTitle());
+        filterBarPanel.setVisible(false);
+
+        readerContainer.removeAll();
+
+        JPanel topBar = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 0));
+        topBar.setOpaque(false);
+        topBar.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+        JButton backBtn = Theme.secondaryButton("← Back to Lessons");
+        backBtn.addActionListener(e -> showExploreView(showingBookmarksOnly));
+
+        boolean bookmarked = service.getProgress().isBookmarked(lesson.getId());
+        JButton bookmarkBtn = Theme.secondaryButton(bookmarked ? "Bookmarked" : "Bookmark");
+        bookmarkBtn.addActionListener(e -> {
+            service.toggleBookmark(lesson.getId());
+            openLessonReader(lesson);
+        });
+
+        boolean completed = service.getProgress().isCompleted(lesson.getId());
+        JButton completeBtn = Theme.primaryButton(completed ? "Completed (+50 XP Earned)" : "Mark Complete (+50 XP)");
+        completeBtn.setEnabled(!completed);
+        completeBtn.addActionListener(e -> {
+            service.markLessonCompleted(lesson.getId());
+            refreshSidebarStats();
+            openLessonReader(lesson);
+        });
+
+        JButton quizBtn = Theme.secondaryButton("Take Lesson Quiz");
+        quizBtn.addActionListener(e -> startQuiz(lesson.getId()));
+
+        topBar.add(backBtn);
+        topBar.add(bookmarkBtn);
+        topBar.add(completeBtn);
+        topBar.add(quizBtn);
+        readerContainer.add(topBar);
+        readerContainer.add(Box.createVerticalStrut(16));
+
+        JPanel articleCard = new JPanel();
+        articleCard.setLayout(new BoxLayout(articleCard, BoxLayout.Y_AXIS));
+        articleCard.setBackground(Theme.CARD_BG);
+        articleCard.setBorder(Theme.cardBorder());
+        articleCard.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+        JLabel subtitle = new JLabel(lesson.getSubtitle());
+        subtitle.setFont(Theme.FONT_HEADING);
+        subtitle.setForeground(Theme.TERRACOTTA);
+
+        JLabel meta = new JLabel(
+                lesson.getRegion().getDisplayName() + "  •  "
+                        + lesson.getCategory().getDisplayName() + "  •  "
+                        + lesson.getOrigin() + " (" + lesson.getEra() + ")");
+        meta.setFont(Theme.FONT_SMALL);
+        meta.setForeground(Theme.TEXT_MUTED);
+
+        articleCard.add(subtitle);
+        articleCard.add(Box.createVerticalStrut(4));
+        articleCard.add(meta);
+        articleCard.add(Box.createVerticalStrut(14));
+
+        for (LessonSection section : lesson.getSections()) {
+            JLabel secHeading = new JLabel(section.getHeading());
+            secHeading.setFont(Theme.FONT_HEADING);
+            secHeading.setForeground(Theme.INDIGO_DARK);
+
+            JTextArea secBody = new JTextArea(section.getBody());
+            secBody.setFont(Theme.FONT_BODY);
+            secBody.setForeground(Theme.TEXT_PRIMARY);
+            secBody.setLineWrap(true);
+            secBody.setWrapStyleWord(true);
+            secBody.setEditable(false);
+            secBody.setOpaque(false);
+
+            articleCard.add(secHeading);
+            articleCard.add(Box.createVerticalStrut(6));
+            articleCard.add(secBody);
+            articleCard.add(Box.createVerticalStrut(14));
+        }
+
+        JPanel factsBox = new JPanel();
+        factsBox.setLayout(new BoxLayout(factsBox, BoxLayout.Y_AXIS));
+        factsBox.setBackground(Theme.PARCHMENT_BG);
+        factsBox.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(Theme.GOLD, 1),
+                BorderFactory.createEmptyBorder(12, 14, 12, 14)
+        ));
+        factsBox.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+        JLabel factsTitle = new JLabel("Key Heritage Facts");
+        factsTitle.setFont(Theme.FONT_SUBHEADING);
+        factsTitle.setForeground(Theme.INDIGO_DARK);
+        factsBox.add(factsTitle);
+        factsBox.add(Box.createVerticalStrut(6));
+
+        for (String fact : lesson.getKeyFacts()) {
+            JLabel factLabel = new JLabel("• " + fact);
+            factLabel.setFont(Theme.FONT_BODY);
+            factLabel.setForeground(Theme.TEXT_PRIMARY);
+            factsBox.add(factLabel);
+            factsBox.add(Box.createVerticalStrut(4));
+        }
+
+        articleCard.add(factsBox);
+        readerContainer.add(articleCard);
+        readerContainer.revalidate();
+        readerContainer.repaint();
+
+        cardLayout.show(contentCards, CARD_READER);
+    }
+
+    private void startQuiz(String lessonId) {
+        this.activeQuizLessonId = lessonId;
+        this.activeQuizQuestions = service.getQuestionsForLesson(lessonId);
+        this.activeQuestionIndex = 0;
+        this.selectedAnswers.clear();
+        this.currentQuestionChecked = false;
+
+        headerTitleLabel.setText(lessonId == null ? "Global Heritage Quiz Arena" : "Lesson Knowledge Check");
+        filterBarPanel.setVisible(false);
+        highlightNavButton(navQuizBtn);
+
+        renderActiveQuizQuestion();
+        cardLayout.show(contentCards, CARD_QUIZ);
+    }
+
+    private void renderActiveQuizQuestion() {
+        quizContainer.removeAll();
+
+        if (activeQuizQuestions.isEmpty()) {
+            JLabel empty = new JLabel("No quiz questions available for this selection.");
+            empty.setFont(Theme.FONT_BODY);
+            quizContainer.add(empty);
+            quizContainer.revalidate();
+            quizContainer.repaint();
+            return;
+        }
+
+        if (activeQuestionIndex >= activeQuizQuestions.size()) {
+            renderQuizSummary();
+            return;
+        }
+
+        QuizQuestion q = activeQuizQuestions.get(activeQuestionIndex);
+
+        JPanel quizBar = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 0));
+        quizBar.setOpaque(false);
+        quizBar.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+        JLabel counter = Theme.badgeLabel(
+                "Question " + (activeQuestionIndex + 1) + " of " + activeQuizQuestions.size(),
+                Theme.SANDSTONE_BG,
+                Theme.INDIGO_DARK);
+        quizBar.add(counter);
+
+        if (activeQuizLessonId != null) {
+            JButton allBtn = Theme.secondaryButton("Switch to Full 16-Question Quiz");
+            allBtn.addActionListener(e -> startQuiz(null));
+            quizBar.add(allBtn);
+        }
+
+        quizContainer.add(quizBar);
+        quizContainer.add(Box.createVerticalStrut(14));
+
+        JPanel qCard = new JPanel();
+        qCard.setLayout(new BoxLayout(qCard, BoxLayout.Y_AXIS));
+        qCard.setBackground(Theme.CARD_BG);
+        qCard.setBorder(Theme.cardBorder());
+        qCard.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+        JTextArea promptArea = new JTextArea(q.getPrompt());
+        promptArea.setFont(Theme.FONT_HEADING);
+        promptArea.setForeground(Theme.INDIGO_DARK);
+        promptArea.setLineWrap(true);
+        promptArea.setWrapStyleWord(true);
+        promptArea.setEditable(false);
+        promptArea.setOpaque(false);
+        qCard.add(promptArea);
+        qCard.add(Box.createVerticalStrut(14));
+
+        ButtonGroup group = new ButtonGroup();
+        List<JRadioButton> optionButtons = new ArrayList<>();
+        for (int i = 0; i < q.getOptions().size(); i++) {
+            JRadioButton rb = new JRadioButton(q.getOptions().get(i));
+            rb.setFont(Theme.FONT_BODY);
+            rb.setBackground(Theme.CARD_BG);
+            rb.setForeground(Theme.TEXT_PRIMARY);
+            rb.setBorder(BorderFactory.createEmptyBorder(6, 4, 6, 4));
+            group.add(rb);
+            optionButtons.add(rb);
+            qCard.add(rb);
+        }
+
+        JLabel feedbackLabel = new JLabel(" ");
+        feedbackLabel.setFont(Theme.FONT_BODY);
+
+        JTextArea explanationArea = new JTextArea();
+        explanationArea.setFont(Theme.FONT_BODY);
+        explanationArea.setForeground(Theme.TEXT_PRIMARY);
+        explanationArea.setLineWrap(true);
+        explanationArea.setWrapStyleWord(true);
+        explanationArea.setEditable(false);
+        explanationArea.setOpaque(false);
+        explanationArea.setVisible(false);
+
+        JPanel btnRow = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 0));
+        btnRow.setOpaque(false);
+
+        JButton checkBtn = Theme.primaryButton("Check Answer");
+        JButton nextBtn = Theme.secondaryButton(
+                activeQuestionIndex == activeQuizQuestions.size() - 1 ? "Finish Quiz" : "Next Question →");
+        nextBtn.setVisible(false);
+
+        checkBtn.addActionListener(e -> {
+            int chosen = -1;
+            for (int i = 0; i < optionButtons.size(); i++) {
+                if (optionButtons.get(i).isSelected()) {
+                    chosen = i;
+                    break;
+                }
+            }
+            if (chosen < 0) {
+                JOptionPane.showMessageDialog(this, "Please select an answer option first.", "Markiva Quiz", JOptionPane.INFORMATION_MESSAGE);
+                return;
+            }
+            if (!currentQuestionChecked) {
+                selectedAnswers.add(chosen);
+                currentQuestionChecked = true;
+            }
+            boolean isCorrect = chosen == q.getCorrectIndex();
+            feedbackLabel.setText(isCorrect
+                    ? "Correct! +25 XP"
+                    : "Not quite — Correct answer: " + q.getOptions().get(q.getCorrectIndex()));
+            feedbackLabel.setForeground(isCorrect ? Theme.OLIVE_SUCCESS : Theme.TERRACOTTA);
+
+            explanationArea.setText("Cultural Note: " + q.getExplanation());
+            explanationArea.setVisible(true);
+
+            for (JRadioButton rb : optionButtons) {
+                rb.setEnabled(false);
+            }
+            checkBtn.setEnabled(false);
+            nextBtn.setVisible(true);
+            qCard.revalidate();
+            qCard.repaint();
+        });
+
+        nextBtn.addActionListener(e -> {
+            activeQuestionIndex++;
+            currentQuestionChecked = false;
+            renderActiveQuizQuestion();
+        });
+
+        btnRow.add(checkBtn);
+        btnRow.add(nextBtn);
+
+        qCard.add(Box.createVerticalStrut(12));
+        qCard.add(btnRow);
+        qCard.add(Box.createVerticalStrut(10));
+        qCard.add(feedbackLabel);
+        qCard.add(Box.createVerticalStrut(6));
+        qCard.add(explanationArea);
+
+        quizContainer.add(qCard);
+        quizContainer.revalidate();
+        quizContainer.repaint();
+    }
+
+    private void renderQuizSummary() {
+        QuizResult result = service.submitQuiz(activeQuizLessonId, activeQuizQuestions, selectedAnswers);
+        refreshSidebarStats();
+
+        JPanel summaryCard = new JPanel();
+        summaryCard.setLayout(new BoxLayout(summaryCard, BoxLayout.Y_AXIS));
+        summaryCard.setBackground(Theme.CARD_BG);
+        summaryCard.setBorder(Theme.cardBorder());
+        summaryCard.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+        JLabel title = new JLabel("Quiz Complete!");
+        title.setFont(Theme.FONT_TITLE);
+        title.setForeground(Theme.INDIGO_DARK);
+
+        JLabel score = new JLabel(
+                String.format("Score: %d / %d (%d%%)   •   Earned +%d XP",
+                        result.getCorrectCount(),
+                        result.getTotalQuestions(),
+                        result.getScorePercent(),
+                        result.getXpEarned()));
+        score.setFont(Theme.FONT_HEADING);
+        score.setForeground(result.getScorePercent() >= 70 ? Theme.OLIVE_SUCCESS : Theme.TERRACOTTA);
+
+        JPanel actions = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 0));
+        actions.setOpaque(false);
+
+        JButton retryBtn = Theme.primaryButton("Retake Quiz");
+        retryBtn.addActionListener(e -> startQuiz(activeQuizLessonId));
+
+        JButton exploreBtn = Theme.secondaryButton("Back to Explore");
+        exploreBtn.addActionListener(e -> showExploreView(false));
+
+        actions.add(retryBtn);
+        actions.add(exploreBtn);
+
+        summaryCard.add(title);
+        summaryCard.add(Box.createVerticalStrut(10));
+        summaryCard.add(score);
+        summaryCard.add(Box.createVerticalStrut(16));
+        summaryCard.add(actions);
+
+        quizContainer.add(summaryCard);
+        quizContainer.revalidate();
+        quizContainer.repaint();
+    }
+
+    private void showProgressView() {
+        headerTitleLabel.setText("Learner Progress & Mastery");
+        filterBarPanel.setVisible(false);
+        highlightNavButton(navProgressBtn);
+
+        progressContainer.removeAll();
+        LearnerProgress progress = service.getProgress();
+
+        JPanel profileCard = new JPanel(new FlowLayout(FlowLayout.LEFT, 12, 6));
+        profileCard.setBackground(Theme.CARD_BG);
+        profileCard.setBorder(Theme.cardBorder());
+        profileCard.setAlignmentX(Component.LEFT_ALIGNMENT);
+        profileCard.setMaximumSize(new Dimension(Integer.MAX_VALUE, 90));
+
+        JTextField nameInput = new JTextField(progress.getLearnerName(), 18);
+        nameInput.setFont(Theme.FONT_BODY);
+        JButton saveNameBtn = Theme.primaryButton("Update Name");
+        saveNameBtn.addActionListener(e -> {
+            service.updateLearnerName(nameInput.getText());
+            refreshSidebarStats();
+            showProgressView();
+        });
+
+        profileCard.add(new JLabel("Learner Name:"));
+        profileCard.add(nameInput);
+        profileCard.add(saveNameBtn);
+        profileCard.add(Theme.badgeLabel("Rank: " + progress.getRankTitle(), Theme.SANDSTONE_BG, Theme.INDIGO_DARK));
+
+        JPanel statsGrid = new JPanel(new GridLayout(1, 3, 14, 0));
+        statsGrid.setOpaque(false);
+        statsGrid.setAlignmentX(Component.LEFT_ALIGNMENT);
+        statsGrid.setMaximumSize(new Dimension(Integer.MAX_VALUE, 105));
+
+        int totalLessons = service.getAllLessons().size();
+        int completedCount = progress.getCompletedLessonIds().size();
+        statsGrid.add(createStatCard("Lessons Completed", completedCount + " / " + totalLessons));
+        statsGrid.add(createStatCard("Total Heritage XP", progress.getTotalXp() + " XP"));
+        statsGrid.add(createStatCard("Saved Bookmarks", String.valueOf(progress.getBookmarkedLessonIds().size())));
+
+        JPanel barPanel = new JPanel(new BorderLayout(8, 8));
+        barPanel.setBackground(Theme.CARD_BG);
+        barPanel.setBorder(Theme.cardBorder());
+        barPanel.setAlignmentX(Component.LEFT_ALIGNMENT);
+        barPanel.setMaximumSize(new Dimension(Integer.MAX_VALUE, 95));
+
+        int pct = service.getCompletionPercentage();
+        JLabel pctLabel = new JLabel("Curriculum Mastery: " + pct + "%");
+        pctLabel.setFont(Theme.FONT_SUBHEADING);
+        pctLabel.setForeground(Theme.INDIGO_DARK);
+
+        JProgressBar bar = new JProgressBar(0, 100);
+        bar.setValue(pct);
+        bar.setStringPainted(true);
+        bar.setForeground(Theme.OLIVE_SUCCESS);
+        bar.setPreferredSize(new Dimension(0, 24));
+
+        barPanel.add(pctLabel, BorderLayout.NORTH);
+        barPanel.add(bar, BorderLayout.CENTER);
+
+        JPanel scoresCard = new JPanel();
+        scoresCard.setLayout(new BoxLayout(scoresCard, BoxLayout.Y_AXIS));
+        scoresCard.setBackground(Theme.CARD_BG);
+        scoresCard.setBorder(Theme.cardBorder());
+        scoresCard.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+        JLabel scoresHeading = new JLabel("Best Lesson Quiz Scores");
+        scoresHeading.setFont(Theme.FONT_HEADING);
+        scoresHeading.setForeground(Theme.INDIGO_DARK);
+        scoresCard.add(scoresHeading);
+        scoresCard.add(Box.createVerticalStrut(10));
+
+        Map<String, Integer> scores = progress.getBestQuizScoresPercent();
+        if (scores.isEmpty()) {
+            JLabel none = new JLabel("No lesson quizzes completed yet. Visit Quiz Arena to test your knowledge!");
+            none.setFont(Theme.FONT_BODY);
+            none.setForeground(Theme.TEXT_MUTED);
+            scoresCard.add(none);
+        } else {
+            for (Lesson lesson : service.getAllLessons()) {
+                Integer best = scores.get(lesson.getId());
+                if (best != null) {
+                    JLabel row = new JLabel("• " + lesson.getTitle() + " — " + best + "%");
+                    row.setFont(Theme.FONT_BODY);
+                    row.setForeground(Theme.TEXT_PRIMARY);
+                    scoresCard.add(row);
+                    scoresCard.add(Box.createVerticalStrut(4));
+                }
+            }
+        }
+
+        progressContainer.add(profileCard);
+        progressContainer.add(Box.createVerticalStrut(14));
+        progressContainer.add(statsGrid);
+        progressContainer.add(Box.createVerticalStrut(14));
+        progressContainer.add(barPanel);
+        progressContainer.add(Box.createVerticalStrut(14));
+        progressContainer.add(scoresCard);
+        progressContainer.revalidate();
+        progressContainer.repaint();
+
+        cardLayout.show(contentCards, CARD_PROGRESS);
+    }
+
+    private JPanel createStatCard(String label, String value) {
+        JPanel card = new JPanel();
+        card.setLayout(new BoxLayout(card, BoxLayout.Y_AXIS));
+        card.setBackground(Theme.CARD_BG);
+        card.setBorder(Theme.cardBorder());
+
+        JLabel valLabel = new JLabel(value);
+        valLabel.setFont(Theme.FONT_TITLE);
+        valLabel.setForeground(Theme.TERRACOTTA);
+
+        JLabel titleLabel = new JLabel(label);
+        titleLabel.setFont(Theme.FONT_SMALL);
+        titleLabel.setForeground(Theme.TEXT_MUTED);
+
+        card.add(valLabel);
+        card.add(Box.createVerticalStrut(4));
+        card.add(titleLabel);
+        return card;
+    }
+
+    private void refreshSidebarStats() {
+        LearnerProgress p = service.getProgress();
+        sidebarLearnerLabel.setText(p.getLearnerName());
+        sidebarRankLabel.setText(p.getRankTitle());
+        sidebarXpLabel.setText(p.getTotalXp() + " XP");
+    }
+}
