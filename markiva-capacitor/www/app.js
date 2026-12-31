@@ -352,6 +352,10 @@ function loadState() {
 
 function saveState() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  const bmNav = document.querySelector('#navBookmarks span:nth-child(2)');
+  if (bmNav) {
+    bmNav.textContent = state.bookmarked.length > 0 ? `Bookmarks (${state.bookmarked.length})` : "Bookmarks";
+  }
 }
 
 function getRankTitle(xp) {
@@ -505,7 +509,7 @@ function render() {
   } else if (activeTab === "search") {
     renderLessonList(main, false);
   } else if (activeTab === "bookmarks") {
-    renderLessonList(main, true);
+    renderBookmarksPage(main);
   } else if (activeTab === "scan") {
     renderScanBookmarkPage(main);
   } else if (activeTab === "myth") {
@@ -877,6 +881,68 @@ function renderTextbookHelper(container) {
   });
 
   renderResults();
+}
+
+function renderBookmarksPage(container) {
+  const starredLessons = LESSONS.filter((l) => state.bookmarked.includes(l.id));
+
+  const headerCard = document.createElement("div");
+  headerCard.className = "ref-card";
+  headerCard.innerHTML = `
+    <div class="ref-card-header" style="margin-bottom:4px;">
+      <h2 class="ref-card-title">★ Starred Bookmarks</h2>
+      <span class="ref-pill">${starredLessons.length} Saved</span>
+    </div>
+    <p class="ref-body-text" style="margin-bottom:0;">
+      Every lesson or card you star is stored here for quick offline reading.
+    </p>
+  `;
+  container.appendChild(headerCard);
+
+  if (starredLessons.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "lesson-card";
+    empty.innerHTML = `
+      <h3 class="lesson-title">No Starred Bookmarks Yet</h3>
+      <p class="lesson-summary">Tap <strong>☆ Star</strong> on any lesson on Home or Search to store it on this page.</p>
+      <button class="btn btn-primary" id="bmExploreBtn">Browse Topics to Star</button>
+    `;
+    empty.querySelector("#bmExploreBtn").addEventListener("click", () => {
+      activeTab = "search";
+      render();
+    });
+    container.appendChild(empty);
+    return;
+  }
+
+  starredLessons.forEach((lesson) => {
+    const card = document.createElement("article");
+    card.className = "lesson-card";
+    card.innerHTML = `
+      <div class="card-thumb">${getTopicPictureSvg(lesson, 0)}</div>
+      <div class="badge-row">
+        <span class="badge badge-region">${lesson.region}</span>
+        <span class="badge badge-subject">${lesson.schoolSubject}</span>
+        <span class="badge badge-time">${lesson.minutes} min read</span>
+      </div>
+      <h3 class="lesson-title">${lesson.title}</h3>
+      <p class="lesson-meta">${lesson.origin} • ${lesson.textbookChapter}</p>
+      <p class="lesson-summary">${lesson.summary}</p>
+      <div class="btn-row">
+        <button class="btn btn-primary bm-open-btn">Open Lesson</button>
+        <button class="btn btn-secondary bm-unstar-btn">★ Starred (Remove)</button>
+      </div>
+    `;
+    card.querySelector(".bm-open-btn").addEventListener("click", () => {
+      activeLessonId = lesson.id;
+      render();
+    });
+    card.querySelector(".bm-unstar-btn").addEventListener("click", () => {
+      toggleBookmark(lesson.id);
+      render();
+    });
+    container.appendChild(card);
+  });
 }
 
 function renderLessonList(container, bookmarksOnly) {

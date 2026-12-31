@@ -58,6 +58,7 @@ public class MarkivaFrame extends JFrame {
     private static final String ROOT_APP = "root_app";
     private static final String CARD_HOME = "home";
     private static final String CARD_EXPLORE = "explore";
+    private static final String CARD_BOOKMARKS = "bookmarks";
     private static final String CARD_TEXTBOOK = "textbook";
     private static final String CARD_READER = "reader";
     private static final String CARD_QUIZ = "quiz";
@@ -108,8 +109,9 @@ public class MarkivaFrame extends JFrame {
     private final List<Integer> selectedAnswers = new ArrayList<>();
     private boolean currentQuestionChecked = false;
 
-    // Home & Progress dashboard
+    // Home, Bookmarks & Progress dashboard
     private JPanel homeContainer;
+    private JPanel bookmarksContainer;
     private JPanel progressContainer;
 
     // Textbook helper
@@ -166,6 +168,7 @@ public class MarkivaFrame extends JFrame {
         contentCards.setBackground(Theme.PARCHMENT_BG);
         contentCards.add(buildHomeCard(), CARD_HOME);
         contentCards.add(buildExploreCard(), CARD_EXPLORE);
+        contentCards.add(buildBookmarksCard(), CARD_BOOKMARKS);
         contentCards.add(buildTextbookCard(), CARD_TEXTBOOK);
         contentCards.add(buildReaderCard(), CARD_READER);
         contentCards.add(buildQuizCard(), CARD_QUIZ);
@@ -350,7 +353,7 @@ public class MarkivaFrame extends JFrame {
         navExploreBtn = createNavButton("Search Page", () -> showExploreView(false));
         navTextbookBtn = createNavButton("Textbook Helper", this::showTextbookView);
         navQuizBtn = createNavButton("Quiz Arena", () -> startQuiz(null));
-        navBookmarksBtn = createNavButton("Bookmarks", () -> showExploreView(true));
+        navBookmarksBtn = createNavButton("Bookmarks", this::showBookmarksView);
         navProgressBtn = createNavButton("User Account", this::showProgressView);
 
         topBrand.add(navHomeBtn);
@@ -597,7 +600,7 @@ public class MarkivaFrame extends JFrame {
         JButton goHistoryNotes = Theme.secondaryButton("History Notes");
         goHistoryNotes.addActionListener(e -> showTextbookView());
         JButton goBookmarks = Theme.secondaryButton("Bookmarks");
-        goBookmarks.addActionListener(e -> showExploreView(true));
+        goBookmarks.addActionListener(e -> showBookmarksView());
         quickRow.add(scanBtn);
         quickRow.add(go60sQuiz);
         quickRow.add(goHistoryNotes);
@@ -640,6 +643,58 @@ public class MarkivaFrame extends JFrame {
         homeContainer.revalidate();
         homeContainer.repaint();
         cardLayout.show(contentCards, CARD_HOME);
+    }
+
+    private JPanel buildBookmarksCard() {
+        bookmarksContainer = new JPanel();
+        bookmarksContainer.setLayout(new BoxLayout(bookmarksContainer, BoxLayout.Y_AXIS));
+        bookmarksContainer.setBackground(Theme.PARCHMENT_BG);
+        bookmarksContainer.setBorder(BorderFactory.createEmptyBorder(18, 22, 22, 22));
+
+        JScrollPane scrollPane = new JScrollPane(bookmarksContainer);
+        scrollPane.setBorder(null);
+        scrollPane.getVerticalScrollBar().setUnitIncrement(16);
+
+        JPanel wrapper = new JPanel(new BorderLayout());
+        wrapper.setBackground(Theme.PARCHMENT_BG);
+        wrapper.add(scrollPane, BorderLayout.CENTER);
+        return wrapper;
+    }
+
+    private void showBookmarksView() {
+        headerTitleLabel.setText("Starred Bookmarks");
+        filterBarPanel.setVisible(false);
+        highlightNavButton(navBookmarksBtn);
+
+        bookmarksContainer.removeAll();
+        List<Lesson> starred = service.searchLessons("", HeritageRegion.ALL, HeritageCategory.ALL, SchoolSubject.ALL, true, false);
+
+        JLabel countLbl = new JLabel("★ " + starred.size() + " Starred Bookmark" + (starred.size() == 1 ? "" : "s"));
+        countLbl.setFont(Theme.FONT_SUBHEADING);
+        countLbl.setForeground(Color.BLACK);
+        countLbl.setAlignmentX(Component.LEFT_ALIGNMENT);
+        bookmarksContainer.add(countLbl);
+        bookmarksContainer.add(Box.createVerticalStrut(10));
+
+        if (starred.isEmpty()) {
+            JPanel emptyPanel = new JPanel(new BorderLayout());
+            emptyPanel.setBackground(Theme.CARD_BG);
+            emptyPanel.setBorder(Theme.cardBorder());
+            emptyPanel.setMaximumSize(new Dimension(Integer.MAX_VALUE, 100));
+            JLabel msg = new JLabel("No starred bookmarks yet. Click ☆ Star on any lesson to store it here.");
+            msg.setFont(Theme.FONT_BODY);
+            msg.setForeground(Theme.TEXT_MUTED);
+            emptyPanel.add(msg, BorderLayout.CENTER);
+            bookmarksContainer.add(emptyPanel);
+        } else {
+            for (Lesson lesson : starred) {
+                bookmarksContainer.add(createLessonCard(lesson));
+                bookmarksContainer.add(Box.createVerticalStrut(12));
+            }
+        }
+        bookmarksContainer.revalidate();
+        bookmarksContainer.repaint();
+        cardLayout.show(contentCards, CARD_BOOKMARKS);
     }
 
     private JPanel buildExploreCard() {
