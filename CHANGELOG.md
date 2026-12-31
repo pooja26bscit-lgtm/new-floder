@@ -47,3 +47,8 @@ Its newest log, 2026-12-10__22-20-26.log, records the VS Code edits and git add/
 No root-path keylog matched this commit; start the promoted keylogger/Windows copy to populate that folder.
 
 ---
+
+## [v1.0.0] - 2026-12-31
+- Built Markiva Java Desktop App & Capacitor Android APK (pk/Markiva.apk).
+- Added compulsory login (Name, Email, Password, Class), Textbook Helper, Black & White theme, Home/Search/Bookmarks/Account tabs, and 4-figure visual galleries.
+
