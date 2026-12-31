@@ -3,21 +3,13 @@ const XP_PER_LESSON = 50;
 const XP_PER_CORRECT = 25;
 
 const CLASS_META = {
-  PRIMARY: { label: "Primary (Classes 1–5)", note: "Storytelling, festivals, and hands-on cultural traditions." },
-  MIDDLE: { label: "Middle School (Classes 6–8)", note: "Civilizations, crafts, culinary roots, and oral histories." },
-  HIGH: { label: "High School (Classes 9–12)", note: "Architecture, mathematics, scripts, and historical analysis." },
-  COLLEGE: { label: "College & Adult Learner", note: "In-depth cultural preservation, historiography, and global heritage." }
+  PRIMARY: { label: "Primary (Classes 1–5)", note: "Indian festivals, folk art, and simple heritage stories." },
+  MIDDLE: { label: "Middle School (Classes 6–8)", note: "Indian dances, handlooms, bamboo crafts, and spices." },
+  HIGH: { label: "High School (Classes 9–12)", note: "Stepwells, ancient Indian math, and architectural heritage." },
+  COLLEGE: { label: "College & Adult Learner", note: "Nalanda, Indian knowledge traditions, and cultural preservation." }
 };
 
-const REGIONS = ["All Regions", "Asia", "Europe", "Africa", "Americas", "Middle East", "Oceania"];
-const SCHOOL_SUBJECTS = [
-  "All School Subjects",
-  "History & Civics",
-  "Geography & Environment",
-  "Math & Geometry",
-  "Science & Materials",
-  "Art & Literature"
-];
+const REGIONS = ["All Regions of India", "North India", "South India", "East India", "West India", "Northeast India", "Pan-India"];
 const CATEGORIES = [
   "All Categories",
   "Architecture & Monuments",
@@ -27,482 +19,288 @@ const CATEGORIES = [
   "Scripts & Oral Traditions",
   "Crafts & Textiles"
 ];
+const SCHOOL_SUBJECTS = [
+  "All School Subjects",
+  "History & Civics",
+  "Geography & Environment",
+  "Math & Geometry",
+  "Science & Materials",
+  "Art & Literature"
+];
 
 const LESSONS = [
   {
-    id: "silk-road-bookmark",
-    title: "The Ancient Silk Road Bookmark",
-    subtitle: "Ornate Patterns, Traditional Dyes, and Centuries of Travel and Trade",
-    region: "Asia",
-    category: "Crafts & Textiles",
-    recommendedClass: "MIDDLE",
-    schoolSubject: "History & Civics",
-    schoolTopic: "Ancient Trade Routes & Cultural Exchange",
-    textbookChapter: "History Ch. 4: The Silk Road & Ancient Trade Networks",
-    textbookExplanation: "In your History textbook, the Silk Road was a network of land and sea routes linking East Asia, India, Persia, and the Mediterranean. Traders carried silk, spices, paper, and ideas—and left shared art patterns across continents.",
-    examTakeaways: ["Silk Road connected Asia, the Middle East, and Europe.", "Trade spread both goods and cultural traditions."],
-    flashcards: [
-      { front: "Silk Road", back: "Ancient trade network linking China, Central Asia, India, Persia, and Europe." },
-      { front: "Natural Dyes", back: "Colors made from plants, roots, and minerals used in traditional woven textiles." }
-    ],
-    era: "2nd Century BCE – 15th Century CE",
-    origin: "Xi'an to Samarkand & Mediterranean",
-    minutes: 5,
-    summary: "Explore ornate patterns, traditional dyes, and centuries of travel and trade along the Silk Road.",
-    sections: [
-      {
-        heading: "A Road of Ideas and Art",
-        body: "The Silk Road was not one single road. It was a web of caravan trails and oasis cities where merchants, scholars, and artists met and shared textiles, stories, and designs."
-      },
-      {
-        heading: "Traditional Dyes and Patterns",
-        body: "Weavers used natural plant and mineral dyes—like indigo, madder root, and walnut—to create lasting geometric and floral motifs on silk and paper bookmarks."
-      }
-    ],
-    keyFacts: [
-      "Connected East Asia with the Mediterranean for over 1,500 years.",
-      "Carried silk, paper-making, spices, and artistic motifs.",
-      "Saved offline for quick 5-minute reading."
-    ]
-  },
-  {
     id: "indus-stepwells",
     title: "Stepwells of Western India",
-    subtitle: "Rani ki Vav and the Sacred Geometry of Water",
-    region: "Asia",
+    subtitle: "Rani ki Vav and Smart Water Saving in Gujarat",
+    region: "West India",
     category: "Architecture & Monuments",
     recommendedClass: "HIGH",
     schoolSubject: "Geography & Environment",
     schoolTopic: "Water Conservation & Groundwater Table",
     textbookChapter: "Geography Ch. 3: Water Resources & Rainwater Harvesting",
-    textbookExplanation: "In your Geography textbook, the water table is the level underground where soil holds water. Stepwells like Rani ki Vav show this clearly: when water drops in summer, people walk down more steps to reach it.",
-    examTakeaways: ["Groundwater fills up during rainy months.", "Stepwells store water and keep the air cool."],
+    textbookExplanation: "In your Geography textbook, the water table is the level underground where soil holds water. Stepwells like Rani ki Vav show this clearly: when water drops in summer, people walk down more steps to reach it, and thick stone keeps the well cool.",
+    examTakeaways: ["Groundwater fills up during rainy monsoon months.", "Stepwells store water and keep the air cool."],
     flashcards: [
-      { front: "Water Table", back: "Underground level where soil and rock are saturated with water—stepwells descend to reach it year-round." },
-      { front: "Passive Cooling", back: "Using thick stone walls and deep shade below ground to lower air temperature without electricity." }
+      { front: "Water Table", back: "The underground level where soil holds water—stepwells descend to reach it all year." },
+      { front: "Vav / Baori", back: "Traditional Indian stepwell built to collect and cool rainwater." }
     ],
     era: "11th Century CE",
     origin: "Patan, Gujarat, India",
     minutes: 8,
     summary: "Learn how builders in old India made deep stone water wells that stayed cool and held water all year.",
     sections: [
-      {
-        heading: "Saving Rainwater in Dry Places",
-        body: "In dry parts of Gujarat and Rajasthan, heavy rain falls only for a few months. People built deep stone wells with steps, called vav or baori, to save rainwater underground so everyone had water all year."
-      },
-      {
-        heading: "Rani ki Vav: A Temple Going Down",
-        body: "Queen Udayamati built Rani ki Vav in the 11th century. Instead of going up like a tall building, it goes seven floors down into the earth with beautiful stone carvings."
-      },
-      {
-        heading: "A Cool Meeting Place",
-        body: "Stepwells were not only for drinking water. Thick stone walls and deep shade kept the air cool, so travelers and local people rested there during hot summers."
-      }
+      { heading: "Saving Rainwater in Dry Places", body: "In dry parts of Gujarat and Rajasthan, heavy rain falls only for a few months. People built deep stone wells with steps, called vav or baori, to save rainwater underground so everyone had water all year." },
+      { heading: "Rani ki Vav: A Temple Going Down", body: "Queen Udayamati built Rani ki Vav in the 11th century. Instead of going up like a tall building, it goes seven floors down into the earth with beautiful stone carvings." },
+      { heading: "A Cool Meeting Place", body: "Stepwells were not only for drinking water. Thick stone walls and deep shade kept the air cool, so travelers and local people rested there during hot summers." }
     ],
-    keyFacts: [
-      "Inscribed as a UNESCO World Heritage Site in 2014.",
-      "Built in the Maru-Gurjara architectural style using sandstone.",
-      "Features seven terraced levels reaching roughly 27 meters below ground."
-    ]
+    keyFacts: ["Rani ki Vav became a UNESCO World Heritage Site in 2014.", "Built in the Maru-Gurjara style using sandstone.", "Has seven levels going about 27 meters underground."]
   },
   {
-    id: "japanese-kintsugi",
-    title: "Kintsugi: The Art of Golden Joinery",
-    subtitle: "Mending Broken Ceramics with Lacquer and Gold",
-    region: "Asia",
-    category: "Crafts & Textiles",
-    recommendedClass: "MIDDLE",
-    schoolSubject: "Science & Materials",
-    schoolTopic: "Natural Polymers & Material Curing",
-    textbookChapter: "Science Ch. 4: Natural Polymers, Resins & Material Properties",
-    textbookExplanation: "Your Science textbook talks about how small parts join to make strong materials called polymers. In Kintsugi, natural tree sap joins with moisture in the air to turn into a hard, waterproof glue.",
-    examTakeaways: ["Tree sap hardens into a strong, waterproof glue.", "Fixing broken things avoids waste."],
-    flashcards: [
-      { front: "Urushi Polymer", back: "Natural tree sap that hardens via moisture-activated polymerization into a waterproof, food-safe resin." },
-      { front: "Wabi-Sabi", back: "Aesthetic principle appreciating natural aging, asymmetry, and repair." }
-    ],
-    era: "15th Century – Present",
-    origin: "Kyoto & Honshu, Japan",
-    minutes: 6,
-    summary: "See how Japanese artists fix broken bowls with tree sap and gold, showing that imperfection can be beautiful.",
-    sections: [
-      {
-        heading: "How It Started",
-        body: "Kintsugi means 'golden joinery'. Long ago in Japan, when a favorite tea bowl broke, artists did not throw it away. They fixed it carefully and made the crack shine with gold."
-      },
-      {
-        heading: "Using Natural Tree Sap",
-        body: "Artists use urushi, a natural sap from a tree. In warm, damp air, the sap dries into a strong, food-safe glue, and gold powder is dusted on top."
-      },
-      {
-        heading: "A Lesson About Life",
-        body: "Kintsugi teaches us not to hide mistakes or broken things. Fixing what we have with care makes it special."
-      }
-    ],
-    keyFacts: [
-      "Uses natural urushi tree sap rather than synthetic glue in traditional practice.",
-      "Closely linked to the aesthetics of wabi-sabi and chanoyu.",
-      "Three classic styles: crack (hibi), piece-method (makienaoshi), and joint-call (yobitsugi)."
-    ]
-  },
-  {
-    id: "west-african-griots",
-    title: "Griots: Living Libraries of West Africa",
-    subtitle: "Oral History, Genealogy, and the Kora",
-    region: "Africa",
+    id: "india-zero-decimal",
+    title: "Zero & the Decimal System of Ancient India",
+    subtitle: "How Aryabhata and Indian Scholars Changed World Math",
+    region: "North India",
     category: "Scripts & Oral Traditions",
-    recommendedClass: "COLLEGE",
-    schoolSubject: "History & Civics",
-    schoolTopic: "Oral Historiography & Medieval Mali Empire",
-    textbookChapter: "History Ch. 5: Kingdoms, Empires & Oral Historical Sources",
-    textbookExplanation: "History textbooks explain that we learn about the past from old objects, books, and spoken stories. West African griots show how spoken stories kept laws and kingdom history alive for hundreds of years.",
-    examTakeaways: ["Spoken stories are important history sources.", "The Mali Empire grew strong in the 13th century."],
-    flashcards: [
-      { front: "Jali / Griot", back: "West African oral historian, genealogist, poet, and diplomatic mediator." },
-      { front: "Kora Acoustics", back: "21-string calabash harp-lute whose gourd acts as a natural sound resonator." }
-    ],
-    era: "13th Century – Present",
-    origin: "Mali, Senegal, Guinea & The Gambia",
-    minutes: 7,
-    summary: "Meet the storytellers of West Africa who remember centuries of history through songs and a 21-string harp.",
-    sections: [
-      {
-        heading: "Keepers of History",
-        body: "In West Africa, griots (also called jali) are trained storytellers and historians. Before books were common, they remembered family trees, laws, and famous stories like King Sundiata."
-      },
-      {
-        heading: "Music with the Kora",
-        body: "Griots often play a 21-string instrument called a kora. Made from a large dried gourd and wood, its gentle music helps listeners remember the stories."
-      }
-    ],
-    keyFacts: [
-      "The Mandé Charter (Kouroukan Fouga) is preserved through griot oral transmission.",
-      "A traditional kora has 21 strings—11 played by the left hand and 10 by the right.",
-      "Griots historically acted as royal advisors and conflict mediators."
-    ]
-  },
-  {
-    id: "andes-quipu",
-    title: "Quipu: Knotted Records of the Andes",
-    subtitle: "Tactile Information Systems of the Inca Empire",
-    region: "Americas",
-    category: "Scripts & Oral Traditions",
-    recommendedClass: "COLLEGE",
-    schoolSubject: "Math & Geometry",
-    schoolTopic: "Base-10 Positional Number Systems",
-    textbookChapter: "Mathematics Ch. 1: Place Value & Positional Number Systems",
-    textbookExplanation: "In Math, place value means where a number sits tells us if it is ones, tens, or hundreds. Inca quipus show this with knots: high knots mean 100s, middle knots mean 10s, and low knots mean 1s.",
-    examTakeaways: ["Base-10 groups numbers by 1, 10, 100, and 1000.", "Knots can show place value without written numbers."],
-    flashcards: [
-      { front: "Base-10 Place Value", back: "Higher knots on a cord represent 100s and 10s, while the lowest knot represents 1s." },
-      { front: "Quipucamayoc", back: "Trained Inca record-keeper who encoded census and tribute data in knotted cords." }
-    ],
-    era: "c. 1400 – 1532 CE",
-    origin: "Cusco & Andean South America",
-    minutes: 7,
-    summary: "See how the Inca people counted and saved records using knotted strings instead of writing on paper.",
-    sections: [
-      {
-        heading: "What Is a Quipu?",
-        body: "A quipu is made of one main string with many colored strings hanging down. Trained helpers tied knots in different places to record numbers and facts."
-      },
-      {
-        heading: "Counting in Tens",
-        body: "Quipus used groups of ten—just like our math today! Knots near the top stood for hundreds, middle knots for tens, and bottom knots for ones."
-      }
-    ],
-    keyFacts: [
-      "Quipucamayocs ('keepers of the knots') managed imperial censuses and storehouses.",
-      "Made from spun cotton or alpaca and llama wool.",
-      "Used a base-10 positional system with distinct knot types."
-    ]
-  },
-  {
-    id: "alhambra-geometry",
-    title: "Tessellations of the Alhambra",
-    subtitle: "Mathematics, Light, and Poetry in Nasrid Granada",
-    region: "Europe",
-    category: "Architecture & Monuments",
     recommendedClass: "HIGH",
     schoolSubject: "Math & Geometry",
-    schoolTopic: "Geometric Tessellations & Plane Symmetry",
-    textbookChapter: "Mathematics Ch. 10: Symmetry, Rotations & Tessellations",
-    textbookExplanation: "Geometry textbooks teach that tessellations are shapes that repeat with no gaps. The Alhambra palace shows all 17 mathematical wallpaper symmetry groups using turns and mirror flips.",
-    examTakeaways: ["Shapes in a tessellation fit with zero gaps.", "Symmetry uses turns, slides, and mirror flips."],
+    schoolTopic: "Zero, Place Value & Base-10 Numbers",
+    textbookChapter: "Mathematics Ch. 1: Place Value & Indian Number System",
+    textbookExplanation: "Your Math textbook uses zero (0) and groups of 10 every day. Ancient Indian scholars like Aryabhata and Brahmagupta gave the world the symbol for zero and place-value rules, making big calculations simple.",
+    examTakeaways: ["Zero acts as a placeholder in base-10 place value.", "Brahmagupta wrote clear rules for adding and subtracting with zero."],
     flashcards: [
-      { front: "Tessellation", back: "Covering a flat surface with repeating geometric tiles without gaps or overlaps." },
-      { front: "17 Symmetry Groups", back: "All mathematically possible 2D repeating patterns—rotations, reflections, and glide reflections." }
+      { front: "Shunya", back: "Sanskrit word for 'zero' or 'empty' used in ancient Indian math." },
+      { front: "Place Value", back: "Where a digit sits (ones, tens, hundreds) tells its value." }
     ],
-    era: "13th – 14th Century CE",
-    origin: "Granada, Spain",
-    minutes: 8,
-    summary: "Discover how builders in Spain used repeating math shapes, poetry, and water fountains in the Alhambra palace.",
+    era: "5th – 7th Century CE",
+    origin: "Kusumapura (Patna) & Bhinmal, India",
+    minutes: 6,
+    summary: "See how ancient Indian mathematicians invented zero and the base-10 place-value system used worldwide today.",
     sections: [
-      {
-        heading: "Repeating Shapes Without Gaps",
-        body: "The walls of the Alhambra are covered in colorful tiles that fit together like a puzzle with no empty spaces. These repeating shapes follow real math rules!"
-      },
-      {
-        heading: "Poems & Cool Water",
-        body: "Walls have short poems carved into the stone, while fountains and water channels cool the air and make peaceful sounds."
-      }
+      { heading: "Why Zero Was a Big Idea", body: "Before zero, writing numbers like 105 or 1000 was confusing. Indian scholars used a dot or circle called shunya (meaning 'empty') to hold an empty place." },
+      { heading: "Aryabhata and Brahmagupta", body: "Aryabhata used place-value math in astronomy, and Brahmagupta wrote the first clear rules for working with zero and negative numbers." }
     ],
-    keyFacts: [
-      "Built primarily under the Nasrid dynasty in the Emirate of Granada.",
-      "Famed for muqarnas (honeycomb) vaulting and carved stucco.",
-      "Inspired M. C. Escher's 20th-century studies of plane symmetry."
-    ]
+    keyFacts: ["Shunya is the Sanskrit word for zero.", "The Bakhshali manuscript shows early Indian dot-zero symbols.", "Indian numerals traveled from India to the Arab world and Europe."]
   },
   {
-    id: "levant-mezze",
-    title: "Hospitality & Spice in Levantine Cuisine",
-    subtitle: "Bread, Olive Oil, and Shared Tables Across the Eastern Mediterranean",
-    region: "Middle East",
-    category: "Culinary Traditions",
+    id: "madhubani-folk-art",
+    title: "Madhubani Folk Painting of Bihar",
+    subtitle: "Natural Dyes, Symmetry & Stories on Mud Walls",
+    region: "East India",
+    category: "Crafts & Textiles",
     recommendedClass: "PRIMARY",
-    schoolSubject: "Science & Materials",
-    schoolTopic: "Food Preservation & Mediterranean Plants",
-    textbookChapter: "Science Ch. 2: Microorganisms, Fermentation & Food Preservation",
-    textbookExplanation: "Science textbooks explain that good bacteria can help keep food fresh. Turning milk into thick labneh and salting olives stops bad germs from spoiling the food.",
-    examTakeaways: ["Good bacteria help preserve yogurt and pickles.", "Drying and salting keep food fresh longer."],
+    schoolSubject: "Art & Literature",
+    schoolTopic: "Natural Dyes, Folk Art & Visual Symmetry",
+    textbookChapter: "Language & Art Ch. 4: Indian Folk Art & Natural Colors",
+    textbookExplanation: "Art textbooks teach how artists use lines, symmetry, and natural colors. In Mithila (Bihar), women painted Madhubani art on walls using rice paste, turmeric, indigo, and flower petals.",
+    examTakeaways: ["Madhubani uses natural plant and mineral colors.", "Every empty space is filled with leaves, fish, or geometric lines."],
     flashcards: [
-      { front: "Fermentation", back: "Beneficial bacteria turn yogurt into tangy labneh and preserve vegetables naturally." },
-      { front: "Za'atar Blend", back: "Wild thyme + toasted sesame seeds + tangy sumac berries." }
+      { front: "Madhubani", back: "Traditional folk painting from Bihar using natural plant colors." },
+      { front: "Natural Dyes", back: "Colors made from turmeric, indigo, leaves, and rice paste." }
     ],
     era: "Ancient – Present",
-    origin: "Lebanon, Syria, Jordan & Palestine",
+    origin: "Mithila, Bihar, India",
     minutes: 6,
-    summary: "Learn how families in the Middle East share small dishes, herbs, and fresh bread to welcome guests.",
+    summary: "Explore colorful Madhubani paintings made with natural plant colors, bamboo twigs, and traditional Indian stories.",
     sections: [
-      {
-        heading: "Sharing at the Table",
-        body: "Mezze means putting many small plates of food in the middle of the table—like hummus, fresh salad, and warm bread—so everyone shares and talks together."
-      },
-      {
-        heading: "Za'atar and Olive Oil",
-        body: "Za'atar is a tasty mix of wild thyme, toasted sesame seeds, and tangy sumac. People dip warm bread in olive oil and za'atar."
-      }
+      { heading: "Art Made from Nature", body: "Instead of chemical paint, artists used turmeric for yellow, indigo for blue, rice paste for white, and lamp soot for black." },
+      { heading: "Stories of Nature and Festivals", body: "Paintings show peacocks, lotus flowers, the sun, and village life—bringing joy and good luck to homes during weddings and festivals." }
     ],
-    keyFacts: [
-      "Sumac provides bright citrus-like acidity without lemon juice.",
-      "Ancient olive trees in the Levant can live for over a thousand years.",
-      "Hospitality (karam) is a central cultural value expressed through shared food."
-    ]
+    keyFacts: ["Also called Mithila painting after the Mithila region of Bihar.", "Artists traditionally use bamboo sticks wrapped in cotton as brushes.", "Often features double-line borders and repeating patterns."]
   },
   {
-    id: "maori-whakairo",
-    title: "Māori Whakairo & Kapa Haka",
-    subtitle: "Carved Whakapapa and Living Performance in Aotearoa",
-    region: "Oceania",
+    id: "bharatanatyam-dance",
+    title: "Bharatanatyam: Classical Dance of India",
+    subtitle: "Hand Gestures (Mudras), Rhythm & Storytelling",
+    region: "South India",
     category: "Performing Arts & Music",
     recommendedClass: "MIDDLE",
     schoolSubject: "Art & Literature",
-    schoolTopic: "Symbolism, Carving & Oral Storytelling",
-    textbookChapter: "Social Studies Ch. 6: Cultural Identity, Symbolism & Community",
-    textbookExplanation: "Social Studies textbooks show how people use art and buildings to tell their story. A Māori meeting house uses carved wood to show family roots and bring neighbors together.",
-    examTakeaways: ["Buildings and carvings can record family history.", "Songs and dances keep language alive."],
+    schoolTopic: "Expression, Rhythm & Indian Performing Arts",
+    textbookChapter: "Social Studies Ch. 6: Classical Dances & Cultural Heritage of India",
+    textbookExplanation: "Social Studies textbooks explain India's eight classical dances. Bharatanatyam from Tamil Nadu uses hand signs (mudras), footwork (tala), and facial expressions (abhinaya) to tell stories without speaking.",
+    examTakeaways: ["Bharatanatyam comes from Tamil Nadu in South India.", "Mudras are hand gestures that express ideas and stories."],
     flashcards: [
-      { front: "Whakapapa", back: "Genealogical framework connecting people, ancestors, and the natural environment." },
-      { front: "Wharenui", back: "Carved Māori meeting house symbolically structured like an ancestor's body." }
+      { front: "Mudra", back: "Meaningful hand gesture used in Indian classical dance." },
+      { front: "Tala", back: "Musical rhythm cycle followed by dancers and drummers." }
     ],
-    era: "Pre-European – Present",
-    origin: "Aotearoa (New Zealand)",
+    era: "Ancient (Natyashastra) – Present",
+    origin: "Tamil Nadu, South India",
     minutes: 7,
-    summary: "Learn how Māori wood carving and group songs pass down family stories and respect for nature.",
+    summary: "Discover how Bharatanatyam dancers use hand signs, music, and graceful steps to tell Indian stories.",
     sections: [
-      {
-        heading: "A House Shaped Like an Ancestor",
-        body: "A Māori meeting house (wharenui) stands for a family ancestor. The top beam is the spine, the roof beams are ribs, and the carvings tell family stories."
-      },
-      {
-        heading: "Songs and Dances Together",
-        body: "Kapa haka brings people together to sing, dance, and welcome guests with energy and pride."
-      }
+      { heading: "Speaking with Hands and Eyes", body: "Dancers use mudras—special shapes with their fingers—to show a lotus, a deer, rain, or joy. Every movement has a clear meaning." },
+      { heading: "Music and Rhythm Together", body: "Dancers wear ankle bells (ghungroo) that match the beat of Carnatic music and drums." }
     ],
-    keyFacts: [
-      "Whakapapa traces interconnected lineage between people, ancestors, and nature.",
-      "Kapa haka combines vocal harmony, rhythmic movement, and storytelling.",
-      "Te Matatini is the premier national kapa haka festival in Aotearoa."
-    ]
+    keyFacts: ["Described in the ancient text Natyashastra.", "Combines Bhava (expression), Raga (melody), and Tala (rhythm).", "One of India's oldest living classical dance forms."]
   },
   {
-    id: "dia-de-muertos",
-    title: "Día de los Muertos: Memory in Color",
-    subtitle: "Ofrendas, Marigolds, and Mesoamerican Remembrance",
-    region: "Americas",
+    id: "nalanda-university",
+    title: "Nalanda: Ancient Center of Learning",
+    subtitle: "Libraries, Debate & Scholars from Across Asia",
+    region: "East India",
+    category: "Scripts & Oral Traditions",
+    recommendedClass: "COLLEGE",
+    schoolSubject: "History & Civics",
+    schoolTopic: "Ancient Indian Universities & Knowledge Exchange",
+    textbookChapter: "History Ch. 5: Ancient Indian Education & Nalanda Mahavihara",
+    textbookExplanation: "History textbooks describe Nalanda in Bihar as one of the world's first residential universities. Students from India, China, Korea, and Tibet lived there to study astronomy, medicine, logic, and literature.",
+    examTakeaways: ["Nalanda flourished from the 5th to 12th century CE in Bihar.", "Scholars like Xuanzang wrote detailed accounts of Nalanda's libraries."],
+    flashcards: [
+      { front: "Nalanda", back: "Ancient residential university in Bihar attracting scholars across Asia." },
+      { front: "Ratnasagara", back: "One of Nalanda's famous multi-story library buildings." }
+    ],
+    era: "5th – 12th Century CE",
+    origin: "Nalanda, Bihar, India",
+    minutes: 7,
+    summary: "Learn about Nalanda, India's famous ancient university where thousands of students lived and studied together.",
+    sections: [
+      { heading: "A Campus Ahead of Its Time", body: "Nalanda had brick monasteries, lecture halls, and three huge library buildings—Ratnasagara, Ratnadadhi, and Ratnaranjaka." },
+      { heading: "Open Debate and Discovery", body: "Students learned by asking questions and debating ideas respectfully with teachers from many lands." }
+    ],
+    keyFacts: ["Inscribed as a UNESCO World Heritage Site in 2016.", "Housed up to 10,000 students and 2,000 teachers at its peak.", "Taught medicine, grammar, logic, math, and astronomy."]
+  },
+  {
+    id: "ayurveda-spices",
+    title: "Ayurveda & Medicinal Spices of India",
+    subtitle: "Turmeric, Tulsi & Traditional Science of Health",
+    region: "South India",
+    category: "Culinary Traditions",
+    recommendedClass: "PRIMARY",
+    schoolSubject: "Science & Materials",
+    schoolTopic: "Medicinal Plants, Spices & Everyday Health",
+    textbookChapter: "Science Ch. 2: Medicinal Plants & Food Nutrition in India",
+    textbookExplanation: "Science textbooks explain how plants help keep our bodies healthy. Traditional Indian kitchens and Ayurveda use turmeric (haldi), tulsi, ginger, and black pepper for their natural healing properties.",
+    examTakeaways: ["Turmeric contains curcumin, known for soothing inflammation.", "India's Malabar Coast in Kerala was famous worldwide for black pepper and cardamom."],
+    flashcards: [
+      { front: "Ayurveda", back: "Ancient Indian system of health and natural balance." },
+      { front: "Tulsi", back: "Holy basil plant widely used in Indian homes for immunity." }
+    ],
+    era: "Ancient – Present",
+    origin: "Kerala & Pan-India",
+    minutes: 6,
+    summary: "See how Indian families use kitchen spices like turmeric, tulsi, and ginger as everyday natural science.",
+    sections: [
+      { heading: "Kitchen as a Medicine Box", body: "In Indian homes, warm turmeric milk helps soothe a cough, and tulsi tea helps when you have a cold. These habits come from centuries of observation." },
+      { heading: "The Spice Coast of Kerala", body: "Kerala's warm, rainy climate grows black pepper, cardamom, and cinnamon—spices that once brought ships from all over the world to India." }
+    ],
+    keyFacts: ["Ayurveda means 'knowledge of life' in Sanskrit.", "Charaka Samhita and Sushruta Samhita are classic Indian medical texts.", "India is one of the world's largest producers of spices."]
+  },
+  {
+    id: "kalamkari-textiles",
+    title: "Kalamkari & Indian Handloom Heritage",
+    subtitle: "Hand-Drawn Cotton Fabrics & Natural Plant Dyes",
+    region: "South India",
+    category: "Crafts & Textiles",
+    recommendedClass: "MIDDLE",
+    schoolSubject: "Science & Materials",
+    schoolTopic: "Natural Dyes, Mordants & Cotton Fibers",
+    textbookChapter: "Science Ch. 4: Natural Fibers & Dye Chemistry",
+    textbookExplanation: "Science textbooks teach about natural cotton fibers and how dyes stick to cloth. Kalamkari artists in Andhra Pradesh use bamboo pens and natural alum (mordant) so plant colors stay bright even after washing.",
+    examTakeaways: ["Kalamkari means 'pen work' (kalam = pen, kari = craft).", "Alum acts as a mordant to bond natural dye to cotton."],
+    flashcards: [
+      { front: "Kalamkari", back: "Traditional Indian textile art made with a bamboo pen and natural dyes." },
+      { front: "Mordant", back: "A natural helper like alum that fixes dye onto cotton fabric." }
+    ],
+    era: "16th Century – Present",
+    origin: "Srikalahasti & Machilipatnam, Andhra Pradesh",
+    minutes: 6,
+    summary: "Discover how Indian weavers and painters turn cotton cloth into colorful art using bamboo pens and plant dyes.",
+    sections: [
+      { heading: "Drawing with a Bamboo Pen", body: "Artists dip a pointed bamboo stick in fermented jaggery and iron water to draw crisp black outlines on cotton cloth." },
+      { heading: "Colors That Last", body: "Washing the cloth in running river water and boiling it with madder root and myrobalan locks the colors into the cotton." }
+    ],
+    keyFacts: ["Two famous styles: Srikalahasti (hand-drawn) and Machilipatnam (block-printed).", "Uses cotton cloth treated with milk and myrobalan.", "Part of India's rich handloom textile tradition."]
+  },
+  {
+    id: "diwali-pongal-festivals",
+    title: "Diwali & Pongal: Festivals of Light and Harvest",
+    subtitle: "Seasonal Rhythms, Lamps & Gratitude Across India",
+    region: "Pan-India",
     category: "Festivals & Rituals",
     recommendedClass: "PRIMARY",
-    schoolSubject: "Art & Literature",
-    schoolTopic: "Cultural Symbolism & Folk Art",
-    textbookChapter: "Language & Art Ch. 4: Cultural Festivals & Visual Symbolism",
-    textbookExplanation: "Art and Language textbooks explain how colors and objects can stand for big ideas. In Día de los Muertos, marigolds and candles stand for love, light, and family memory.",
-    examTakeaways: ["Cultures blend old and new traditions together.", "Colors and flowers can carry special meaning."],
+    schoolSubject: "History & Civics",
+    schoolTopic: "Indian Seasons, Harvests & Community Festivals",
+    textbookChapter: "Social Studies Ch. 3: Festivals of India & Harvest Traditions",
+    textbookExplanation: "Social Studies textbooks explain that Indian festivals follow seasons and farming cycles. Diwali celebrates light over darkness with clay lamps (diyas), while Pongal, Makar Sankranti, and Baisakhi thank nature for the harvest.",
+    examTakeaways: ["Harvest festivals include Pongal (Tamil Nadu), Bihu (Assam), and Lohri (Punjab).", "Clay diyas and rangoli use natural materials from local soil and rice."],
     flashcards: [
-      { front: "Ofrenda", back: "Multi-tiered remembrance altar featuring photos, candles, water, and favorite foods." },
-      { front: "Cempasúchil", back: "Bright orange Mexican marigold whose scent and color symbolize guiding light." }
+      { front: "Diya", back: "Small handmade clay lamp lit during Indian festivals." },
+      { front: "Pongal", back: "South Indian harvest festival thanking the sun and farmers." }
     ],
-    era: "Pre-Hispanic Roots – Present",
-    origin: "Mexico & Mesoamerica",
-    minutes: 6,
-    summary: "Learn how families in Mexico remember loved ones with bright orange flowers, candles, and favorite foods.",
+    era: "Ancient – Present",
+    origin: "Across All States of India",
+    minutes: 5,
+    summary: "Celebrate how Indian festivals bring families together with clay lamps, rangoli art, and harvest feasts.",
     sections: [
-      {
-        heading: "Making a Memory Table",
-        body: "Families set up a colorful table at home called an ofrenda. They put photos, candles, sweet bread, and favorite foods to remember loved ones with joy."
-      },
-      {
-        heading: "Bright Orange Marigolds",
-        body: "People spread bright orange marigold petals (cempasúchil) because their bright color and smell are believed to guide spirits home."
-      }
+      { heading: "Clay Lamps and Rangoli", body: "During Diwali, families light earthen diyas and draw colorful rangoli patterns at the doorway to welcome guests and spread joy." },
+      { heading: "Thanking Nature for the Harvest", body: "In January, Pongal in Tamil Nadu, Makar Sankranti across India, and Magh Bihu in Assam celebrate fresh rice, sugarcane, and sunny days." }
     ],
-    keyFacts: [
-      "Recognized by UNESCO as Intangible Cultural Heritage of Humanity in 2008.",
-      "Ofrendas traditionally include elements of earth, wind, fire, and water.",
-      "Cempasúchil comes from the Nahuatl word cempohualxochitl ('twenty flowers')."
-    ]
+    keyFacts: ["Rangoli patterns often use rice flour, which also feeds small birds and ants.", "Harvest festivals happen across every region of India.", "Festivals pass down stories, songs, and recipes to younger generations."]
+  },
+  {
+    id: "northeast-bamboo-craft",
+    title: "Bamboo Craft & Living Bridges of Northeast India",
+    subtitle: "Eco-Friendly Engineering in Assam, Nagaland & Meghalaya",
+    region: "Northeast India",
+    category: "Architecture & Monuments",
+    recommendedClass: "MIDDLE",
+    schoolSubject: "Geography & Environment",
+    schoolTopic: "Sustainable Materials & Living Root Bridges",
+    textbookChapter: "Geography Ch. 6: Natural Vegetation & Sustainable Living in Northeast India",
+    textbookExplanation: "Geography textbooks highlight heavy rainfall and lush forests in Northeast India. Communities weave strong bamboo baskets and guide rubber-tree roots across rivers to grow living bridges that last for centuries.",
+    examTakeaways: ["Living root bridges in Meghalaya grow stronger over decades.", "Bamboo grows fast and replaces plastic and steel in daily crafts."],
+    flashcards: [
+      { front: "Living Root Bridge", back: "Eco-friendly bridge grown from rubber-tree roots in Meghalaya." },
+      { front: "Bamboo Craft", back: "Lightweight, renewable Indian craft used for homes, baskets, and music." }
+    ],
+    era: "Traditional – Present",
+    origin: "Meghalaya, Assam & Nagaland, India",
+    minutes: 6,
+    summary: "Explore how people in Northeast India build living tree-root bridges and weave everyday tools from bamboo.",
+    sections: [
+      { heading: "Bridges That Grow Alive", body: "In rainy Meghalaya, wooden bridges rot quickly. Khasi and Jaintia communities gently guide aerial roots of rubber fig trees across streams until they form strong, living bridges." },
+      { heading: "Bamboo for Everything", body: "Across Assam and Nagaland, artisans weave bamboo into water bottles, houses, baskets, and musical flutes—a zero-waste tradition." }
+    ],
+    keyFacts: ["Bamboo is actually a giant, fast-growing grass.", "Meghalaya's living root bridges can hold dozens of people safely.", "Showcases deep harmony between Indian communities and forest ecology."]
   }
 ];
 
 const QUIZ_QUESTIONS = [
-  {
-    id: "q-stepwells-1",
-    lessonId: "indus-stepwells",
-    prompt: "Why were stepwells like Rani ki Vav built with descending terraced levels?",
-    options: [
-      "To follow seasonal changes in the groundwater table while providing shade",
-      "To serve as defensive underground fortresses against cavalry",
-      "To store grain above the monsoon flood line",
-      "To function as astronomical observatories"
-    ],
-    correctIndex: 0,
-    explanation: "Descending flights of steps allowed communities to reach water year-round as the water table rose and fell."
-  },
-  {
-    id: "q-stepwells-2",
-    lessonId: "indus-stepwells",
-    prompt: "In which Indian state is the 11th-century Rani ki Vav stepwell located?",
-    options: ["Kerala", "Gujarat", "Assam", "Odisha"],
-    correctIndex: 1,
-    explanation: "Rani ki Vav is located in Patan, Gujarat, and was inscribed as a UNESCO World Heritage Site in 2014."
-  },
-  {
-    id: "q-kintsugi-1",
-    lessonId: "japanese-kintsugi",
-    prompt: "What natural material forms the traditional adhesive in Japanese kintsugi?",
-    options: ["Pine resin mixed with beeswax", "Urushi sap from the Japanese lacquer tree", "Rice starch paste", "Lime mortar"],
-    correctIndex: 1,
-    explanation: "Traditional kintsugi uses urushi tree sap, which cures into a durable, food-safe lacquer before being dusted with gold."
-  },
-  {
-    id: "q-kintsugi-2",
-    lessonId: "japanese-kintsugi",
-    prompt: "Which Japanese aesthetic philosophy is most closely associated with kintsugi?",
-    options: ["Wabi-sabi", "Ikebana", "Origami", "Kabuki"],
-    correctIndex: 0,
-    explanation: "Wabi-sabi embraces imperfection, transience, and visible history."
-  },
-  {
-    id: "q-griots-1",
-    lessonId: "west-african-griots",
-    prompt: "What is the traditional 21-string bridge-harp played by many West African griots?",
-    options: ["Sitar", "Kora", "Oud", "Balalaika"],
-    correctIndex: 1,
-    explanation: "The kora is a 21-string harp-lute made from a calabash gourd and hardwood neck."
-  },
-  {
-    id: "q-griots-2",
-    lessonId: "west-african-griots",
-    prompt: "Which historical epic is famously preserved by Mandé griots?",
-    options: ["The Epic of Gilgamesh", "The Epic of Sundiata", "The Kalevala", "The Tale of Genji"],
-    correctIndex: 1,
-    explanation: "The Epic of Sundiata recounts the life of Sundiata Keita, founder of the 13th-century Mali Empire."
-  },
-  {
-    id: "q-quipu-1",
-    lessonId: "andes-quipu",
-    prompt: "What numerical base did Inca quipus use to record censuses and tributes?",
-    options: ["Base 2 (binary)", "Base 10 (decimal)", "Base 12 (duodecimal)", "Base 60 (sexagesimal)"],
-    correctIndex: 1,
-    explanation: "Quipucamayocs encoded numbers in a base-10 positional system using distinct knot types."
-  },
-  {
-    id: "q-quipu-2",
-    lessonId: "andes-quipu",
-    prompt: "Who were the trained specialists responsible for creating and reading quipus?",
-    options: ["Quipucamayocs", "Samurai", "Druids", "Skalds"],
-    correctIndex: 0,
-    explanation: "Quipucamayocs ('keepers of the knots') maintained imperial records across the Inca road network."
-  },
-  {
-    id: "q-alhambra-1",
-    lessonId: "alhambra-geometry",
-    prompt: "Which mathematical property is famously illustrated by the tilework of the Alhambra?",
-    options: ["Non-Euclidean hyperbolic domes", "All 17 planar wallpaper symmetry groups", "Fibonacci spiral staircases", "Prime-number column spacing"],
-    correctIndex: 1,
-    explanation: "The Alhambra's geometric mosaics exhibit all 17 two-dimensional wallpaper symmetry groups."
-  },
-  {
-    id: "q-alhambra-2",
-    lessonId: "alhambra-geometry",
-    prompt: "Which dynasty built the core palaces of the Alhambra in Granada?",
-    options: ["Nasrid dynasty", "Mughal dynasty", "Ming dynasty", "Plantagenet dynasty"],
-    correctIndex: 0,
-    explanation: "The Nasrid dynasty constructed the Alhambra's iconic palaces during the 13th and 14th centuries."
-  },
-  {
-    id: "q-levant-1",
-    lessonId: "levant-mezze",
-    prompt: "Which three core ingredients traditionally make up Levantine za'atar?",
-    options: ["Cinnamon, cloves, and nutmeg", "Wild thyme, toasted sesame seeds, and sumac", "Turmeric, cumin, and fenugreek", "Saffron, cardamom, and rosewater"],
-    correctIndex: 1,
-    explanation: "Za'atar blends wild thyme with nutty toasted sesame seeds and tangy crimson sumac."
-  },
-  {
-    id: "q-levant-2",
-    lessonId: "levant-mezze",
-    prompt: "What does the tradition of mezze primarily emphasize in Levantine dining?",
-    options: ["Strict silent individual courses", "Communal sharing and unhurried hospitality", "Cooking exclusively over volcanic stone", "Serving desserts before savory dishes"],
-    correctIndex: 1,
-    explanation: "Mezze centers on shared small plates that encourage conversation and community."
-  },
-  {
-    id: "q-maori-1",
-    lessonId: "maori-whakairo",
-    prompt: "In Māori culture, what does a traditional meeting house (wharenui) symbolically represent?",
-    options: ["A sailing canoe's mast", "The body of an ancestor", "A volcanic crater", "A constellation of stars"],
-    correctIndex: 1,
-    explanation: "The wharenui embodies an ancestor—with ridgepole as spine, rafters as ribs, and carvings recording whakapapa."
-  },
-  {
-    id: "q-maori-2",
-    lessonId: "maori-whakairo",
-    prompt: "What is the premier national kapa haka festival held in Aotearoa (New Zealand)?",
-    options: ["Te Matatini", "Inti Raymi", "Gion Matsuri", "Naadam"],
-    correctIndex: 0,
-    explanation: "Te Matatini celebrates excellence in Māori performing arts across Aotearoa."
-  },
-  {
-    id: "q-muertos-1",
-    lessonId: "dia-de-muertos",
-    prompt: "Which flower is traditionally used to guide spirits home to Día de los Muertos ofrendas?",
-    options: ["Lotus", "Cempasúchil (Mexican marigold)", "Cherry blossom", "Bluebell"],
-    correctIndex: 1,
-    explanation: "Cempasúchil petals are laid in bright orange paths to guide loved ones' spirits home."
-  },
-  {
-    id: "q-muertos-2",
-    lessonId: "dia-de-muertos",
-    prompt: "In what year was Día de los Muertos inscribed by UNESCO as Intangible Cultural Heritage?",
-    options: ["1985", "1996", "2008", "2020"],
-    correctIndex: 2,
-    explanation: "UNESCO inscribed the Indigenous festivity dedicated to the dead in 2008."
-  }
+  { id: "q-stepwells-1", lessonId: "indus-stepwells", prompt: "Why were stepwells like Rani ki Vav built with steps going down?", options: ["To reach underground water all year and stay cool", "To hide treasure from ships", "To grow rice underwater", "To watch stars at night"], correctIndex: 0, explanation: "Steps allowed people to reach groundwater even when the water level dropped in summer." },
+  { id: "q-stepwells-2", lessonId: "indus-stepwells", prompt: "In which Indian state is Rani ki Vav located?", options: ["Kerala", "Gujarat", "Assam", "Odisha"], correctIndex: 1, explanation: "Rani ki Vav is in Patan, Gujarat, and is a UNESCO World Heritage Site." },
+  { id: "q-zero-1", lessonId: "india-zero-decimal", prompt: "What does the Sanskrit word 'shunya' mean in Indian mathematics?", options: ["Ten", "Zero or empty", "Triangle", "Infinity"], correctIndex: 1, explanation: "Shunya means zero or empty, used as a placeholder in India's base-10 system." },
+  { id: "q-zero-2", lessonId: "india-zero-decimal", prompt: "Which ancient Indian mathematician wrote rules for adding and subtracting with zero?", options: ["Brahmagupta", "Euclid", "Pythagoras", "Newton"], correctIndex: 0, explanation: "Brahmagupta wrote clear rules for zero and negative numbers in the 7th century CE." },
+  { id: "q-madhubani-1", lessonId: "madhubani-folk-art", prompt: "Which Indian state is the home of Madhubani (Mithila) folk painting?", options: ["Punjab", "Bihar", "Goa", "Kerala"], correctIndex: 1, explanation: "Madhubani painting comes from the Mithila region of Bihar." },
+  { id: "q-madhubani-2", lessonId: "madhubani-folk-art", prompt: "What do traditional Madhubani artists use to make yellow color?", options: ["Turmeric", "Plastic paint", "Chalk", "Sand"], correctIndex: 0, explanation: "Artists use natural plant ingredients like turmeric for yellow and indigo for blue." },
+  { id: "q-dance-1", lessonId: "bharatanatyam-dance", prompt: "Which South Indian state is the birthplace of Bharatanatyam?", options: ["Tamil Nadu", "Assam", "Rajasthan", "Haryana"], correctIndex: 0, explanation: "Bharatanatyam is a classical dance form from Tamil Nadu." },
+  { id: "q-dance-2", lessonId: "bharatanatyam-dance", prompt: "What are 'mudras' in Bharatanatyam?", options: ["Hand gestures that tell a story", "Drums", "Stage curtains", "Shoes"], correctIndex: 0, explanation: "Mudras are expressive hand shapes used to communicate ideas and emotions." },
+  { id: "q-nalanda-1", lessonId: "nalanda-university", prompt: "Where was the ancient residential university of Nalanda located?", options: ["Bihar", "Gujarat", "Kerala", "Goa"], correctIndex: 0, explanation: "Nalanda Mahavihara was located in Bihar and attracted scholars from across Asia." },
+  { id: "q-nalanda-2", lessonId: "nalanda-university", prompt: "What was 'Ratnasagara' at Nalanda?", options: ["A famous multi-story library", "A river", "A mountain", "A festival"], correctIndex: 0, explanation: "Ratnasagara ('Ocean of Jewels') was one of Nalanda's three grand library buildings." },
+  { id: "q-ayurveda-1", lessonId: "ayurveda-spices", prompt: "What does the Sanskrit word 'Ayurveda' mean?", options: ["Knowledge of life", "Stone carving", "Star map", "Water well"], correctIndex: 0, explanation: "Ayurveda translates to 'knowledge of life' and focuses on natural health." },
+  { id: "q-ayurveda-2", lessonId: "ayurveda-spices", prompt: "Which Indian state is famously known as the Spice Coast?", options: ["Kerala", "Punjab", "Bihar", "Sikkim"], correctIndex: 0, explanation: "Kerala's Malabar Coast has been famous for black pepper and cardamom for centuries." },
+  { id: "q-kalamkari-1", lessonId: "kalamkari-textiles", prompt: "What does the word 'Kalamkari' mean?", options: ["Pen work", "Clay pot", "Gold coin", "Stone bridge"], correctIndex: 0, explanation: "Kalam means pen and kari means craft—artists draw on cotton using a bamboo pen." },
+  { id: "q-kalamkari-2", lessonId: "kalamkari-textiles", prompt: "Why do Kalamkari artists use alum on cotton cloth?", options: ["To help natural plant dyes stick to the fabric", "To make cloth heavier", "To bleach cloth white", "To burn the edges"], correctIndex: 0, explanation: "Alum acts as a mordant that bonds natural dye molecules to cotton fibers." },
+  { id: "q-festivals-1", lessonId: "diwali-pongal-festivals", prompt: "Which South Indian festival celebrates the winter rice harvest?", options: ["Pongal", "Holi", "Raksha Bandhan", "Eid"], correctIndex: 0, explanation: "Pongal is celebrated in Tamil Nadu to thank the sun, nature, and farmers for the harvest." },
+  { id: "q-festivals-2", lessonId: "diwali-pongal-festivals", prompt: "What are traditional rangoli patterns often made with so birds and ants can eat too?", options: ["Rice flour", "Glass", "Iron powder", "Plastic"], correctIndex: 0, explanation: "Many families draw rangoli using rice flour as a kind gesture toward small creatures." },
+  { id: "q-ne-1", lessonId: "northeast-bamboo-craft", prompt: "In which Indian state do communities grow living root bridges across rivers?", options: ["Meghalaya", "Rajasthan", "Punjab", "Gujarat"], correctIndex: 0, explanation: "Khasi and Jaintia communities in Meghalaya guide rubber-tree roots into living bridges." },
+  { id: "q-ne-2", lessonId: "northeast-bamboo-craft", prompt: "Botanically, what kind of plant is bamboo?", options: ["A fast-growing giant grass", "A cactus", "A mushroom", "A seaweed"], correctIndex: 0, explanation: "Bamboo is a fast-growing grass widely used for eco-friendly crafts in Northeast India." }
 ];
 
 let state = loadState();
 let activeTab = "home";
 let activeLessonId = null;
 let quizState = null;
+let toastTimer = null;
+
+function showToast(message) {
+  const el = document.getElementById("appToast");
+  if (!el) return;
+  el.textContent = message;
+  el.classList.remove("hidden");
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.add("hidden"), 2400);
+}
 
 function loadState() {
   try {
@@ -522,16 +320,6 @@ function loadState() {
     }
   } catch (_) {}
   return { learnerName: "Heritage Learner", learnerEmail: "", learningClass: "MIDDLE", loggedIn: false, completed: [], bookmarked: [], quizScores: {}, totalXp: 0 };
-}
-
-let toastTimer = null;
-function showToast(message) {
-  const el = document.getElementById("appToast");
-  if (!el) return;
-  el.textContent = message;
-  el.classList.remove("hidden");
-  if (toastTimer) clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.add("hidden"), 2400);
 }
 
 function saveState() {
@@ -718,17 +506,18 @@ function getScanIllustrationSvg() {
     </svg>`;
 }
 
-function getSilkRoadBookmarkSvg() {
+function getFeaturedIndianBookmarkSvg() {
   return `
-    <svg viewBox="0 0 96 112" width="100%" height="102" role="img" aria-label="Ancient Silk Road Bookmark">
+    <svg viewBox="0 0 96 112" width="100%" height="102" role="img" aria-label="Rani ki Vav Indian Heritage Bookmark">
       <path d="M62,10 Q76,10 72,26" fill="none" stroke="#111" stroke-width="1.5"/>
       <line x1="72" y1="26" x2="68" y2="42" stroke="#111" stroke-width="1.5"/>
       <line x1="72" y1="26" x2="75" y2="42" stroke="#111" stroke-width="1.5"/>
       <rect x="28" y="14" width="36" height="86" rx="4" fill="#fff" stroke="#111" stroke-width="1.8"/>
       <rect x="32" y="18" width="28" height="78" fill="#f2f2f2" stroke="#111" stroke-width="1"/>
-      <polygon points="46,26 54,42 46,58 38,42" fill="#111"/>
-      <circle cx="46" cy="42" r="4" fill="#fff"/>
-      <polygon points="46,62 54,76 46,90 38,76" fill="#fff" stroke="#111" stroke-width="1.5"/>
+      <rect x="36" y="26" width="20" height="8" fill="#111"/>
+      <rect x="34" y="38" width="24" height="8" fill="#fff" stroke="#111"/>
+      <rect x="36" y="50" width="20" height="8" fill="#111"/>
+      <circle cx="46" cy="76" r="9" fill="#fff" stroke="#111" stroke-width="1.5"/>
       <circle cx="46" cy="76" r="3" fill="#111"/>
     </svg>`;
 }
@@ -743,7 +532,7 @@ function renderHomePage(container) {
     <div class="scan-grid">
       <div class="scan-art-box">${getScanIllustrationSvg()}</div>
       <div>
-        <p class="ref-body-text">Scan any physical bookmark to uncover its history and origin</p>
+        <p class="ref-body-text">Scan any physical bookmark to uncover its Indian history and origin</p>
         <button class="btn btn-primary" id="homeScanBtn" style="width:100%;">📷 Scan Bookmark</button>
         <p class="ref-note-small">Works offline with saved cards</p>
       </div>
@@ -755,7 +544,7 @@ function renderHomePage(container) {
   });
   container.appendChild(scanCard);
 
-  const featuredLesson = LESSONS.find((l) => l.id === "silk-road-bookmark") || LESSONS[0];
+  const featuredLesson = LESSONS[0];
   const featCard = document.createElement("section");
   featCard.className = "ref-card";
   featCard.style.cursor = "pointer";
@@ -765,7 +554,7 @@ function renderHomePage(container) {
       <span class="ref-pill">★ Pick of the Week</span>
     </div>
     <div class="featured-grid">
-      <div class="featured-art-box">${getSilkRoadBookmarkSvg()}</div>
+      <div class="featured-art-box">${getFeaturedIndianBookmarkSvg()}</div>
       <div>
         <h3 class="lesson-title">${featuredLesson.title}</h3>
         <p class="ref-body-text" style="margin-bottom:6px;">${featuredLesson.summary}</p>
@@ -788,7 +577,7 @@ function renderHomePage(container) {
     <div class="ref-card-header" style="margin-bottom:4px;">
       <h2 class="ref-card-title">Activities &amp; Quizzes</h2>
     </div>
-    <p class="ref-body-text" style="margin-bottom:8px;">Test your knowledge and earn badges</p>
+    <p class="ref-body-text" style="margin-bottom:8px;">Test your knowledge of Indian culture and earn badges</p>
     <div class="activity-chips">
       <button class="activity-chip" id="act60sQuiz">⚡ 60s Quiz</button>
       <button class="activity-chip" id="actHistoryNotes">💬 History Notes</button>
@@ -810,13 +599,12 @@ function renderHomePage(container) {
   });
   container.appendChild(actCard);
 
-  // 4. Visual Heritage Gallery Strip on Home
   const galleryCard = document.createElement("section");
   galleryCard.className = "ref-card";
   galleryCard.innerHTML = `
     <div class="ref-card-header" style="margin-bottom:4px;">
-      <h2 class="ref-card-title">Visual Heritage Gallery</h2>
-      <span class="ref-pill">${LESSONS.length} Illustrated Topics</span>
+      <h2 class="ref-card-title">Visual Indian Heritage Gallery</h2>
+      <span class="ref-pill">${LESSONS.length} Topics</span>
     </div>
     <p class="ref-body-text" style="margin-bottom:6px;">Tap any picture to explore its story and textbook guide</p>
     <div class="home-showcase-grid" id="homeShowcaseGrid"></div>
@@ -847,7 +635,7 @@ function renderScanBookmarkPage(container) {
       <button class="btn btn-secondary" id="scanBackBtn">← Home</button>
     </div>
     <h2 class="section-heading">Scan Heritage Bookmark</h2>
-    <p class="ref-body-text">Take a photo of your physical bookmark or tap a saved heritage card below to uncover its history offline.</p>
+    <p class="ref-body-text">Take a photo of your physical bookmark or tap a saved Indian heritage card below to uncover its history offline.</p>
     <input type="file" accept="image/*" capture="environment" id="cameraInput" class="search-input" style="margin-bottom:12px;" />
     <div id="scanPreview" class="ref-note-small"></div>
   `;
@@ -881,9 +669,9 @@ function renderScanBookmarkPage(container) {
 
 function renderMythOrFact(container) {
   const items = [
-    { statement: "Inca quipus used knots in groups of 10 to count hundreds, tens, and ones.", isFact: true, note: "Fact! Quipus used a base-10 place value system." },
-    { statement: "In Japanese Kintsugi, broken bowls are thrown away and replaced with plastic.", isFact: false, note: "Myth! Kintsugi repairs broken pottery with tree sap and gold." },
-    { statement: "The Alhambra palace in Spain shows all 17 wallpaper symmetry groups.", isFact: true, note: "Fact! Its geometric tiles use rotations and mirror flips with zero gaps." }
+    { statement: "Ancient Indian scholars invented the symbol for zero (shunya) and base-10 place value.", isFact: true, note: "Fact! Aryabhata and Brahmagupta shaped modern decimal math." },
+    { statement: "Traditional Madhubani artists use plastic chemical paints.", isFact: false, note: "Myth! Madhubani uses natural colors from turmeric, indigo, and rice paste." },
+    { statement: "Meghalaya in Northeast India has living bridges grown from tree roots.", isFact: true, note: "Fact! Khasi and Jaintia communities guide rubber-tree roots across rivers." }
   ];
   let idx = 0;
 
@@ -933,18 +721,18 @@ let textbookQuery = "";
 function renderTextbookHelper(container) {
   const heading = document.createElement("h2");
   heading.className = "section-heading";
-  heading.textContent = "Textbook Topic Helper";
+  heading.textContent = "Indian Textbook Topic Helper";
   container.appendChild(heading);
 
   const searchCard = document.createElement("div");
   searchCard.className = "lesson-card";
   searchCard.innerHTML = `
-    <p style="font-size:0.86rem; font-weight:700; color:var(--indigo); margin-bottom:8px;">
-      Search any textbook chapter or topic to understand it with real-world culture &amp; heritage:
+    <p style="font-size:0.86rem; font-weight:700; color:#111; margin-bottom:8px;">
+      Search any textbook chapter or topic to understand it with Indian culture &amp; heritage:
     </p>
-    <input type="search" id="tbInput" class="search-input" placeholder="e.g. water table, place value, symmetry, polymer, fermentation..." value="${textbookQuery}" />
+    <input type="search" id="tbInput" class="search-input" placeholder="e.g. water table, zero, Nalanda, turmeric, mudras, bamboo..." value="${textbookQuery}" />
     <div class="chip-row">
-      ${["Water Table", "Place Value", "Symmetry", "Polymers", "Fermentation", "Oral History"]
+      ${["Water Table", "Zero", "Nalanda", "Madhubani", "Ayurveda", "Pongal"]
         .map((t) => `<button type="button" class="chip-btn" data-topic="${t}">${t}</button>`)
         .join("")}
     </div>
@@ -970,7 +758,7 @@ function renderTextbookHelper(container) {
     if (matches.length === 0) {
       const empty = document.createElement("div");
       empty.className = "lesson-card";
-      empty.textContent = "No textbook topics matched. Try 'symmetry', 'place value', 'water table', or 'polymer'.";
+      empty.textContent = "No textbook topics matched. Try 'zero', 'Nalanda', 'water table', or 'Madhubani'.";
       resultsEl.appendChild(empty);
       return;
     }
@@ -979,8 +767,7 @@ function renderTextbookHelper(container) {
       const card = document.createElement("article");
       card.className = "lesson-card";
       card.innerHTML = `
-        <div class="card-thumb">${getTopicPictureSvg(lesson, 0)}</div>
-      <div class="badge-row">
+        <div class="badge-row">
           <span class="badge badge-subject">${lesson.schoolSubject}</span>
           <span class="badge badge-region">${lesson.textbookChapter}</span>
         </div>
@@ -1016,13 +803,13 @@ function renderTextbookHelper(container) {
 function renderLessonList(container, bookmarksOnly) {
   const heading = document.createElement("h2");
   heading.className = "section-heading";
-  heading.textContent = bookmarksOnly ? "Saved Bookmarks" : "Search Any Topic to Learn";
+  heading.textContent = bookmarksOnly ? "Saved Bookmarks" : "Search Any Indian Heritage Topic";
   container.appendChild(heading);
 
   if (!bookmarksOnly) {
     const topicBar = document.createElement("div");
     topicBar.className = "chip-row";
-    const topics = ["Silk Road", "Stepwells", "Kintsugi", "Symmetry", "Place Value", "Oral History", "Mezze", "Māori"];
+    const topics = ["Stepwells", "Zero", "Madhubani", "Bharatanatyam", "Nalanda", "Ayurveda", "Kalamkari", "Diwali", "Bamboo"];
     topicBar.innerHTML = topics
       .map((t) => `<button type="button" class="chip-btn search-topic-chip" data-topic="${t}">${t}</button>`)
       .join("") + `<button type="button" class="chip-btn" id="clearSearchChip">All Topics</button>`;
@@ -1034,7 +821,7 @@ function renderLessonList(container, bookmarksOnly) {
     });
     topicBar.querySelector("#clearSearchChip").addEventListener("click", () => {
       document.getElementById("searchInput").value = "";
-      document.getElementById("regionSelect").value = "All Regions";
+      document.getElementById("regionSelect").value = "All Regions of India";
       document.getElementById("categorySelect").value = "All Categories";
       document.getElementById("subjectSelect").value = "All School Subjects";
       document.getElementById("myClassOnlyToggle").checked = false;
@@ -1056,7 +843,7 @@ function renderLessonList(container, bookmarksOnly) {
   const myClassOnly = document.getElementById("myClassOnlyToggle").checked;
 
   const filtered = LESSONS.filter((l) => {
-    if (region !== "All Regions" && l.region !== region) return false;
+    if (region !== "All Regions of India" && l.region !== region) return false;
     if (category !== "All Categories" && l.category !== category) return false;
     if (subject !== "All School Subjects" && l.schoolSubject !== subject) return false;
     if (bookmarksOnly && !state.bookmarked.includes(l.id)) return false;
@@ -1135,35 +922,36 @@ function getTopicPictureSvg(lesson, index) {
       "indus-stepwells": `
         <rect x="18" y="18" width="50" height="14" fill="#fff" stroke="#000"/><rect x="18" y="34" width="85" height="14" fill="#fff" stroke="#000"/><rect x="18" y="50" width="120" height="14" fill="#fff" stroke="#000"/>
         <rect x="150" y="42" width="110" height="36" fill="#000"/><text x="205" y="64" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">Groundwater</text>`,
-      "japanese-kintsugi": `
-        <path d="M50,25 A55,50 0 0,0 160,25 Z" fill="#1a1a1a" stroke="#000"/>
-        <polyline points="100,25 112,48 102,72" fill="none" stroke="#fff" stroke-width="3"/>
-        <text x="215" y="52" text-anchor="middle" font-size="10" fill="#000" font-weight="700">Urushi + Gold Seam</text>`,
-      "west-african-griots": `
-        <circle cx="70" cy="48" r="28" fill="#e6e6e6" stroke="#000" stroke-width="2"/>
-        <rect x="96" y="44" width="110" height="8" fill="#000"/>
-        <line x1="70" y1="30" x2="206" y2="45" stroke="#000"/><line x1="70" y1="40" x2="206" y2="47" stroke="#000"/><line x1="70" y1="50" x2="206" y2="49" stroke="#000"/>
-        <text x="245" y="52" text-anchor="middle" font-size="10" fill="#000" font-weight="700">21-String Kora</text>`,
-      "andes-quipu": `
-        <line x1="25" y1="22" x2="255" y2="22" stroke="#000" stroke-width="3"/>
-        <line x1="70" y1="22" x2="70" y2="78" stroke="#000" stroke-width="1.5"/><circle cx="70" cy="36" r="5" fill="#000"/><text x="86" y="40" font-size="9" fill="#000">100s</text>
-        <line x1="140" y1="22" x2="140" y2="78" stroke="#000" stroke-width="1.5"/><circle cx="140" cy="50" r="5" fill="#000"/><text x="156" y="54" font-size="9" fill="#000">10s</text>
-        <line x1="210" y1="22" x2="210" y2="78" stroke="#000" stroke-width="1.5"/><circle cx="210" cy="66" r="5" fill="#000"/><text x="226" y="70" font-size="9" fill="#000">1s</text>`,
-      "alhambra-geometry": `
-        <rect x="40" y="16" width="24" height="24" fill="#000"/><rect x="64" y="16" width="24" height="24" fill="#fff" stroke="#000"/><rect x="88" y="16" width="24" height="24" fill="#000"/>
-        <rect x="40" y="40" width="24" height="24" fill="#fff" stroke="#000"/><rect x="64" y="40" width="24" height="24" fill="#000"/><rect x="88" y="40" width="24" height="24" fill="#fff" stroke="#000"/>
-        <text x="200" y="46" text-anchor="middle" font-size="10" fill="#000" font-weight="700">17 Symmetry Groups</text>`,
-      "levant-mezze": `
-        <circle cx="75" cy="48" r="28" fill="#fff" stroke="#000" stroke-width="2"/><circle cx="75" cy="48" r="14" fill="#e6e6e6" stroke="#000"/>
-        <circle cx="145" cy="48" r="22" fill="#fff" stroke="#000" stroke-width="2"/>
-        <text x="228" y="52" text-anchor="middle" font-size="10" fill="#000" font-weight="700">Shared Mezze</text>`,
-      "maori-whakairo": `
-        <polygon points="45,70 95,18 145,70" fill="#fff" stroke="#000" stroke-width="2"/>
-        <rect x="58" y="70" width="74" height="16" fill="#000"/>
-        <text x="215" y="52" text-anchor="middle" font-size="10" fill="#000" font-weight="700">Wharenui House</text>`,
-      "dia-de-muertos": `
-        <rect x="75" y="18" width="50" height="16" fill="#000"/><rect x="58" y="38" width="84" height="18" fill="#444"/><rect x="40" y="60" width="120" height="20" fill="#000"/>
-        <text x="222" y="52" text-anchor="middle" font-size="10" fill="#000" font-weight="700">3-Tier Ofrenda</text>`
+      "india-zero-decimal": `
+        <circle cx="65" cy="46" r="24" fill="#fff" stroke="#000" stroke-width="3"/><text x="65" y="52" text-anchor="middle" font-size="18" font-weight="700" fill="#000">0</text>
+        <text x="185" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#000">Shunya (Zero)</text>
+        <text x="185" y="58" text-anchor="middle" font-size="10" fill="#444">1 • 10 • 100 • 1000</text>`,
+      "madhubani-folk-art": `
+        <rect x="24" y="14" width="90" height="64" fill="#fff" stroke="#000" stroke-width="2"/><rect x="30" y="20" width="78" height="52" fill="#f4f4f4" stroke="#000"/>
+        <circle cx="69" cy="46" r="16" fill="#000"/><circle cx="69" cy="46" r="7" fill="#fff"/>
+        <text x="200" y="50" text-anchor="middle" font-size="10" font-weight="700" fill="#000">Mithila Folk Art</text>`,
+      "bharatanatyam-dance": `
+        <circle cx="70" cy="24" r="10" fill="#000"/><polygon points="70,34 50,74 90,74" fill="#fff" stroke="#000" stroke-width="2"/>
+        <line x1="50" y1="44" x2="34" y2="30" stroke="#000" stroke-width="2"/><line x1="90" y1="44" x2="108" y2="32" stroke="#000" stroke-width="2"/>
+        <text x="195" y="50" text-anchor="middle" font-size="10" font-weight="700" fill="#000">Mudras &amp; Rhythm</text>`,
+      "nalanda-university": `
+        <rect x="26" y="34" width="100" height="44" fill="#fff" stroke="#000" stroke-width="2"/><polygon points="22,34 76,12 130,34" fill="#000"/>
+        <rect x="44" y="48" width="16" height="30" fill="#000"/><rect x="70" y="48" width="16" height="30" fill="#000"/><rect x="96" y="48" width="16" height="30" fill="#000"/>
+        <text x="205" y="50" text-anchor="middle" font-size="10" font-weight="700" fill="#000">Nalanda Library</text>`,
+      "ayurveda-spices": `
+        <circle cx="64" cy="48" r="24" fill="#f4f4f4" stroke="#000" stroke-width="2"/><path d="M52,58 Q64,28 78,42 Q66,64 52,58 Z" fill="#000"/>
+        <text x="188" y="44" text-anchor="middle" font-size="10" font-weight="700" fill="#000">Turmeric &amp; Tulsi</text>
+        <text x="188" y="60" text-anchor="middle" font-size="9.5" fill="#444">Kerala Spice Coast</text>`,
+      "kalamkari-textiles": `
+        <rect x="28" y="18" width="94" height="56" fill="#fff" stroke="#000" stroke-width="2"/><line x1="36" y1="32" x2="112" y2="32" stroke="#000" stroke-width="1.5"/>
+        <circle cx="74" cy="52" r="12" fill="#000"/><circle cx="74" cy="52" r="5" fill="#fff"/>
+        <text x="200" y="50" text-anchor="middle" font-size="10" font-weight="700" fill="#000">Hand-Drawn Cotton</text>`,
+      "diwali-pongal-festivals": `
+        <path d="M40,56 Q75,82 110,56 Z" fill="#000"/><polygon points="75,20 84,48 66,48" fill="#fff" stroke="#000" stroke-width="1.5"/>
+        <text x="195" y="48" text-anchor="middle" font-size="10" font-weight="700" fill="#000">Clay Diya &amp; Harvest</text>`,
+      "northeast-bamboo-craft": `
+        <path d="M24,62 Q76,28 132,62" fill="none" stroke="#000" stroke-width="4"/><line x1="24" y1="68" x2="132" y2="68" stroke="#000" stroke-width="2"/>
+        <text x="205" y="50" text-anchor="middle" font-size="10" font-weight="700" fill="#000">Living Root Bridge</text>`
     };
     return `<svg viewBox="0 0 280 92" width="100%" height="88" role="img" aria-label="${lesson.title} illustration">${artByLesson[lesson.id] || ""}</svg>`;
   }
@@ -1289,6 +1077,7 @@ function renderLessonReader(container, lessonId) {
     window.speechSynthesis.cancel();
     const text = `${lesson.title}. ${lesson.summary}. ` + lesson.sections.map((s) => `${s.heading}. ${s.body}`).join(" ");
     window.speechSynthesis.speak(new SpeechSynthesisUtterance(text));
+    showToast("Reading lesson aloud...");
   });
   const refreshFc = () => {
     const c = lesson.flashcards[cardIdx];
@@ -1303,11 +1092,6 @@ function renderLessonReader(container, lessonId) {
     cardIdx = (cardIdx + 1) % lesson.flashcards.length;
     flipped = false;
     refreshFc();
-  });
-
-  card.querySelector("#backBtn").addEventListener("click", () => {
-    activeLessonId = null;
-    render();
   });
   card.querySelector("#bookmarkBtn").addEventListener("click", () => {
     toggleBookmark(lesson.id);
@@ -1355,7 +1139,7 @@ function renderQuiz(container) {
 
   const heading = document.createElement("h2");
   heading.className = "section-heading";
-  heading.textContent = quizState.lessonId ? "Lesson Knowledge Check" : "Global Heritage Quiz Arena";
+  heading.textContent = quizState.lessonId ? "Lesson Knowledge Check" : "Indian Heritage Quiz Arena";
   container.appendChild(heading);
 
   if (index >= questions.length) {
@@ -1377,7 +1161,7 @@ function renderQuiz(container) {
       </p>
       <div class="btn-row">
         <button class="btn btn-primary" id="retryBtn">Retake Quiz</button>
-        <button class="btn btn-secondary" id="allQuizBtn">Full 16-Question Quiz</button>
+        <button class="btn btn-secondary" id="allQuizBtn">Full ${QUIZ_QUESTIONS.length}-Question Quiz</button>
       </div>
     `;
     summary.querySelector("#retryBtn").addEventListener("click", () => startQuiz(quizState.lessonId));
@@ -1478,7 +1262,7 @@ function renderProgress(container) {
     <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
     <div class="facts-box" style="margin-top:14px;">
       <h4>100% Offline &amp; Student-Friendly</h4>
-      <p style="font-size:0.86rem;">All 8 lessons, textbook explanations, visual diagrams, flashcards, and quizzes are stored inside this app—no internet required. Your XP and bookmarks stay saved on your phone.</p>
+      <p style="font-size:0.86rem;">All ${LESSONS.length} Indian heritage lessons, textbook explanations, visual diagrams, flashcards, and quizzes are stored inside this app—no internet required.</p>
     </div>
     <button class="btn btn-secondary" id="logoutBtn" style="margin-top: 14px;">Sign Out</button>
   `;

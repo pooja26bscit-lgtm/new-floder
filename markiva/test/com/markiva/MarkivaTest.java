@@ -33,9 +33,9 @@ public final class MarkivaTest {
 
         // 1. Curriculum integrity
         List<Lesson> lessons = service.getAllLessons();
-        require(lessons.size() == 8, "Expected 8 lessons, found " + lessons.size());
+        require(lessons.size() == 9, "Expected 9 Indian heritage lessons, found " + lessons.size());
         List<QuizQuestion> allQuestions = service.getAllQuestions();
-        require(allQuestions.size() == 16, "Expected 16 quiz questions, found " + allQuestions.size());
+        require(allQuestions.size() == 18, "Expected 18 quiz questions, found " + allQuestions.size());
 
         for (Lesson lesson : lessons) {
             require(!lesson.getSections().isEmpty(), "Lesson missing sections: " + lesson.getId());
@@ -51,23 +51,21 @@ public final class MarkivaTest {
         }
 
         List<Lesson> mathLessons = service.searchLessons("", HeritageRegion.ALL, HeritageCategory.ALL, SchoolSubject.MATH_GEOMETRY, false, false);
-        require(mathLessons.size() == 2, "Expected 2 Math & Geometry lessons, found " + mathLessons.size());
+        require(mathLessons.size() == 1 && "india-zero-decimal".equals(mathLessons.get(0).getId()),
+                "Expected 1 Math & Geometry lesson (Zero & Decimal System), found " + mathLessons.size());
 
-        List<Lesson> textbookMatch = service.searchLessons("wallpaper symmetry", HeritageRegion.ALL, HeritageCategory.ALL, SchoolSubject.ALL, false, false);
-        require(textbookMatch.size() == 1 && "alhambra-geometry".equals(textbookMatch.get(0).getId()),
-                "Textbook explanation search failed for 'wallpaper symmetry'");
+        List<Lesson> textbookMatch = service.searchLessons("Aryabhata", HeritageRegion.ALL, HeritageCategory.ALL, SchoolSubject.ALL, false, false);
+        require(textbookMatch.size() == 1 && "india-zero-decimal".equals(textbookMatch.get(0).getId()),
+                "Textbook explanation search failed for 'Aryabhata'");
 
         // 2. Search & filter
-        List<Lesson> asiaArch = service.searchLessons("", HeritageRegion.ASIA, HeritageCategory.ARCHITECTURE, false);
-        require(asiaArch.size() == 1 && "indus-stepwells".equals(asiaArch.get(0).getId()),
-                "Asia + Architecture filter failed");
+        List<Lesson> westArch = service.searchLessons("", HeritageRegion.WEST_INDIA, HeritageCategory.ARCHITECTURE, false);
+        require(westArch.size() == 1 && "indus-stepwells".equals(westArch.get(0).getId()),
+                "West India + Architecture filter failed");
 
-        List<Lesson> kintsugiQuery = service.searchLessons("imperfection", HeritageRegion.ALL, HeritageCategory.ALL, false);
-        require(kintsugiQuery.size() == 1 && "japanese-kintsugi".equals(kintsugiQuery.get(0).getId()),
-                "Keyword search failed for 'imperfection'");
-        // Wait: check if 'kintsugi' matches
-        List<Lesson> kintsugiTitle = service.searchLessons("Kintsugi", HeritageRegion.ALL, HeritageCategory.ALL, false);
-        require(kintsugiTitle.size() == 1, "Keyword search failed for 'Kintsugi'");
+        List<Lesson> madhubaniQuery = service.searchLessons("turmeric", HeritageRegion.ALL, HeritageCategory.ALL, false);
+        require(madhubaniQuery.size() >= 1,
+                "Keyword search failed for 'turmeric'");
 
         // 3. Bookmarks & Completion XP
         boolean bookmarked = service.toggleBookmark("indus-stepwells");

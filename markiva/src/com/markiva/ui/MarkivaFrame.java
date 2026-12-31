@@ -206,7 +206,7 @@ public class MarkivaFrame extends JFrame {
         brand.setForeground(Theme.TERRACOTTA);
         brand.setAlignmentX(Component.LEFT_ALIGNMENT);
 
-        JLabel title = new JLabel("Sign in to Culture & Heritage Learning");
+        JLabel title = new JLabel("Sign in to Indian Culture & Heritage");
         title.setFont(Theme.FONT_HEADING);
         title.setForeground(Theme.INDIGO_DARK);
         title.setAlignmentX(Component.LEFT_ALIGNMENT);
@@ -335,7 +335,7 @@ public class MarkivaFrame extends JFrame {
             topBrand.add(Box.createVerticalStrut(6));
         }
 
-        JLabel tagline = new JLabel("Culture & Heritage Learning");
+        JLabel tagline = new JLabel("Indian Culture & Heritage");
         tagline.setFont(Theme.FONT_SMALL);
         tagline.setForeground(new Color(0xC8, 0xD0, 0xDC));
         tagline.setAlignmentX(Component.LEFT_ALIGNMENT);
@@ -569,7 +569,7 @@ public class MarkivaFrame extends JFrame {
         hero.setBorder(Theme.cardBorder());
         hero.setAlignmentX(Component.LEFT_ALIGNMENT);
 
-        JLabel welcome = new JLabel("Markiva — Explore Heritage Bookmarks • Works Offline");
+        JLabel welcome = new JLabel("Markiva — Explore Indian Heritage • Works Offline");
         welcome.setFont(Theme.FONT_TITLE);
         welcome.setForeground(Color.BLACK);
 

@@ -14,7 +14,7 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * Curated offline-first curriculum of global culture and heritage lessons and quizzes.
+ * Curated offline-first curriculum focused on Indian culture, heritage, and school textbook topics.
  */
 public final class CurriculumRepository {
 
@@ -40,8 +40,8 @@ public final class CurriculumRepository {
         list.add(new Lesson(
                 "indus-stepwells",
                 "Stepwells of Western India",
-                "Rani ki Vav and the Sacred Geometry of Water",
-                HeritageRegion.ASIA,
+                "Rani ki Vav and Smart Water Saving in Gujarat",
+                HeritageRegion.WEST_INDIA,
                 HeritageCategory.ARCHITECTURE,
                 LearningClass.HIGH,
                 SchoolSubject.GEOGRAPHY,
@@ -49,8 +49,8 @@ public final class CurriculumRepository {
                 "Geography Ch. 3: Water Resources & Rainwater Harvesting",
                 "In your Geography textbook, the water table is the level underground where soil holds water. Stepwells like Rani ki Vav show this clearly: when water drops in summer, people walk down more steps to reach it, and thick stone keeps the well cool.",
                 List.of(
-                        "Groundwater recharge depends on monsoon infiltration through porous rock.",
-                        "Traditional stepwells combine water storage with passive architectural cooling."
+                        "Groundwater fills up during rainy monsoon months.",
+                        "Stepwells store water and keep the air cool."
                 ),
                 "11th Century CE",
                 "Patan, Gujarat, India",
@@ -62,314 +62,324 @@ public final class CurriculumRepository {
                                 "In dry parts of Gujarat and Rajasthan, heavy rain falls only for a few months. People built deep stone wells with steps, called vav or baori, to save rainwater underground so everyone had water all year."),
                         new LessonSection(
                                 "Rani ki Vav: A Temple Going Down",
-                                "Queen Udayamati built Rani ki Vav in the 11th century. Instead of going up like a tall building, it goes seven floors down into the earth with beautiful stone carvings on the walls."),
+                                "Queen Udayamati built Rani ki Vav in the 11th century. Instead of going up like a tall building, it goes seven floors down into the earth with beautiful stone carvings."),
                         new LessonSection(
                                 "A Cool Meeting Place",
-                                "Stepwells were not only for drinking water. The thick stone walls and deep shade kept the air cool, so travelers and local people rested and talked there during hot summers.")
+                                "Stepwells were not only for drinking water. Thick stone walls and deep shade kept the air cool, so travelers and local people rested there during hot summers.")
                 ),
                 List.of(
-                        "Rani ki Vav was inscribed as a UNESCO World Heritage Site in 2014.",
-                        "Built in the Maru-Gurjara architectural style using sandstone.",
-                        "Features seven terraced levels reaching roughly 27 meters below ground."
+                        "Rani ki Vav became a UNESCO World Heritage Site in 2014.",
+                        "Built in the Maru-Gurjara style using sandstone.",
+                        "Has seven levels going about 27 meters underground."
                 ),
                 List.of(
-                        new Flashcard("Water Table", "The underground level where soil and rock are saturated with water—stepwells descend to reach it year-round."),
-                        new Flashcard("Passive Cooling", "Using thick stone walls and deep shade below ground to lower air temperature without electricity."),
-                        new Flashcard("Maru-Gurjara Style", "11th-century western Indian stone architecture combining symmetry, pillars, and sculptural friezes.")
+                        new Flashcard("Water Table", "The underground level where soil holds water—stepwells descend to reach it all year."),
+                        new Flashcard("Vav / Baori", "Traditional Indian stepwell built to collect and cool rainwater."),
+                        new Flashcard("Maru-Gurjara Style", "11th-century western Indian stone architecture with detailed carvings.")
                 )
         ));
 
         list.add(new Lesson(
-                "japanese-kintsugi",
-                "Kintsugi: The Art of Golden Joinery",
-                "Mending Broken Ceramics with Lacquer and Gold",
-                HeritageRegion.ASIA,
-                HeritageCategory.CRAFTS_TEXTILES,
-                LearningClass.MIDDLE,
-                SchoolSubject.SCIENCE_MATERIALS,
-                "Natural Polymers & Material Curing",
-                "Science Ch. 4: Natural Polymers, Resins & Material Properties",
-                "Your Science textbook talks about how small parts join to make strong materials called polymers. In Kintsugi, natural tree sap joins with moisture in the air to turn into a hard, waterproof glue.",
-                List.of(
-                        "Polymerization turns liquid sap into a durable solid network.",
-                        "Natural adhesives can be both heat-resistant and food-safe once cured."
-                ),
-                "15th Century – Present",
-                "Kyoto & Honshu, Japan",
-                6,
-                "See how Japanese artists fix broken bowls with tree sap and gold, showing that imperfection can be beautiful.",
-                List.of(
-                        new LessonSection(
-                                "How It Started",
-                                "Kintsugi means 'golden joinery'. Long ago in Japan, when a favorite tea bowl broke, artists did not throw it away. They fixed it carefully and made the crack shine with gold."),
-                        new LessonSection(
-                                "Using Natural Tree Sap",
-                                "Artists use urushi, a natural sap from a tree. In warm, damp air, the sap dries into a strong, food-safe glue. Then they sprinkle gold powder on top."),
-                        new LessonSection(
-                                "A Lesson About Life",
-                                "Kintsugi teaches us not to hide mistakes or broken things. Fixing what we have with care makes it special and avoids waste.")
-                ),
-                List.of(
-                        "Uses natural urushi tree sap rather than synthetic glue in traditional practice.",
-                        "Closely linked to the aesthetics of wabi-sabi and chanoyu.",
-                        "Three classic styles include crack (hibi), piece-method (makienaoshi), and joint-call (yobitsugi)."
-                ),
-                List.of(
-                        new Flashcard("Urushi Polymer", "Natural tree sap that hardens via moisture-activated polymerization into a waterproof, food-safe resin."),
-                        new Flashcard("Wabi-Sabi", "Aesthetic principle appreciating natural aging, asymmetry, and repair."),
-                        new Flashcard("Mottainai", "Cultural value of respecting resources and avoiding unnecessary waste.")
-                )
-        ));
-
-        list.add(new Lesson(
-                "west-african-griots",
-                "Griots: Living Libraries of West Africa",
-                "Oral History, Genealogy, and the Kora",
-                HeritageRegion.AFRICA,
+                "india-zero-decimal",
+                "Zero & the Decimal System of Ancient India",
+                "How Aryabhata and Indian Scholars Changed World Math",
+                HeritageRegion.NORTH_INDIA,
                 HeritageCategory.LITERATURE_SCRIPTS,
-                LearningClass.COLLEGE,
-                SchoolSubject.HISTORY_CIVICS,
-                "Oral Historiography & Medieval Mali Empire",
-                "History Ch. 5: Kingdoms, Empires & Oral Historical Sources",
-                "History textbooks explain that we learn about the past from old objects, books, and spoken stories. West African griots show how spoken stories kept laws and kingdom history alive for hundreds of years.",
-                List.of(
-                        "Primary sources include oral epics alongside written chronicles.",
-                        "The Mali Empire flourished in West Africa from the 13th century."
-                ),
-                "13th Century – Present",
-                "Mali, Senegal, Guinea & The Gambia",
-                7,
-                "Meet the storytellers of West Africa who remember centuries of history through songs and a 21-string harp.",
-                List.of(
-                        new LessonSection(
-                                "Keepers of History",
-                                "In West Africa, griots (also called jali) are trained storytellers and historians. Before books were common, they remembered family trees, laws, and famous stories like the story of King Sundiata."),
-                        new LessonSection(
-                                "Music with the Kora",
-                                "Griots often play a 21-string instrument called a kora. It is made from a large dried gourd and wood, and its gentle music helps listeners remember the stories."),
-                        new LessonSection(
-                                "Still Alive Today",
-                                "Today, griot songs still inspire modern African music and teach young people about their roots and values.")
-                ),
-                List.of(
-                        "The Mandé Charter (Kouroukan Fouga) is preserved through griot oral transmission.",
-                        "A traditional kora has 21 strings—11 played by the left hand and 10 by the right.",
-                        "Griots historically acted as royal advisors and conflict mediators."
-                ),
-                List.of(
-                        new Flashcard("Jali / Griot", "West African oral historian, genealogist, poet, and diplomatic mediator."),
-                        new Flashcard("Kora Acoustics", "21-string calabash harp-lute whose gourd acts as a natural sound resonator."),
-                        new Flashcard("Kouroukan Fouga", "The 13th-century Mandé Charter outlining social laws and civic rights.")
-                )
-        ));
-
-        list.add(new Lesson(
-                "andes-quipu",
-                "Quipu: Knotted Records of the Andes",
-                "Tactile Information Systems of the Inca Empire",
-                HeritageRegion.AMERICAS,
-                HeritageCategory.LITERATURE_SCRIPTS,
-                LearningClass.COLLEGE,
-                SchoolSubject.MATH_GEOMETRY,
-                "Base-10 Positional Number Systems",
-                "Mathematics Ch. 1: Place Value & Positional Number Systems",
-                "In Math, place value means where a number sits tells us if it is ones, tens, or hundreds. Inca quipus show this with knots: high knots mean 100s, middle knots mean 10s, and low knots mean 1s.",
-                List.of(
-                        "Base-10 systems group quantities in powers of 10 (1, 10, 100, 1000).",
-                        "Positional notation works even without written numerals."
-                ),
-                "c. 1400 – 1532 CE (and earlier Wari precedents)",
-                "Cusco & Andean South America",
-                7,
-                "See how the Inca people counted and saved records using knotted strings instead of writing on paper.",
-                List.of(
-                        new LessonSection(
-                                "What Is a Quipu?",
-                                "A quipu is made of one main string with many colored strings hanging down. Trained helpers tied knots in different places to record numbers and facts."),
-                        new LessonSection(
-                                "Counting in Tens",
-                                "Quipus used groups of ten—just like our math today! Knots near the top stood for hundreds, middle knots stood for tens, and bottom knots stood for ones."),
-                        new LessonSection(
-                                "More Than Numbers",
-                                "Some quipus may also have recorded calendars, taxes, and stories. Scientists are still studying old quipus to learn all their secrets.")
-                ),
-                List.of(
-                        "Quipucamayocs ('keepers of the knots') managed imperial censuses and storehouses.",
-                        "Made from spun cotton or alpaca and llama wool.",
-                        "Used a base-10 positional system with distinct knot types."
-                ),
-                List.of(
-                        new Flashcard("Base-10 Place Value", "Higher knots on a cord represent 100s and 10s, while the lowest knot represents 1s—just like decimal digits."),
-                        new Flashcard("Quipucamayoc", "Trained Inca record-keeper who encoded census and tribute data in knotted cords."),
-                        new Flashcard("Figure-Eight Knot", "Used specifically to represent the digit 1 in the units position.")
-                )
-        ));
-
-        list.add(new Lesson(
-                "alhambra-geometry",
-                "Tessellations of the Alhambra",
-                "Mathematics, Light, and Poetry in Nasrid Granada",
-                HeritageRegion.EUROPE,
-                HeritageCategory.ARCHITECTURE,
                 LearningClass.HIGH,
                 SchoolSubject.MATH_GEOMETRY,
-                "Geometric Tessellations & Plane Symmetry",
-                "Mathematics Ch. 10: Symmetry, Rotations & Tessellations",
-                "Geometry textbooks teach that tessellations are shapes that repeat with no gaps. The Alhambra palace shows all 17 mathematical wallpaper symmetry groups using turns and mirror flips.",
+                "Zero, Place Value & Base-10 Numbers",
+                "Mathematics Ch. 1: Place Value & Indian Number System",
+                "Your Math textbook uses zero (0) and groups of 10 every day. Ancient Indian scholars like Aryabhata and Brahmagupta gave the world the symbol for zero and place-value rules, making big calculations simple.",
                 List.of(
-                        "Tessellations require angles meeting at a vertex to sum to 360 degrees.",
-                        "Symmetry transformations include translation, rotation, and reflection."
+                        "Zero acts as a placeholder in base-10 place value.",
+                        "Brahmagupta wrote clear rules for adding and subtracting with zero."
                 ),
-                "13th – 14th Century CE",
-                "Granada, Spain",
-                8,
-                "Discover how builders in Spain used repeating math shapes, poetry, and water fountains in the Alhambra palace.",
+                "5th – 7th Century CE",
+                "Kusumapura (Patna) & Bhinmal, India",
+                6,
+                "See how ancient Indian mathematicians invented zero and the base-10 place-value system used worldwide today.",
                 List.of(
                         new LessonSection(
-                                "Repeating Shapes Without Gaps",
-                                "The walls of the Alhambra are covered in colorful tiles that fit together like a puzzle with no empty spaces. These repeating shapes follow real math rules!"),
+                                "Why Zero Was a Big Idea",
+                                "Before zero, writing numbers like 105 or 1000 was confusing. Indian scholars used a dot or circle called shunya (meaning 'empty') to hold an empty place."),
                         new LessonSection(
-                                "Writing on the Walls",
-                                "Artists carved short poems onto the stone walls and arches so light and shadow made the writing look alive."),
-                        new LessonSection(
-                                "Water That Cools the Air",
-                                "Fountains and narrow water channels run through the courtyards. They make soft, peaceful sounds and keep the palace cool.")
+                                "Aryabhata and Brahmagupta",
+                                "Aryabhata used place-value math in astronomy, and Brahmagupta wrote the first clear rules for working with zero and negative numbers.")
                 ),
                 List.of(
-                        "Built primarily under the Nasrid dynasty in the Emirate of Granada.",
-                        "Famed for muqarnas (honeycomb) vaulting and carved stucco.",
-                        "Inspired M. C. Escher's 20th-century studies of regular plane division."
+                        "Shunya is the Sanskrit word for zero.",
+                        "The Bakhshali manuscript shows early Indian dot-zero symbols.",
+                        "Indian numerals traveled from India to the Arab world and Europe."
                 ),
                 List.of(
-                        new Flashcard("Tessellation", "Covering a flat surface with repeating geometric tiles without gaps or overlaps."),
-                        new Flashcard("17 Symmetry Groups", "All mathematically possible 2D repeating patterns—rotations, reflections, and glide reflections."),
-                        new Flashcard("Muqarnas", "Three-dimensional honeycomb vaulting used in Islamic architecture.")
+                        new Flashcard("Shunya", "Sanskrit word for 'zero' or 'empty' used in ancient Indian math."),
+                        new Flashcard("Place Value", "Where a digit sits (ones, tens, hundreds) tells its value.")
                 )
         ));
 
         list.add(new Lesson(
-                "levant-mezze",
-                "Hospitality & Spice in Levantine Cuisine",
-                "Bread, Olive Oil, and Shared Tables Across the Eastern Mediterranean",
-                HeritageRegion.MIDDLE_EAST,
-                HeritageCategory.CULINARY_TRADITIONS,
+                "madhubani-folk-art",
+                "Madhubani Folk Painting of Bihar",
+                "Natural Dyes, Symmetry & Stories on Mud Walls",
+                HeritageRegion.EAST_INDIA,
+                HeritageCategory.CRAFTS_TEXTILES,
                 LearningClass.PRIMARY,
-                SchoolSubject.SCIENCE_MATERIALS,
-                "Food Preservation & Mediterranean Plants",
-                "Science Ch. 2: Microorganisms, Fermentation & Food Preservation",
-                "Science textbooks explain that good bacteria can help keep food fresh. Turning milk into thick labneh and salting olives stops bad germs from spoiling the food.",
+                SchoolSubject.ART_LITERATURE,
+                "Natural Dyes, Folk Art & Visual Symmetry",
+                "Language & Art Ch. 4: Indian Folk Art & Natural Colors",
+                "Art textbooks teach how artists use lines, symmetry, and natural colors. In Mithila (Bihar), women painted Madhubani art on walls using rice paste, turmeric, indigo, and flower petals.",
                 List.of(
-                        "Beneficial fermentation extends shelf life and enhances nutrition.",
-                        "Drying and salting remove moisture needed by spoilage bacteria."
+                        "Madhubani uses natural plant and mineral colors.",
+                        "Every empty space is filled with leaves, fish, or geometric lines."
                 ),
                 "Ancient – Present",
-                "Lebanon, Syria, Jordan & Palestine",
+                "Mithila, Bihar, India",
                 6,
-                "Learn how families in the Middle East share small dishes, herbs, and fresh bread to welcome guests.",
+                "Explore colorful Madhubani paintings made with natural plant colors, bamboo twigs, and traditional Indian stories.",
                 List.of(
                         new LessonSection(
-                                "Sharing at the Table",
-                                "Mezze means putting many small plates of food in the middle of the table—like hummus, fresh salad, and warm bread—so everyone shares and talks together."),
+                                "Art Made from Nature",
+                                "Instead of chemical paint, artists used turmeric for yellow, indigo for blue, rice paste for white, and lamp soot for black."),
                         new LessonSection(
-                                "Za'atar and Olive Oil",
-                                "Za'atar is a tasty mix of wild thyme, toasted sesame seeds, and tangy sumac. People dip warm bread in olive oil and za'atar."),
-                        new LessonSection(
-                                "Keeping Food Fresh",
-                                "People also learned smart ways to save food for later, like drying tomatoes in the sun and turning yogurt into thick labneh.")
+                                "Stories of Nature and Festivals",
+                                "Paintings show peacocks, lotus flowers, the sun, and village life—bringing joy and good luck to homes during weddings and festivals.")
                 ),
                 List.of(
-                        "Sumac provides bright citrus-like acidity without lemon juice.",
-                        "Ancient olive trees in the Levant can live for over a thousand years.",
-                        "Hospitality (karam) is a central cultural value expressed through shared food."
+                        "Also called Mithila painting after the Mithila region of Bihar.",
+                        "Artists traditionally use bamboo sticks wrapped in cotton as brushes.",
+                        "Often features double-line borders and repeating patterns."
                 ),
                 List.of(
-                        new Flashcard("Fermentation", "Beneficial bacteria turn yogurt into tangy labneh and preserve vegetables naturally."),
-                        new Flashcard("Za'atar Blend", "Wild thyme + toasted sesame seeds + tangy sumac berries."),
-                        new Flashcard("Mediterranean Climate", "Hot, dry summers and mild, wet winters ideal for olive groves and herbs.")
+                        new Flashcard("Madhubani", "Traditional folk painting from Bihar using natural plant colors."),
+                        new Flashcard("Natural Dyes", "Colors made from turmeric, indigo, leaves, and rice paste.")
                 )
         ));
 
         list.add(new Lesson(
-                "maori-whakairo",
-                "Māori Whakairo & Kapa Haka",
-                "Carved Whakapapa and Living Performance in Aotearoa",
-                HeritageRegion.OCEANIA,
+                "bharatanatyam-dance",
+                "Bharatanatyam: Classical Dance of India",
+                "Hand Gestures (Mudras), Rhythm & Storytelling",
+                HeritageRegion.SOUTH_INDIA,
                 HeritageCategory.PERFORMING_ARTS,
                 LearningClass.MIDDLE,
                 SchoolSubject.ART_LITERATURE,
-                "Symbolism, Carving & Oral Storytelling",
-                "Social Studies Ch. 6: Cultural Identity, Symbolism & Community",
-                "Social Studies textbooks show how people use art and buildings to tell their story. A Māori meeting house uses carved wood to show family roots and bring neighbors together.",
+                "Expression, Rhythm & Indian Performing Arts",
+                "Social Studies Ch. 6: Classical Dances & Cultural Heritage of India",
+                "Social Studies textbooks explain India's eight classical dances. Bharatanatyam from Tamil Nadu uses hand signs (mudras), footwork (tala), and facial expressions (abhinaya) to tell stories without speaking.",
                 List.of(
-                        "Cultural architecture can encode family history and community values.",
-                        "Performing arts preserve language and collective memory."
+                        "Bharatanatyam comes from Tamil Nadu in South India.",
+                        "Mudras are hand gestures that express ideas and stories."
                 ),
-                "Pre-European – Present",
-                "Aotearoa (New Zealand)",
+                "Ancient (Natyashastra) – Present",
+                "Tamil Nadu, South India",
                 7,
-                "Learn how Māori wood carving and group songs pass down family stories and respect for nature.",
+                "Discover how Bharatanatyam dancers use hand signs, music, and graceful steps to tell Indian stories.",
                 List.of(
                         new LessonSection(
-                                "A House Shaped Like an Ancestor",
-                                "A Māori meeting house (wharenui) stands for a family ancestor. The top beam is the spine, the roof beams are ribs, and the carvings tell family stories."),
+                                "Speaking with Hands and Eyes",
+                                "Dancers use mudras—special shapes with their fingers—to show a lotus, a deer, rain, or joy. Every movement has a clear meaning."),
                         new LessonSection(
-                                "Songs and Dances Together",
-                                "Kapa haka brings people together to sing, dance, and welcome guests with energy and pride."),
-                        new LessonSection(
-                                "Keeping Culture Strong",
-                                "Today, schools and big festivals like Te Matatini keep Māori language, carving, and songs alive for young people.")
+                                "Music and Rhythm Together",
+                                "Dancers wear ankle bells (ghungroo) that match the beat of Carnatic music and drums.")
                 ),
                 List.of(
-                        "Whakapapa traces interconnected lineage between people, ancestors, and the natural world.",
-                        "Kapa haka combines vocal harmony, rhythmic movement, and storytelling.",
-                        "Te Matatini is the premier national kapa haka festival in Aotearoa."
+                        "Described in the ancient text Natyashastra.",
+                        "Combines Bhava (expression), Raga (melody), and Tala (rhythm).",
+                        "One of India's oldest living classical dance forms."
                 ),
                 List.of(
-                        new Flashcard("Whakapapa", "Genealogical framework connecting people, ancestors, and the natural environment."),
-                        new Flashcard("Wharenui", "Carved Māori meeting house symbolically structured like an ancestor's body."),
-                        new Flashcard("Kapa Haka", "Traditional Māori performing arts uniting song (waiata), poi, and posture dance.")
+                        new Flashcard("Mudra", "Meaningful hand gesture used in Indian classical dance."),
+                        new Flashcard("Tala", "Musical rhythm cycle followed by dancers and drummers.")
                 )
         ));
 
         list.add(new Lesson(
-                "dia-de-muertos",
-                "Día de los Muertos: Memory in Color",
-                "Ofrendas, Marigolds, and Mesoamerican Remembrance",
-                HeritageRegion.AMERICAS,
+                "nalanda-university",
+                "Nalanda: Ancient Center of Learning",
+                "Libraries, Debate & Scholars from Across Asia",
+                HeritageRegion.EAST_INDIA,
+                HeritageCategory.LITERATURE_SCRIPTS,
+                LearningClass.COLLEGE,
+                SchoolSubject.HISTORY_CIVICS,
+                "Ancient Indian Universities & Knowledge Exchange",
+                "History Ch. 5: Ancient Indian Education & Nalanda Mahavihara",
+                "History textbooks describe Nalanda in Bihar as one of the world's first residential universities. Students from India, China, Korea, and Tibet lived there to study astronomy, medicine, logic, and literature.",
+                List.of(
+                        "Nalanda flourished from the 5th to 12th century CE in Bihar.",
+                        "Scholars like Xuanzang wrote detailed accounts of Nalanda's libraries."
+                ),
+                "5th – 12th Century CE",
+                "Nalanda, Bihar, India",
+                7,
+                "Learn about Nalanda, India's famous ancient university where thousands of students lived and studied together.",
+                List.of(
+                        new LessonSection(
+                                "A Campus Ahead of Its Time",
+                                "Nalanda had brick monasteries, lecture halls, and three huge library buildings—Ratnasagara, Ratnadadhi, and Ratnaranjaka."),
+                        new LessonSection(
+                                "Open Debate and Discovery",
+                                "Students learned by asking questions and debating ideas respectfully with teachers from many lands.")
+                ),
+                List.of(
+                        "Inscribed as a UNESCO World Heritage Site in 2016.",
+                        "Housed up to 10,000 students and 2,000 teachers at its peak.",
+                        "Taught medicine, grammar, logic, math, and astronomy."
+                ),
+                List.of(
+                        new Flashcard("Nalanda", "Ancient residential university in Bihar attracting scholars across Asia."),
+                        new Flashcard("Ratnasagara", "One of Nalanda's famous multi-story library buildings.")
+                )
+        ));
+
+        list.add(new Lesson(
+                "ayurveda-spices",
+                "Ayurveda & Medicinal Spices of India",
+                "Turmeric, Tulsi & Traditional Science of Health",
+                HeritageRegion.SOUTH_INDIA,
+                HeritageCategory.CULINARY_TRADITIONS,
+                LearningClass.PRIMARY,
+                SchoolSubject.SCIENCE_MATERIALS,
+                "Medicinal Plants, Spices & Everyday Health",
+                "Science Ch. 2: Medicinal Plants & Food Nutrition in India",
+                "Science textbooks explain how plants help keep our bodies healthy. Traditional Indian kitchens and Ayurveda use turmeric (haldi), tulsi, ginger, and black pepper for their natural healing properties.",
+                List.of(
+                        "Turmeric contains curcumin, known for soothing inflammation.",
+                        "India's Malabar Coast in Kerala was famous worldwide for black pepper and cardamom."
+                ),
+                "Ancient – Present",
+                "Kerala & Pan-India",
+                6,
+                "See how Indian families use kitchen spices like turmeric, tulsi, and ginger as everyday natural science.",
+                List.of(
+                        new LessonSection(
+                                "Kitchen as a Medicine Box",
+                                "In Indian homes, warm turmeric milk helps soothe a cough, and tulsi tea helps when you have a cold. These habits come from centuries of observation."),
+                        new LessonSection(
+                                "The Spice Coast of Kerala",
+                                "Kerala's warm, rainy climate grows black pepper, cardamom, and cinnamon—spices that once brought ships from all over the world to India.")
+                ),
+                List.of(
+                        "Ayurveda means 'knowledge of life' in Sanskrit.",
+                        "Charaka Samhita and Sushruta Samhita are classic Indian medical texts.",
+                        "India is one of the world's largest producers of spices."
+                ),
+                List.of(
+                        new Flashcard("Ayurveda", "Ancient Indian system of health and natural balance."),
+                        new Flashcard("Tulsi", "Holy basil plant widely used in Indian homes for immunity.")
+                )
+        ));
+
+        list.add(new Lesson(
+                "kalamkari-textiles",
+                "Kalamkari & Indian Handloom Heritage",
+                "Hand-Drawn Cotton Fabrics & Natural Plant Dyes",
+                HeritageRegion.SOUTH_INDIA,
+                HeritageCategory.CRAFTS_TEXTILES,
+                LearningClass.MIDDLE,
+                SchoolSubject.SCIENCE_MATERIALS,
+                "Natural Dyes, Mordants & Cotton Fibers",
+                "Science Ch. 4: Natural Fibers & Dye Chemistry",
+                "Science textbooks teach about natural cotton fibers and how dyes stick to cloth. Kalamkari artists in Andhra Pradesh use bamboo pens and natural alum (mordant) so plant colors stay bright even after washing.",
+                List.of(
+                        "Kalamkari means 'pen work' (kalam = pen, kari = craft).",
+                        "Alum acts as a mordant to bond natural dye to cotton."
+                ),
+                "16th Century – Present",
+                "Srikalahasti & Machilipatnam, Andhra Pradesh",
+                6,
+                "Discover how Indian weavers and painters turn cotton cloth into colorful art using bamboo pens and plant dyes.",
+                List.of(
+                        new LessonSection(
+                                "Drawing with a Bamboo Pen",
+                                "Artists dip a pointed bamboo stick in fermented jaggery and iron water to draw crisp black outlines on cotton cloth."),
+                        new LessonSection(
+                                "Colors That Last",
+                                "Washing the cloth in running river water and boiling it with madder root and myrobalan locks the colors into the cotton.")
+                ),
+                List.of(
+                        "Two famous styles: Srikalahasti (hand-drawn) and Machilipatnam (block-printed).",
+                        "Uses cotton cloth treated with milk and myrobalan.",
+                        "Part of India's rich handloom textile tradition."
+                ),
+                List.of(
+                        new Flashcard("Kalamkari", "Traditional Indian textile art made with a bamboo pen and natural dyes."),
+                        new Flashcard("Mordant", "A natural helper like alum that fixes dye onto cotton fabric.")
+                )
+        ));
+
+        list.add(new Lesson(
+                "diwali-pongal-festivals",
+                "Diwali & Pongal: Festivals of Light and Harvest",
+                "Seasonal Rhythms, Lamps & Gratitude Across India",
+                HeritageRegion.PAN_INDIA,
                 HeritageCategory.FESTIVALS_RITUALS,
                 LearningClass.PRIMARY,
-                SchoolSubject.ART_LITERATURE,
-                "Cultural Symbolism & Folk Art",
-                "Language & Art Ch. 4: Cultural Festivals & Visual Symbolism",
-                "Art and Language textbooks explain how colors and objects can stand for big ideas. In Día de los Muertos, marigolds and candles stand for love, light, and family memory.",
+                SchoolSubject.HISTORY_CIVICS,
+                "Indian Seasons, Harvests & Community Festivals",
+                "Social Studies Ch. 3: Festivals of India & Harvest Traditions",
+                "Social Studies textbooks explain that Indian festivals follow seasons and farming cycles. Diwali celebrates light over darkness with clay lamps (diyas), while Pongal, Makar Sankranti, and Baisakhi thank nature for the harvest.",
                 List.of(
-                        "Syncretism blends Indigenous traditions with later cultural influences.",
-                        "Visual symbols communicate shared meaning across generations."
+                        "Harvest festivals include Pongal (Tamil Nadu), Bihu (Assam), and Lohri (Punjab).",
+                        "Clay diyas and rangoli use natural materials from local soil and rice."
                 ),
-                "Pre-Hispanic Roots – Present",
-                "Mexico & Mesoamerica",
+                "Ancient – Present",
+                "Across All States of India",
+                5,
+                "Celebrate how Indian festivals bring families together with clay lamps, rangoli art, and harvest feasts.",
+                List.of(
+                        new LessonSection(
+                                "Clay Lamps and Rangoli",
+                                "During Diwali, families light earthen diyas and draw colorful rangoli patterns at the doorway to welcome guests and spread joy."),
+                        new LessonSection(
+                                "Thanking Nature for the Harvest",
+                                "In January, Pongal in Tamil Nadu, Makar Sankranti across India, and Magh Bihu in Assam celebrate fresh rice, sugarcane, and sunny days.")
+                ),
+                List.of(
+                        "Rangoli patterns often use rice flour, which also feeds small birds and ants.",
+                        "Harvest festivals happen across every region of India.",
+                        "Festivals pass down stories, songs, and recipes to younger generations."
+                ),
+                List.of(
+                        new Flashcard("Diya", "Small handmade clay lamp lit during Indian festivals."),
+                        new Flashcard("Pongal", "South Indian harvest festival thanking the sun and farmers.")
+                )
+        ));
+
+        list.add(new Lesson(
+                "northeast-bamboo-craft",
+                "Bamboo Craft & Living Bridges of Northeast India",
+                "Eco-Friendly Engineering in Assam, Nagaland & Meghalaya",
+                HeritageRegion.NORTHEAST_INDIA,
+                HeritageCategory.ARCHITECTURE,
+                LearningClass.MIDDLE,
+                SchoolSubject.GEOGRAPHY,
+                "Sustainable Materials & Living Root Bridges",
+                "Geography Ch. 6: Natural Vegetation & Sustainable Living in Northeast India",
+                "Geography textbooks highlight heavy rainfall and lush forests in Northeast India. Communities weave strong bamboo baskets and guide rubber-tree roots across rivers to grow living bridges that last for centuries.",
+                List.of(
+                        "Living root bridges in Meghalaya grow stronger over decades.",
+                        "Bamboo grows fast and replaces plastic and steel in daily crafts."
+                ),
+                "Traditional – Present",
+                "Meghalaya, Assam & Nagaland, India",
                 6,
-                "Learn how families in Mexico remember loved ones with bright orange flowers, candles, and favorite foods.",
+                "Explore how people in Northeast India build living tree-root bridges and weave everyday tools from bamboo.",
                 List.of(
                         new LessonSection(
-                                "Making a Memory Table",
-                                "Families set up a colorful table at home called an ofrenda. They put photos, candles, sweet bread, and favorite foods to remember loved ones with joy."),
+                                "Bridges That Grow Alive",
+                                "In rainy Meghalaya, wooden bridges rot quickly. Khasi and Jaintia communities gently guide aerial roots of rubber fig trees across streams until they form strong, living bridges."),
                         new LessonSection(
-                                "Bright Orange Marigolds",
-                                "People spread bright orange marigold petals (cempasúchil) because their bright color and smell are believed to guide spirits home."),
-                        new LessonSection(
-                                "A Warm Celebration",
-                                "Instead of being scary, Día de los Muertos is a warm, colorful time for families to share stories and remember people they love.")
+                                "Bamboo for Everything",
+                                "Across Assam and Nagaland, artisans weave bamboo into water bottles, houses, baskets, and musical flutes—a zero-waste tradition.")
                 ),
                 List.of(
-                        "Recognized by UNESCO as Intangible Cultural Heritage of Humanity in 2008.",
-                        "Ofrendas traditionally include elements of earth, wind, fire, and water.",
-                        "Cempasúchil comes from the Nahuatl word cempohualxochitl ('twenty flowers')."
+                        "Bamboo is actually a giant, fast-growing grass.",
+                        "Meghalaya's living root bridges can hold dozens of people safely.",
+                        "Showcases deep harmony between Indian communities and forest ecology."
                 ),
                 List.of(
-                        new Flashcard("Ofrenda", "Multi-tiered remembrance altar featuring photos, candles, water, and favorite foods."),
-                        new Flashcard("Cempasúchil", "Bright orange Mexican marigold whose scent and color symbolize guiding light."),
-                        new Flashcard("Syncretism", "Blending of Indigenous Mesoamerican beliefs and later European traditions.")
+                        new Flashcard("Living Root Bridge", "Eco-friendly bridge grown from rubber-tree roots in Meghalaya."),
+                        new Flashcard("Bamboo Craft", "Lightweight, renewable Indian craft used for homes, baskets, and music.")
                 )
         ));
 
@@ -382,172 +392,159 @@ public final class CurriculumRepository {
         list.add(new QuizQuestion(
                 "q-stepwells-1",
                 "indus-stepwells",
-                "Why were stepwells like Rani ki Vav built with descending terraced levels?",
+                "Why were stepwells like Rani ki Vav built with steps going down?",
                 List.of(
-                        "To follow seasonal changes in the groundwater table while providing shade",
-                        "To serve as defensive underground fortresses against cavalry",
-                        "To store grain above the monsoon flood line",
-                        "To function as astronomical observatories"
+                        "To reach underground water all year and stay cool",
+                        "To hide treasure from ships",
+                        "To grow rice underwater",
+                        "To watch stars at night"
                 ),
                 0,
-                "Descending flights of steps allowed communities to reach water year-round as the water table rose and fell, while thick stone walls kept the interior cool."
+                "Steps allowed people to reach groundwater even when the water level dropped in summer."
         ));
         list.add(new QuizQuestion(
                 "q-stepwells-2",
                 "indus-stepwells",
-                "In which Indian state is the 11th-century Rani ki Vav stepwell located?",
+                "In which Indian state is Rani ki Vav located?",
                 List.of("Kerala", "Gujarat", "Assam", "Odisha"),
                 1,
-                "Rani ki Vav is located in Patan, Gujarat, and was inscribed as a UNESCO World Heritage Site in 2014."
+                "Rani ki Vav is in Patan, Gujarat, and is a UNESCO World Heritage Site."
         ));
 
         list.add(new QuizQuestion(
-                "q-kintsugi-1",
-                "japanese-kintsugi",
-                "What natural material forms the traditional adhesive in Japanese kintsugi?",
-                List.of(
-                        "Pine resin mixed with beeswax",
-                        "Urushi sap from the Japanese lacquer tree",
-                        "Rice starch paste",
-                        "Lime mortar"
-                ),
+                "q-zero-1",
+                "india-zero-decimal",
+                "What does the Sanskrit word 'shunya' mean in Indian mathematics?",
+                List.of("Ten", "Zero or empty", "Triangle", "Infinity"),
                 1,
-                "Traditional kintsugi uses urushi tree sap, which cures in humid conditions into a durable, food-safe lacquer before being dusted with gold."
+                "Shunya means zero or empty, used as a placeholder in India's base-10 system."
         ));
         list.add(new QuizQuestion(
-                "q-kintsugi-2",
-                "japanese-kintsugi",
-                "Which Japanese aesthetic philosophy is most closely associated with kintsugi?",
-                List.of("Wabi-sabi", "Ikebana", "Origami", "Kabuki"),
+                "q-zero-2",
+                "india-zero-decimal",
+                "Which ancient Indian mathematician wrote rules for adding and subtracting with zero?",
+                List.of("Brahmagupta", "Euclid", "Pythagoras", "Newton"),
                 0,
-                "Wabi-sabi embraces imperfection, transience, and visible history—turning mended cracks into a celebrated feature."
+                "Brahmagupta wrote clear rules for zero and negative numbers in the 7th century CE."
         ));
 
         list.add(new QuizQuestion(
-                "q-griots-1",
-                "west-african-griots",
-                "What is the traditional 21-string bridge-harp played by many West African griots?",
-                List.of("Sitar", "Kora", "Oud", "Balalaika"),
+                "q-madhubani-1",
+                "madhubani-folk-art",
+                "Which Indian state is the home of Madhubani (Mithila) folk painting?",
+                List.of("Punjab", "Bihar", "Goa", "Kerala"),
                 1,
-                "The kora is a 21-string harp-lute made from a large calabash gourd and hardwood neck, central to Mandé griot performance."
+                "Madhubani painting comes from the Mithila region of Bihar."
         ));
         list.add(new QuizQuestion(
-                "q-griots-2",
-                "west-african-griots",
-                "Which historical epic is famously preserved by Mandé griots?",
-                List.of(
-                        "The Epic of Gilgamesh",
-                        "The Epic of Sundiata",
-                        "The Kalevala",
-                        "The Tale of Genji"
-                ),
-                1,
-                "The Epic of Sundiata recounts the life of Sundiata Keita, founder of the 13th-century Mali Empire."
-        ));
-
-        list.add(new QuizQuestion(
-                "q-quipu-1",
-                "andes-quipu",
-                "What numerical base did Inca quipus use to record censuses and tributes?",
-                List.of("Base 2 (binary)", "Base 10 (decimal)", "Base 12 (duodecimal)", "Base 60 (sexagesimal)"),
-                1,
-                "Quipucamayocs encoded numbers in a base-10 positional system using distinct knot types along pendant cords."
-        ));
-        list.add(new QuizQuestion(
-                "q-quipu-2",
-                "andes-quipu",
-                "Who were the trained specialists responsible for creating and reading quipus?",
-                List.of("Quipucamayocs", "Samurai", "Druids", "Skalds"),
+                "q-madhubani-2",
+                "madhubani-folk-art",
+                "What do traditional Madhubani artists use to make yellow color?",
+                List.of("Turmeric", "Plastic paint", "Chalk", "Sand"),
                 0,
-                "Quipucamayocs ('keepers of the knots') maintained imperial records across the Inca road network."
+                "Artists use natural plant ingredients like turmeric for yellow and indigo for blue."
         ));
 
         list.add(new QuizQuestion(
-                "q-alhambra-1",
-                "alhambra-geometry",
-                "Which mathematical property is famously illustrated by the tilework of the Alhambra?",
-                List.of(
-                        "Non-Euclidean hyperbolic domes",
-                        "All 17 planar wallpaper symmetry groups",
-                        "Fibonacci spiral staircases",
-                        "Prime-number column spacing"
-                ),
-                1,
-                "Mathematicians have shown that the Alhambra's geometric mosaics and stucco panels exhibit all 17 two-dimensional wallpaper symmetry groups."
-        ));
-        list.add(new QuizQuestion(
-                "q-alhambra-2",
-                "alhambra-geometry",
-                "Which dynasty built the core palaces of the Alhambra in Granada?",
-                List.of("Nasrid dynasty", "Mughal dynasty", "Ming dynasty", "Plantagenet dynasty"),
+                "q-dance-1",
+                "bharatanatyam-dance",
+                "Which South Indian state is the birthplace of Bharatanatyam?",
+                List.of("Tamil Nadu", "Assam", "Rajasthan", "Haryana"),
                 0,
-                "The Nasrid dynasty constructed the Alhambra's iconic palaces and courtyards during the 13th and 14th centuries."
-        ));
-
-        list.add(new QuizQuestion(
-                "q-levant-1",
-                "levant-mezze",
-                "Which three core ingredients traditionally make up Levantine za'atar?",
-                List.of(
-                        "Cinnamon, cloves, and nutmeg",
-                        "Wild thyme, toasted sesame seeds, and sumac",
-                        "Turmeric, cumin, and fenugreek",
-                        "Saffron, cardamom, and rosewater"
-                ),
-                1,
-                "Za'atar blends aromatic wild thyme (or oregano/marjoram) with nutty toasted sesame seeds and tangy crimson sumac."
+                "Bharatanatyam is a classical dance form from Tamil Nadu."
         ));
         list.add(new QuizQuestion(
-                "q-levant-2",
-                "levant-mezze",
-                "What does the tradition of mezze primarily emphasize in Levantine dining?",
-                List.of(
-                        "Strict silent individual courses",
-                        "Communal sharing and unhurried hospitality",
-                        "Cooking exclusively over volcanic stone",
-                        "Serving desserts before savory dishes"
-                ),
-                1,
-                "Mezze centers on shared small plates that encourage conversation, generosity, and community."
-        ));
-
-        list.add(new QuizQuestion(
-                "q-maori-1",
-                "maori-whakairo",
-                "In Māori culture, what does a traditional meeting house (wharenui) symbolically represent?",
-                List.of(
-                        "A sailing canoe's mast",
-                        "The body of an ancestor",
-                        "A volcanic crater",
-                        "A constellation of stars"
-                ),
-                1,
-                "The wharenui embodies an ancestor—with ridgepole as spine, rafters as ribs, and carvings recording whakapapa (genealogy)."
-        ));
-        list.add(new QuizQuestion(
-                "q-maori-2",
-                "maori-whakairo",
-                "What is the premier national kapa haka festival held in Aotearoa (New Zealand)?",
-                List.of("Te Matatini", "Inti Raymi", "Gion Matsuri", "Naadam"),
+                "q-dance-2",
+                "bharatanatyam-dance",
+                "What are 'mudras' in Bharatanatyam?",
+                List.of("Hand gestures that tell a story", "Drums", "Stage curtains", "Shoes"),
                 0,
-                "Te Matatini celebrates excellence in Māori performing arts, bringing together kapa haka groups from across Aotearoa and beyond."
+                "Mudras are expressive hand shapes used to communicate ideas and emotions."
         ));
 
         list.add(new QuizQuestion(
-                "q-muertos-1",
-                "dia-de-muertos",
-                "Which flower is traditionally used to guide spirits home to Día de los Muertos ofrendas?",
-                List.of("Lotus", "Cempasúchil (Mexican marigold)", "Cherry blossom", "Bluebell"),
-                1,
-                "Cempasúchil petals are laid in bright orange paths because their color and scent are believed to guide loved ones' spirits."
+                "q-nalanda-1",
+                "nalanda-university",
+                "Where was the ancient residential university of Nalanda located?",
+                List.of("Bihar", "Gujarat", "Kerala", "Goa"),
+                0,
+                "Nalanda Mahavihara was located in Bihar and attracted scholars from across Asia."
         ));
         list.add(new QuizQuestion(
-                "q-muertos-2",
-                "dia-de-muertos",
-                "In what year was Día de los Muertos inscribed by UNESCO as Intangible Cultural Heritage?",
-                List.of("1985", "1996", "2008", "2020"),
-                2,
-                "UNESCO inscribed the Indigenous festivity dedicated to the dead in 2008."
+                "q-nalanda-2",
+                "nalanda-university",
+                "What was 'Ratnasagara' at Nalanda?",
+                List.of("A famous multi-story library", "A river", "A mountain", "A festival"),
+                0,
+                "Ratnasagara ('Ocean of Jewels') was one of Nalanda's three grand library buildings."
+        ));
+
+        list.add(new QuizQuestion(
+                "q-ayurveda-1",
+                "ayurveda-spices",
+                "What does the Sanskrit word 'Ayurveda' mean?",
+                List.of("Knowledge of life", "Stone carving", "Star map", "Water well"),
+                0,
+                "Ayurveda translates to 'knowledge of life' and focuses on natural health."
+        ));
+        list.add(new QuizQuestion(
+                "q-ayurveda-2",
+                "ayurveda-spices",
+                "Which Indian state is famously known as the Spice Coast?",
+                List.of("Kerala", "Punjab", "Bihar", "Sikkim"),
+                0,
+                "Kerala's Malabar Coast has been famous for black pepper and cardamom for centuries."
+        ));
+
+        list.add(new QuizQuestion(
+                "q-kalamkari-1",
+                "kalamkari-textiles",
+                "What does the word 'Kalamkari' mean?",
+                List.of("Pen work", "Clay pot", "Gold coin", "Stone bridge"),
+                0,
+                "Kalam means pen and kari means craft—artists draw on cotton using a bamboo pen."
+        ));
+        list.add(new QuizQuestion(
+                "q-kalamkari-2",
+                "kalamkari-textiles",
+                "Why do Kalamkari artists use alum on cotton cloth?",
+                List.of("To help natural plant dyes stick to the fabric", "To make cloth heavier", "To bleach cloth white", "To burn the edges"),
+                0,
+                "Alum acts as a mordant that bonds natural dye molecules to cotton fibers."
+        ));
+
+        list.add(new QuizQuestion(
+                "q-festivals-1",
+                "diwali-pongal-festivals",
+                "Which South Indian festival celebrates the winter rice harvest?",
+                List.of("Pongal", "Holi", "Raksha Bandhan", "Eid"),
+                0,
+                "Pongal is celebrated in Tamil Nadu to thank the sun, nature, and farmers for the harvest."
+        ));
+        list.add(new QuizQuestion(
+                "q-festivals-2",
+                "diwali-pongal-festivals",
+                "What are traditional rangoli patterns often made with so birds and ants can eat too?",
+                List.of("Rice flour", "Glass", "Iron powder", "Plastic"),
+                0,
+                "Many families draw rangoli using rice flour as a kind gesture toward small creatures."
+        ));
+
+        list.add(new QuizQuestion(
+                "q-ne-1",
+                "northeast-bamboo-craft",
+                "In which Indian state do communities grow living root bridges across rivers?",
+                List.of("Meghalaya", "Rajasthan", "Punjab", "Gujarat"),
+                0,
+                "Khasi and Jaintia communities in Meghalaya guide rubber-tree roots into living bridges."
+        ));
+        list.add(new QuizQuestion(
+                "q-ne-2",
+                "northeast-bamboo-craft",
+                "Botanically, what kind of plant is bamboo?",
+                List.of("A fast-growing giant grass", "A cactus", "A mushroom", "A seaweed"),
+                0,
+                "Bamboo is a fast-growing grass widely used for eco-friendly crafts in Northeast India."
         ));
 
         return list;
