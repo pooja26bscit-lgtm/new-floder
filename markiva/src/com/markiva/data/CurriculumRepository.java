@@ -47,7 +47,7 @@ public final class CurriculumRepository {
                 SchoolSubject.GEOGRAPHY,
                 "Water Conservation & Groundwater Table",
                 "Geography Ch. 3: Water Resources & Rainwater Harvesting",
-                "In your Geography textbook, the water table is the underground level where soil and rock hold water. Stepwells like Rani ki Vav make this concept visible: as groundwater drops in dry months, people walk down deeper stone steps to reach it—while thick stone walls keep the air cool.",
+                "In your Geography textbook, the water table is the level underground where soil holds water. Stepwells like Rani ki Vav show this clearly: when water drops in summer, people walk down more steps to reach it, and thick stone keeps the well cool.",
                 List.of(
                         "Groundwater recharge depends on monsoon infiltration through porous rock.",
                         "Traditional stepwells combine water storage with passive architectural cooling."
@@ -55,17 +55,17 @@ public final class CurriculumRepository {
                 "11th Century CE",
                 "Patan, Gujarat, India",
                 8,
-                "Explore how medieval Indian architects turned subterranean water reservoirs into inverted temples of stone, shade, and sculpture.",
+                "Learn how builders in old India made deep stone water wells that stayed cool and held water all year.",
                 List.of(
                         new LessonSection(
-                                "Engineering for Monsoon Scarcity",
-                                "In arid regions of Gujarat and Rajasthan, monsoon rains arrive in brief, intense bursts. Stepwells—known locally as vav or baori—were engineered to capture and preserve groundwater year-round. Descending flights of stone steps allowed communities to reach the water table regardless of seasonal fluctuations."),
+                                "Saving Rainwater in Dry Places",
+                                "In dry parts of Gujarat and Rajasthan, heavy rain falls only for a few months. People built deep stone wells with steps, called vav or baori, to save rainwater underground so everyone had water all year."),
                         new LessonSection(
-                                "Rani ki Vav: An Inverted Temple",
-                                "Commissioned in the 11th century by Queen Udayamati in Patan, Rani ki Vav descends seven levels of sculpted pavilions. Rather than rising skyward like a traditional temple, its corridors plunge downward, honoring the sanctity of water with over 500 principal sculptures and 1,000 minor carvings."),
+                                "Rani ki Vav: A Temple Going Down",
+                                "Queen Udayamati built Rani ki Vav in the 11th century. Instead of going up like a tall building, it goes seven floors down into the earth with beautiful stone carvings on the walls."),
                         new LessonSection(
-                                "Civic Gathering Spaces",
-                                "Beyond hydration, stepwells functioned as cool subterranean sanctuaries for travelers, traders, and local women. Passive cooling from thick stone walls and deep shade made them natural community hubs during scorching summers.")
+                                "A Cool Meeting Place",
+                                "Stepwells were not only for drinking water. The thick stone walls and deep shade kept the air cool, so travelers and local people rested and talked there during hot summers.")
                 ),
                 List.of(
                         "Rani ki Vav was inscribed as a UNESCO World Heritage Site in 2014.",
@@ -89,7 +89,7 @@ public final class CurriculumRepository {
                 SchoolSubject.SCIENCE_MATERIALS,
                 "Natural Polymers & Material Curing",
                 "Science Ch. 4: Natural Polymers, Resins & Material Properties",
-                "Your Science textbook explains how monomers link into strong polymers. Kintsugi demonstrates natural polymerization: urushi tree sap reacts with moisture in warm air to cross-link into a tough, waterproof, food-safe resin.",
+                "Your Science textbook talks about how small parts join to make strong materials called polymers. In Kintsugi, natural tree sap joins with moisture in the air to turn into a hard, waterproof glue.",
                 List.of(
                         "Polymerization turns liquid sap into a durable solid network.",
                         "Natural adhesives can be both heat-resistant and food-safe once cured."
@@ -97,17 +97,17 @@ public final class CurriculumRepository {
                 "15th Century – Present",
                 "Kyoto & Honshu, Japan",
                 6,
-                "Discover the Japanese craft of repairing broken pottery with urushi lacquer dusted in gold, celebrating imperfection and resilience.",
+                "See how Japanese artists fix broken bowls with tree sap and gold, showing that imperfection can be beautiful.",
                 List.of(
                         new LessonSection(
-                                "Origins in Tea Ceremony Culture",
-                                "Kintsugi ('golden joinery') emerged alongside chanoyu, the Japanese tea ceremony, during the Muromachi period. When prized tea bowls cracked, artisans did not hide the damage; instead, they elevated the repair into a visible aesthetic statement."),
+                                "How It Started",
+                                "Kintsugi means 'golden joinery'. Long ago in Japan, when a favorite tea bowl broke, artists did not throw it away. They fixed it carefully and made the crack shine with gold."),
                         new LessonSection(
-                                "The Craft of Urushi Lacquer",
-                                "Traditional kintsugi relies on urushi—sap harvested from the Toxicodendron vernicifluum tree—which cures in warm, humid conditions into a durable, food-safe bond. Once cured, the seam is dusted with powdered gold, silver, or platinum."),
+                                "Using Natural Tree Sap",
+                                "Artists use urushi, a natural sap from a tree. In warm, damp air, the sap dries into a strong, food-safe glue. Then they sprinkle gold powder on top."),
                         new LessonSection(
-                                "Philosophy of Wabi-Sabi",
-                                "Kintsugi embodies wabi-sabi, finding beauty in transience and imperfection, and mottainai, a sense of regret over waste. A mended vessel carries its history openly rather than pretending it was never broken.")
+                                "A Lesson About Life",
+                                "Kintsugi teaches us not to hide mistakes or broken things. Fixing what we have with care makes it special and avoids waste.")
                 ),
                 List.of(
                         "Uses natural urushi tree sap rather than synthetic glue in traditional practice.",
@@ -131,7 +131,7 @@ public final class CurriculumRepository {
                 SchoolSubject.HISTORY_CIVICS,
                 "Oral Historiography & Medieval Mali Empire",
                 "History Ch. 5: Kingdoms, Empires & Oral Historical Sources",
-                "History textbooks classify sources as archaeological, written, or oral. West African griots show why oral sources matter: trained historians memorized royal lineages, laws (Kouroukan Fouga), and treaties across centuries.",
+                "History textbooks explain that we learn about the past from old objects, books, and spoken stories. West African griots show how spoken stories kept laws and kingdom history alive for hundreds of years.",
                 List.of(
                         "Primary sources include oral epics alongside written chronicles.",
                         "The Mali Empire flourished in West Africa from the 13th century."
@@ -139,17 +139,17 @@ public final class CurriculumRepository {
                 "13th Century – Present",
                 "Mali, Senegal, Guinea & The Gambia",
                 7,
-                "Learn how Mandé griots (jali) preserve centuries of history, diplomacy, and epic poetry through voice and the 21-string kora.",
+                "Meet the storytellers of West Africa who remember centuries of history through songs and a 21-string harp.",
                 List.of(
                         new LessonSection(
-                                "Guardians of Memory",
-                                "Across the former Mali Empire and neighboring regions, griots—known as jali in Mandinka—serve as historians, genealogists, mediators, and praise singers. They memorize lineages, treaties, and epics such as the Epic of Sundiata, founder of the Mali Empire."),
+                                "Keepers of History",
+                                "In West Africa, griots (also called jali) are trained storytellers and historians. Before books were common, they remembered family trees, laws, and famous stories like the story of King Sundiata."),
                         new LessonSection(
-                                "The Voice of the Kora",
-                                "Many griots accompany their recitations on the kora, a 21-string bridge-harp crafted from a large calabash gourd covered with cowhide and a hardwood neck. Its rippling polyrhythms weave together melody and percussion."),
+                                "Music with the Kora",
+                                "Griots often play a 21-string instrument called a kora. It is made from a large dried gourd and wood, and its gentle music helps listeners remember the stories."),
                         new LessonSection(
-                                "Oral Tradition in the Modern World",
-                                "Far from vanishing, griot traditions have shaped contemporary West African music and global world music, proving that oral archives can adapt across generations without losing historical depth.")
+                                "Still Alive Today",
+                                "Today, griot songs still inspire modern African music and teach young people about their roots and values.")
                 ),
                 List.of(
                         "The Mandé Charter (Kouroukan Fouga) is preserved through griot oral transmission.",
@@ -173,7 +173,7 @@ public final class CurriculumRepository {
                 SchoolSubject.MATH_GEOMETRY,
                 "Base-10 Positional Number Systems",
                 "Mathematics Ch. 1: Place Value & Positional Number Systems",
-                "In Mathematics, place value means a digit's position determines whether it counts ones, tens, or hundreds. Inca quipus show place value physically: knots higher up the cord count 100s and 10s, while knots at the bottom count 1s.",
+                "In Math, place value means where a number sits tells us if it is ones, tens, or hundreds. Inca quipus show this with knots: high knots mean 100s, middle knots mean 10s, and low knots mean 1s.",
                 List.of(
                         "Base-10 systems group quantities in powers of 10 (1, 10, 100, 1000).",
                         "Positional notation works even without written numerals."
@@ -181,17 +181,17 @@ public final class CurriculumRepository {
                 "c. 1400 – 1532 CE (and earlier Wari precedents)",
                 "Cusco & Andean South America",
                 7,
-                "Uncover how the Inca administered a vast mountain empire without alphabetic writing using knotted cotton and camelid-fiber cords.",
+                "See how the Inca people counted and saved records using knotted strings instead of writing on paper.",
                 List.of(
                         new LessonSection(
-                                "Anatomy of a Quipu",
-                                "A quipu consists of a horizontal primary cord from which dozens—or even thousands—of dyed pendant cords hang. Specialists called quipucamayocs encoded data through cord color, spin direction, spacing, and knot type."),
+                                "What Is a Quipu?",
+                                "A quipu is made of one main string with many colored strings hanging down. Trained helpers tied knots in different places to record numbers and facts."),
                         new LessonSection(
-                                "Base-10 Accounting",
-                                "Numerical quipus used a decimal positional system: figure-eight knots marked single units, long knots indicated values 2 through 9, and simple overhand knots represented tens, hundreds, and thousands."),
+                                "Counting in Tens",
+                                "Quipus used groups of ten—just like our math today! Knots near the top stood for hundreds, middle knots stood for tens, and bottom knots stood for ones."),
                         new LessonSection(
-                                "Beyond Numbers",
-                                "Colonial chronicles suggest some quipus also encoded narrative histories, calendars, and tribute obligations. Scholars continue to analyze surviving quipus to decode non-numerical patterns.")
+                                "More Than Numbers",
+                                "Some quipus may also have recorded calendars, taxes, and stories. Scientists are still studying old quipus to learn all their secrets.")
                 ),
                 List.of(
                         "Quipucamayocs ('keepers of the knots') managed imperial censuses and storehouses.",
@@ -215,7 +215,7 @@ public final class CurriculumRepository {
                 SchoolSubject.MATH_GEOMETRY,
                 "Geometric Tessellations & Plane Symmetry",
                 "Mathematics Ch. 10: Symmetry, Rotations & Tessellations",
-                "Geometry textbooks define tessellations as repeating shapes that cover a plane with zero gaps or overlaps. The Alhambra's tilework illustrates all 17 mathematical wallpaper symmetry groups using rotations and reflections.",
+                "Geometry textbooks teach that tessellations are shapes that repeat with no gaps. The Alhambra palace shows all 17 mathematical wallpaper symmetry groups using turns and mirror flips.",
                 List.of(
                         "Tessellations require angles meeting at a vertex to sum to 360 degrees.",
                         "Symmetry transformations include translation, rotation, and reflection."
@@ -223,17 +223,17 @@ public final class CurriculumRepository {
                 "13th – 14th Century CE",
                 "Granada, Spain",
                 8,
-                "Examine how Nasrid artisans united geometric symmetry, Arabic calligraphy, and water courtyards inside the Alhambra palace complex.",
+                "Discover how builders in Spain used repeating math shapes, poetry, and water fountains in the Alhambra palace.",
                 List.of(
                         new LessonSection(
-                                "Infinite Symmetry in Tilework",
-                                "The Alhambra's glazed ceramic zellij mosaics and carved stucco panels showcase intricate geometric tessellations. Mathematicians note that the palace displays all 17 mathematical wallpaper symmetry groups."),
+                                "Repeating Shapes Without Gaps",
+                                "The walls of the Alhambra are covered in colorful tiles that fit together like a puzzle with no empty spaces. These repeating shapes follow real math rules!"),
                         new LessonSection(
-                                "Calligraphy as Architecture",
-                                "Walls and arches are inscribed with Quranic verses and poems by court poets such as Ibn Zamrak. Script transforms stone into a speaking surface that frames light and shadow."),
+                                "Writing on the Walls",
+                                "Artists carved short poems onto the stone walls and arches so light and shadow made the writing look alive."),
                         new LessonSection(
-                                "Water, Shade, and Acoustics",
-                                "In the Court of the Lions and the Generalife gardens, narrow channels and fountains cool the air naturally while creating tranquil acoustic backdrops.")
+                                "Water That Cools the Air",
+                                "Fountains and narrow water channels run through the courtyards. They make soft, peaceful sounds and keep the palace cool.")
                 ),
                 List.of(
                         "Built primarily under the Nasrid dynasty in the Emirate of Granada.",
@@ -257,7 +257,7 @@ public final class CurriculumRepository {
                 SchoolSubject.SCIENCE_MATERIALS,
                 "Food Preservation & Mediterranean Plants",
                 "Science Ch. 2: Microorganisms, Fermentation & Food Preservation",
-                "Science textbooks explain how helpful bacteria preserve food by producing lactic acid. Turning milk into labneh and curing olives prevents spoilage by creating an environment where harmful microbes cannot grow.",
+                "Science textbooks explain that good bacteria can help keep food fresh. Turning milk into thick labneh and salting olives stops bad germs from spoiling the food.",
                 List.of(
                         "Beneficial fermentation extends shelf life and enhances nutrition.",
                         "Drying and salting remove moisture needed by spoilage bacteria."
@@ -265,17 +265,17 @@ public final class CurriculumRepository {
                 "Ancient – Present",
                 "Lebanon, Syria, Jordan & Palestine",
                 6,
-                "Taste the cultural history of the Levant through communal mezze, wild herbs like za'atar, and centuries-old preservation techniques.",
+                "Learn how families in the Middle East share small dishes, herbs, and fresh bread to welcome guests.",
                 List.of(
                         new LessonSection(
-                                "The Philosophy of Mezze",
-                                "Mezze is not merely an appetizer course—it is a social ritual of unhurried conversation. Small plates of hummus, baba ganoush, tabbouleh, and pickled turnips invite everyone at the table to share equally."),
+                                "Sharing at the Table",
+                                "Mezze means putting many small plates of food in the middle of the table—like hummus, fresh salad, and warm bread—so everyone shares and talks together."),
                         new LessonSection(
                                 "Za'atar and Olive Oil",
-                                "Wild thyme blended with toasted sesame seeds and tangy sumac forms za'atar, a staple paired with warm flatbread and cold-pressed olive oil from ancient terraced groves."),
+                                "Za'atar is a tasty mix of wild thyme, toasted sesame seeds, and tangy sumac. People dip warm bread in olive oil and za'atar."),
                         new LessonSection(
-                                "Preservation as Heritage",
-                                "Techniques like fermenting yogurt into labneh, sun-drying tomatoes, and curing olives reflect agrarian rhythms designed to honor seasonal abundance.")
+                                "Keeping Food Fresh",
+                                "People also learned smart ways to save food for later, like drying tomatoes in the sun and turning yogurt into thick labneh.")
                 ),
                 List.of(
                         "Sumac provides bright citrus-like acidity without lemon juice.",
@@ -299,7 +299,7 @@ public final class CurriculumRepository {
                 SchoolSubject.ART_LITERATURE,
                 "Symbolism, Carving & Oral Storytelling",
                 "Social Studies Ch. 6: Cultural Identity, Symbolism & Community",
-                "Social Studies textbooks explore how communities express identity through symbols and art. A Māori wharenui uses architectural symbolism—ridgepole as spine, rafters as ribs—to teach genealogy and shared ancestry.",
+                "Social Studies textbooks show how people use art and buildings to tell their story. A Māori meeting house uses carved wood to show family roots and bring neighbors together.",
                 List.of(
                         "Cultural architecture can encode family history and community values.",
                         "Performing arts preserve language and collective memory."
@@ -307,17 +307,17 @@ public final class CurriculumRepository {
                 "Pre-European – Present",
                 "Aotearoa (New Zealand)",
                 7,
-                "Explore how Māori wood carving (whakairo) and performing arts (kapa haka) pass down genealogy, tribal identity, and reverence for the land.",
+                "Learn how Māori wood carving and group songs pass down family stories and respect for nature.",
                 List.of(
                         new LessonSection(
-                                "Wharenui as Ancestral Body",
-                                "A traditional Māori meeting house (wharenui) represents an ancestor's body: the ridgepole is the spine, the rafters are ribs, and the front gable forms the embracing arms. Carved panels record whakapapa (genealogy)."),
+                                "A House Shaped Like an Ancestor",
+                                "A Māori meeting house (wharenui) stands for a family ancestor. The top beam is the spine, the roof beams are ribs, and the carvings tell family stories."),
                         new LessonSection(
-                                "Kapa Haka in Community Life",
-                                "Kapa haka brings together choral singing (waiata), poi, and haka—ceremonial posture dances used to welcome guests, celebrate achievements, or honor those who have passed."),
+                                "Songs and Dances Together",
+                                "Kapa haka brings people together to sing, dance, and welcome guests with energy and pride."),
                         new LessonSection(
-                                "Living Revitalization",
-                                "Through national festivals like Te Matatini and language-immersion schools, Māori arts continue to thrive as vibrant expressions of identity.")
+                                "Keeping Culture Strong",
+                                "Today, schools and big festivals like Te Matatini keep Māori language, carving, and songs alive for young people.")
                 ),
                 List.of(
                         "Whakapapa traces interconnected lineage between people, ancestors, and the natural world.",
@@ -341,7 +341,7 @@ public final class CurriculumRepository {
                 SchoolSubject.ART_LITERATURE,
                 "Cultural Symbolism & Folk Art",
                 "Language & Art Ch. 4: Cultural Festivals & Visual Symbolism",
-                "Art and Language textbooks highlight how festivals use color and objects as symbols. On Día de los Muertos, marigolds, candles, and ofrendas represent light, memory, and cultural syncretism.",
+                "Art and Language textbooks explain how colors and objects can stand for big ideas. In Día de los Muertos, marigolds and candles stand for love, light, and family memory.",
                 List.of(
                         "Syncretism blends Indigenous traditions with later cultural influences.",
                         "Visual symbols communicate shared meaning across generations."
@@ -349,17 +349,17 @@ public final class CurriculumRepository {
                 "Pre-Hispanic Roots – Present",
                 "Mexico & Mesoamerica",
                 6,
-                "Understand how Indigenous Mesoamerican traditions and Catholic All Saints' observances blended into a joyful celebration of remembrance.",
+                "Learn how families in Mexico remember loved ones with bright orange flowers, candles, and favorite foods.",
                 List.of(
                         new LessonSection(
-                                "Building the Ofrenda",
-                                "Families construct multi-tiered home altars (ofrendas) adorned with photographs, candles, pan de muerto, and the favorite foods of departed loved ones. The altar welcomes spirits home for a brief reunion."),
+                                "Making a Memory Table",
+                                "Families set up a colorful table at home called an ofrenda. They put photos, candles, sweet bread, and favorite foods to remember loved ones with joy."),
                         new LessonSection(
-                                "Cempasúchil and Symbolism",
-                                "Bright orange Mexican marigolds (cempasúchil) are arranged in petals and paths—their vibrant color and fragrance are believed to guide spirits back to their families."),
+                                "Bright Orange Marigolds",
+                                "People spread bright orange marigold petals (cempasúchil) because their bright color and smell are believed to guide spirits home."),
                         new LessonSection(
-                                "Humor and Acceptance",
-                                "Calaveras (playful skeletal figurines and satirical poems) reflect a cultural outlook that faces mortality with affection, artistry, and community solidarity.")
+                                "A Warm Celebration",
+                                "Instead of being scary, Día de los Muertos is a warm, colorful time for families to share stories and remember people they love.")
                 ),
                 List.of(
                         "Recognized by UNESCO as Intangible Cultural Heritage of Humanity in 2008.",
