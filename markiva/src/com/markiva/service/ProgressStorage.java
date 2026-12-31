@@ -17,6 +17,8 @@ import java.util.Properties;
  */
 public class ProgressStorage {
     private static final String KEY_LEARNER_NAME = "learnerName";
+    private static final String KEY_LEARNER_EMAIL = "learnerEmail";
+    private static final String KEY_LOGGED_IN = "loggedIn";
     private static final String KEY_TOTAL_XP = "totalXp";
     private static final String KEY_COMPLETED = "completedLessons";
     private static final String KEY_BOOKMARKED = "bookmarkedLessons";
@@ -53,6 +55,8 @@ public class ProgressStorage {
         if (name != null && !name.isBlank()) {
             progress.setLearnerName(name);
         }
+        progress.setLearnerEmail(props.getProperty(KEY_LEARNER_EMAIL, ""));
+        progress.setLoggedIn(Boolean.parseBoolean(props.getProperty(KEY_LOGGED_IN, "false")));
 
         String xpRaw = props.getProperty(KEY_TOTAL_XP, "0");
         try {
@@ -81,6 +85,8 @@ public class ProgressStorage {
     public void save(LearnerProgress progress) {
         Properties props = new Properties();
         props.setProperty(KEY_LEARNER_NAME, progress.getLearnerName());
+        props.setProperty(KEY_LEARNER_EMAIL, progress.getLearnerEmail());
+        props.setProperty(KEY_LOGGED_IN, String.valueOf(progress.isLoggedIn()));
         props.setProperty(KEY_TOTAL_XP, String.valueOf(progress.getTotalXp()));
         props.setProperty(KEY_COMPLETED, String.join(",", progress.getCompletedLessonIds()));
         props.setProperty(KEY_BOOKMARKED, String.join(",", progress.getBookmarkedLessonIds()));

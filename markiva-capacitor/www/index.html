@@ -7,7 +7,28 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="app-shell">
+  <section id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <h1 class="brand-title" style="color: var(--terracotta);">MARKIVA</h1>
+      <h2 class="login-heading">Sign in to Culture &amp; Heritage</h2>
+      <p class="login-sub">User login is required to access lessons and quizzes.</p>
+      <form id="loginForm" novalidate>
+        <label class="field-label" for="loginName">Full Name *</label>
+        <input type="text" id="loginName" class="search-input" placeholder="Enter your full name" required />
+
+        <label class="field-label" for="loginEmail">Email ID *</label>
+        <input type="email" id="loginEmail" class="search-input" placeholder="name@example.com" required />
+
+        <label class="field-label" for="loginPassword">Password * (min 6 characters)</label>
+        <input type="password" id="loginPassword" class="search-input" placeholder="Enter password" required />
+
+        <p id="loginError" class="login-error" aria-live="polite"></p>
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 8px;">Login to Markiva</button>
+      </form>
+    </div>
+  </section>
+
+  <div class="app-shell hidden" id="appShell">
     <header class="top-bar">
       <div class="brand-row">
         <div>

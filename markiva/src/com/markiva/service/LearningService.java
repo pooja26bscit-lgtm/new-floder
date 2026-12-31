@@ -128,6 +128,23 @@ public class LearningService {
         storage.save(progress);
     }
 
+    public AuthService.ValidationResult login(String name, String email, String password) {
+        AuthService.ValidationResult result = AuthService.validateLogin(name, email, password);
+        if (!result.isValid()) {
+            return result;
+        }
+        progress.setLearnerName(name.trim());
+        progress.setLearnerEmail(email.trim());
+        progress.setLoggedIn(true);
+        storage.save(progress);
+        return result;
+    }
+
+    public void logout() {
+        progress.setLoggedIn(false);
+        storage.save(progress);
+    }
+
     public int getCompletionPercentage() {
         int total = repository.getLessons().size();
         if (total == 0) {

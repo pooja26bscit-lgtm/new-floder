@@ -34,6 +34,58 @@ body {
   padding-bottom: 72px;
 }
 
+.hidden {
+  display: none !important;
+}
+
+.login-screen {
+  min-height: 100vh;
+  background: var(--indigo);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 410px;
+  background: var(--card);
+  border: 2px solid var(--gold);
+  border-radius: 16px;
+  padding: 24px 22px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+}
+
+.login-heading {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.2rem;
+  color: var(--indigo);
+  margin-top: 4px;
+}
+
+.login-sub {
+  font-size: 0.84rem;
+  color: var(--muted);
+  margin: 4px 0 16px;
+}
+
+.field-label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--indigo);
+  margin: 10px 0 4px;
+}
+
+.login-error {
+  min-height: 18px;
+  margin-top: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--terracotta);
+}
+
 .top-bar {
   background: var(--indigo);
   color: #fff;

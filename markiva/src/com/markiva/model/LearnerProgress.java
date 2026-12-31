@@ -11,6 +11,8 @@ import java.util.Set;
  */
 public class LearnerProgress {
     private String learnerName;
+    private String learnerEmail;
+    private boolean loggedIn;
     private final Set<String> completedLessonIds;
     private final Set<String> bookmarkedLessonIds;
     private final Map<String, Integer> bestQuizScoresPercent;
@@ -18,6 +20,8 @@ public class LearnerProgress {
 
     public LearnerProgress(String learnerName) {
         this.learnerName = learnerName;
+        this.learnerEmail = "";
+        this.loggedIn = false;
         this.completedLessonIds = new HashSet<>();
         this.bookmarkedLessonIds = new HashSet<>();
         this.bestQuizScoresPercent = new HashMap<>();
@@ -32,6 +36,22 @@ public class LearnerProgress {
         if (learnerName != null && !learnerName.isBlank()) {
             this.learnerName = learnerName.trim();
         }
+    }
+
+    public String getLearnerEmail() {
+        return learnerEmail;
+    }
+
+    public void setLearnerEmail(String learnerEmail) {
+        this.learnerEmail = learnerEmail == null ? "" : learnerEmail.trim();
+    }
+
+    public boolean isLoggedIn() {
+        return loggedIn;
+    }
+
+    public void setLoggedIn(boolean loggedIn) {
+        this.loggedIn = loggedIn;
     }
 
     public Set<String> getCompletedLessonIds() {

@@ -6,6 +6,7 @@ import com.markiva.model.LearnerProgress;
 import com.markiva.model.Lesson;
 import com.markiva.model.Lesson.LessonSection;
 import com.markiva.model.QuizQuestion;
+import com.markiva.service.AuthService;
 import com.markiva.service.LearningService;
 import com.markiva.service.LearningService.QuizResult;
 
@@ -19,6 +20,7 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.JPasswordField;
 import javax.swing.JProgressBar;
 import javax.swing.JRadioButton;
 import javax.swing.JScrollPane;
@@ -34,6 +36,7 @@ import java.awt.Component;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
+import java.awt.Font;
 import java.awt.GridLayout;
 import java.util.ArrayList;
 import java.util.List;
@@ -43,6 +46,8 @@ import java.util.Map;
  * Main Swing desktop window for Markiva, a digital learning platform for global culture and heritage.
  */
 public class MarkivaFrame extends JFrame {
+    private static final String ROOT_LOGIN = "root_login";
+    private static final String ROOT_APP = "root_app";
     private static final String CARD_EXPLORE = "explore";
     private static final String CARD_READER = "reader";
     private static final String CARD_QUIZ = "quiz";
@@ -50,11 +55,14 @@ public class MarkivaFrame extends JFrame {
 
     private final LearningService service;
 
+    private final CardLayout rootLayout = new CardLayout();
+    private final JPanel rootCards = new JPanel(rootLayout);
     private final CardLayout cardLayout = new CardLayout();
     private final JPanel contentCards = new JPanel(cardLayout);
 
     // Sidebar status labels
     private JLabel sidebarLearnerLabel;
+    private JLabel sidebarEmailLabel;
     private JLabel sidebarRankLabel;
     private JLabel sidebarXpLabel;
 
@@ -94,6 +102,7 @@ public class MarkivaFrame extends JFrame {
         initializeUi();
         refreshSidebarStats();
         showExploreView(false);
+        rootLayout.show(rootCards, service.getProgress().isLoggedIn() ? ROOT_APP : ROOT_LOGIN);
     }
 
     private void initializeUi() {
@@ -104,7 +113,9 @@ public class MarkivaFrame extends JFrame {
         getContentPane().setLayout(new BorderLayout());
         getContentPane().setBackground(Theme.PARCHMENT_BG);
 
-        add(buildSidebar(), BorderLayout.WEST);
+        JPanel appShell = new JPanel(new BorderLayout());
+        appShell.setBackground(Theme.PARCHMENT_BG);
+        appShell.add(buildSidebar(), BorderLayout.WEST);
 
         JPanel mainShell = new JPanel(new BorderLayout());
         mainShell.setBackground(Theme.PARCHMENT_BG);
@@ -117,7 +128,117 @@ public class MarkivaFrame extends JFrame {
         contentCards.add(buildProgressCard(), CARD_PROGRESS);
 
         mainShell.add(contentCards, BorderLayout.CENTER);
-        add(mainShell, BorderLayout.CENTER);
+        appShell.add(mainShell, BorderLayout.CENTER);
+
+        rootCards.add(buildLoginScreen(), ROOT_LOGIN);
+        rootCards.add(appShell, ROOT_APP);
+        add(rootCards, BorderLayout.CENTER);
+    }
+
+    private JPanel buildLoginScreen() {
+        JPanel wrapper = new JPanel(new java.awt.GridBagLayout());
+        wrapper.setBackground(Theme.INDIGO_DARK);
+
+        JPanel card = new JPanel();
+        card.setLayout(new BoxLayout(card, BoxLayout.Y_AXIS));
+        card.setBackground(Theme.CARD_BG);
+        card.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(Theme.GOLD, 2),
+                BorderFactory.createEmptyBorder(28, 32, 28, 32)
+        ));
+        card.setPreferredSize(new Dimension(430, 440));
+
+        JLabel brand = new JLabel("MARKIVA");
+        brand.setFont(Theme.FONT_BRAND);
+        brand.setForeground(Theme.TERRACOTTA);
+        brand.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+        JLabel title = new JLabel("Sign in to Culture & Heritage Learning");
+        title.setFont(Theme.FONT_HEADING);
+        title.setForeground(Theme.INDIGO_DARK);
+        title.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+        JLabel subtitle = new JLabel("User login is required to access lessons and quizzes.");
+        subtitle.setFont(Theme.FONT_SMALL);
+        subtitle.setForeground(Theme.TEXT_MUTED);
+        subtitle.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+        JTextField nameField = new JTextField(service.getProgress().getLearnerName().equals("Heritage Learner") ? "" : service.getProgress().getLearnerName());
+        nameField.setFont(Theme.FONT_BODY);
+        nameField.setMaximumSize(new Dimension(Integer.MAX_VALUE, 36));
+        nameField.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+        JTextField emailField = new JTextField(service.getProgress().getLearnerEmail());
+        emailField.setFont(Theme.FONT_BODY);
+        emailField.setMaximumSize(new Dimension(Integer.MAX_VALUE, 36));
+        emailField.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+        JPasswordField passwordField = new JPasswordField();
+        passwordField.setFont(Theme.FONT_BODY);
+        passwordField.setMaximumSize(new Dimension(Integer.MAX_VALUE, 36));
+        passwordField.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+        JLabel errorLabel = new JLabel(" ");
+        errorLabel.setFont(Theme.FONT_SMALL);
+        errorLabel.setForeground(Theme.TERRACOTTA);
+        errorLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+        JButton loginBtn = Theme.primaryButton("Login to Markiva");
+        loginBtn.setAlignmentX(Component.LEFT_ALIGNMENT);
+        loginBtn.setMaximumSize(new Dimension(Integer.MAX_VALUE, 40));
+
+        Runnable doLogin = () -> {
+            AuthService.ValidationResult res = service.login(
+                    nameField.getText(),
+                    emailField.getText(),
+                    new String(passwordField.getPassword())
+            );
+            if (!res.isValid()) {
+                errorLabel.setText(res.getMessage());
+                return;
+            }
+            errorLabel.setText(" ");
+            passwordField.setText("");
+            refreshSidebarStats();
+            showExploreView(false);
+            rootLayout.show(rootCards, ROOT_APP);
+        };
+
+        loginBtn.addActionListener(e -> doLogin.run());
+        passwordField.addActionListener(e -> doLogin.run());
+
+        card.add(brand);
+        card.add(Box.createVerticalStrut(4));
+        card.add(title);
+        card.add(Box.createVerticalStrut(4));
+        card.add(subtitle);
+        card.add(Box.createVerticalStrut(18));
+        card.add(fieldLabel("Full Name *"));
+        card.add(Box.createVerticalStrut(4));
+        card.add(nameField);
+        card.add(Box.createVerticalStrut(12));
+        card.add(fieldLabel("Email ID *"));
+        card.add(Box.createVerticalStrut(4));
+        card.add(emailField);
+        card.add(Box.createVerticalStrut(12));
+        card.add(fieldLabel("Password * (min 6 characters)"));
+        card.add(Box.createVerticalStrut(4));
+        card.add(passwordField);
+        card.add(Box.createVerticalStrut(10));
+        card.add(errorLabel);
+        card.add(Box.createVerticalStrut(10));
+        card.add(loginBtn);
+
+        wrapper.add(card);
+        return wrapper;
+    }
+
+    private JLabel fieldLabel(String text) {
+        JLabel lbl = new JLabel(text);
+        lbl.setFont(Theme.FONT_SMALL.deriveFont(Font.BOLD));
+        lbl.setForeground(Theme.INDIGO_DARK);
+        lbl.setAlignmentX(Component.LEFT_ALIGNMENT);
+        return lbl;
     }
 
     private JPanel buildSidebar() {
@@ -169,6 +290,10 @@ public class MarkivaFrame extends JFrame {
         sidebarLearnerLabel.setFont(Theme.FONT_SUBHEADING);
         sidebarLearnerLabel.setForeground(Color.WHITE);
 
+        sidebarEmailLabel = new JLabel("");
+        sidebarEmailLabel.setFont(Theme.FONT_SMALL);
+        sidebarEmailLabel.setForeground(new Color(0xB8, 0xC2, 0xD0));
+
         sidebarRankLabel = new JLabel("Apprentice Traveler");
         sidebarRankLabel.setFont(Theme.FONT_SMALL);
         sidebarRankLabel.setForeground(new Color(0xD4, 0xDB, 0xE5));
@@ -177,11 +302,22 @@ public class MarkivaFrame extends JFrame {
         sidebarXpLabel.setFont(Theme.FONT_BADGE);
         sidebarXpLabel.setForeground(Theme.GOLD);
 
+        JButton logoutBtn = Theme.secondaryButton("Sign Out");
+        logoutBtn.setAlignmentX(Component.LEFT_ALIGNMENT);
+        logoutBtn.addActionListener(e -> {
+            service.logout();
+            rootLayout.show(rootCards, ROOT_LOGIN);
+        });
+
         profileCard.add(sidebarLearnerLabel);
+        profileCard.add(Box.createVerticalStrut(2));
+        profileCard.add(sidebarEmailLabel);
         profileCard.add(Box.createVerticalStrut(4));
         profileCard.add(sidebarRankLabel);
         profileCard.add(Box.createVerticalStrut(6));
         profileCard.add(sidebarXpLabel);
+        profileCard.add(Box.createVerticalStrut(10));
+        profileCard.add(logoutBtn);
 
         sidebar.add(profileCard, BorderLayout.SOUTH);
         return sidebar;
@@ -882,6 +1018,7 @@ public class MarkivaFrame extends JFrame {
     private void refreshSidebarStats() {
         LearnerProgress p = service.getProgress();
         sidebarLearnerLabel.setText(p.getLearnerName());
+        sidebarEmailLabel.setText(p.getLearnerEmail());
         sidebarRankLabel.setText(p.getRankTitle());
         sidebarXpLabel.setText(p.getTotalXp() + " XP");
     }

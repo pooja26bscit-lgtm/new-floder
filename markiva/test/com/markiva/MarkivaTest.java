@@ -80,14 +80,26 @@ public final class MarkivaTest {
         require(result.getXpEarned() == expectedCorrect * LearningService.XP_PER_CORRECT_ANSWER,
                 "Unexpected quiz XP");
 
-        // 5. Persistence round-trip
-        service.updateLearnerName("Aarav");
+        // 5. Mandatory Login & Logout validation
+        require(!service.login("", "a@b.com", "secret123").isValid(), "Blank name should fail login");
+        require(!service.login("Aarav", "not-an-email", "secret123").isValid(), "Invalid email should fail login");
+        require(!service.login("Aarav", "aarav@example.com", "123").isValid(), "Short password should fail login");
+        require(service.login("Aarav", "aarav@example.com", "secret123").isValid(), "Valid login should succeed");
+        require(service.getProgress().isLoggedIn(), "Learner should be logged in");
+        require("aarav@example.com".equals(service.getProgress().getLearnerEmail()), "Email should be saved");
+
+        // 6. Persistence round-trip
         ProgressStorage reloadedStorage = new ProgressStorage(storageFile);
         LearnerProgress reloaded = reloadedStorage.load();
         require("Aarav".equals(reloaded.getLearnerName()), "Learner name did not persist");
+        require("aarav@example.com".equals(reloaded.getLearnerEmail()), "Learner email did not persist");
+        require(reloaded.isLoggedIn(), "Login state did not persist");
         require(reloaded.isCompleted("indus-stepwells"), "Completed lesson did not persist");
         require(reloaded.isBookmarked("indus-stepwells"), "Bookmarked lesson did not persist");
         require(reloaded.getTotalXp() == service.getProgress().getTotalXp(), "Total XP did not persist");
+
+        service.logout();
+        require(!service.getProgress().isLoggedIn(), "Logout should clear loggedIn flag");
 
         System.out.println("ALL MARKIVA TESTS PASSED (" + lessons.size() + " lessons, "
                 + allQuestions.size() + " questions, persistence verified).");

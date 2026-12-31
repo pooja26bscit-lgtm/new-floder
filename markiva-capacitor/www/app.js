@@ -380,6 +380,8 @@ function loadState() {
       const parsed = JSON.parse(raw);
       return {
         learnerName: parsed.learnerName || "Heritage Learner",
+        learnerEmail: parsed.learnerEmail || "",
+        loggedIn: Boolean(parsed.loggedIn),
         completed: Array.isArray(parsed.completed) ? parsed.completed : [],
         bookmarked: Array.isArray(parsed.bookmarked) ? parsed.bookmarked : [],
         quizScores: parsed.quizScores || {},
@@ -387,7 +389,7 @@ function loadState() {
       };
     }
   } catch (_) {}
-  return { learnerName: "Heritage Learner", completed: [], bookmarked: [], quizScores: {}, totalXp: 0 };
+  return { learnerName: "Heritage Learner", learnerEmail: "", loggedIn: false, completed: [], bookmarked: [], quizScores: {}, totalXp: 0 };
 }
 
 function saveState() {
@@ -435,8 +437,53 @@ function init() {
     });
   });
 
+  document.getElementById("loginForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = document.getElementById("loginName").value.trim();
+    const email = document.getElementById("loginEmail").value.trim();
+    const password = document.getElementById("loginPassword").value;
+    const errorEl = document.getElementById("loginError");
+
+    if (name.length < 2) {
+      errorEl.textContent = "Please enter your full name (at least 2 characters).";
+      return;
+    }
+    if (!/^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(email)) {
+      errorEl.textContent = "Please enter a valid Email ID (e.g. name@example.com).";
+      return;
+    }
+    if (password.length < 6) {
+      errorEl.textContent = "Password must be at least 6 characters.";
+      return;
+    }
+
+    errorEl.textContent = "";
+    state.learnerName = name;
+    state.learnerEmail = email;
+    state.loggedIn = true;
+    document.getElementById("loginPassword").value = "";
+    saveState();
+    syncAuthGate();
+    render();
+  });
+
   saveState();
+  syncAuthGate();
   render();
+}
+
+function syncAuthGate() {
+  const loginScreen = document.getElementById("loginScreen");
+  const appShell = document.getElementById("appShell");
+  if (state.loggedIn) {
+    loginScreen.classList.add("hidden");
+    appShell.classList.remove("hidden");
+  } else {
+    loginScreen.classList.remove("hidden");
+    appShell.classList.add("hidden");
+    document.getElementById("loginName").value = state.learnerName === "Heritage Learner" ? "" : state.learnerName;
+    document.getElementById("loginEmail").value = state.learnerEmail || "";
+  }
 }
 
 function setActiveNav(tab) {
@@ -729,13 +776,14 @@ function renderProgress(container) {
   const profile = document.createElement("div");
   profile.className = "progress-card";
   profile.innerHTML = `
-    <p class="lesson-meta">Rank: <strong>${getRankTitle(state.totalXp)}</strong></p>
+    <p class="lesson-meta">Email: <strong>${state.learnerEmail || "Not set"}</strong> • Rank: <strong>${getRankTitle(state.totalXp)}</strong></p>
     <div style="display:flex; gap:8px; margin-bottom:12px;">
       <input type="text" id="nameInput" class="search-input" value="${state.learnerName}" aria-label="Learner name" />
       <button class="btn btn-primary" id="saveNameBtn">Save</button>
     </div>
     <p style="font-size:0.9rem; font-weight:700;">Curriculum Mastery: ${pct}%</p>
     <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+    <button class="btn btn-secondary" id="logoutBtn" style="margin-top: 14px;">Sign Out</button>
   `;
   profile.querySelector("#saveNameBtn").addEventListener("click", () => {
     const val = profile.querySelector("#nameInput").value.trim();
@@ -744,6 +792,11 @@ function renderProgress(container) {
       saveState();
       render();
     }
+  });
+  profile.querySelector("#logoutBtn").addEventListener("click", () => {
+    state.loggedIn = false;
+    saveState();
+    syncAuthGate();
   });
   container.appendChild(profile);
 }
