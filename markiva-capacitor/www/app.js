@@ -1065,6 +1065,13 @@ function renderLessonList(container, bookmarksOnly) {
     );
   }).sort((a, b) => Number(b.recommendedClass === state.learningClass) - Number(a.recommendedClass === state.learningClass));
 
+  const countBar = document.createElement("p");
+  countBar.className = "results-count";
+  countBar.textContent = q
+    ? `Showing ${filtered.length} topic${filtered.length === 1 ? "" : "s"} for "${document.getElementById("searchInput").value.trim()}"`
+    : `Showing ${filtered.length} topic${filtered.length === 1 ? "" : "s"}`;
+  container.appendChild(countBar);
+
   if (filtered.length === 0) {
     const empty = document.createElement("div");
     empty.className = "lesson-card";
@@ -1247,9 +1254,9 @@ function renderLessonReader(container, lessonId) {
     </div>
     ${lesson.sections
       .map(
-        (s) => `
+        (s, idx) => `
       <div class="reader-section">
-        <h3>${s.heading}</h3>
+        <h3>Part ${idx + 1}: ${s.heading}</h3>
         <p>${s.body}</p>
       </div>
     `

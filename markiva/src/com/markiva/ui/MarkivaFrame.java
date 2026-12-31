@@ -724,6 +724,14 @@ public class MarkivaFrame extends JFrame {
         lessonListContainer.add(Box.createVerticalStrut(12));
 
         List<Lesson> lessons = service.searchLessons(query, region, category, subject, showingBookmarksOnly, myClassOnly);
+        JLabel countLabel = new JLabel(
+                "Showing " + lessons.size() + (lessons.size() == 1 ? " topic" : " topics"));
+        countLabel.setFont(Theme.FONT_SMALL.deriveFont(Font.BOLD));
+        countLabel.setForeground(Theme.TEXT_MUTED);
+        countLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
+        lessonListContainer.add(countLabel);
+        lessonListContainer.add(Box.createVerticalStrut(8));
+
         if (lessons.isEmpty()) {
             JPanel emptyPanel = new JPanel(new BorderLayout());
             emptyPanel.setBackground(Theme.CARD_BG);
@@ -895,8 +903,9 @@ public class MarkivaFrame extends JFrame {
         articleCard.add(buildFlashcardDeck(lesson));
         articleCard.add(Box.createVerticalStrut(14));
 
+        int partNum = 1;
         for (LessonSection section : lesson.getSections()) {
-            JLabel secHeading = new JLabel(section.getHeading());
+            JLabel secHeading = new JLabel("Part " + partNum++ + ": " + section.getHeading());
             secHeading.setFont(Theme.FONT_HEADING);
             secHeading.setForeground(Theme.INDIGO_DARK);
 

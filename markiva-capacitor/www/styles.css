@@ -18,7 +18,7 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   background: var(--bg);
   color: var(--text);
-  line-height: 1.45;
+  line-height: 1.58;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -562,14 +562,28 @@ select {
 }
 
 .reader-section {
-  margin-top: 14px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #e6e6e6;
 }
 
 .reader-section h3 {
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 1rem;
+  font-size: 1.04rem;
   color: #111111;
   margin-bottom: 6px;
+}
+
+.reader-section p {
+  font-size: 0.95rem;
+  color: #222222;
+}
+
+.results-count {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 10px;
 }
 
 .facts-box {
