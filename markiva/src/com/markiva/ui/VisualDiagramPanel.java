@@ -15,8 +15,9 @@ import java.awt.RenderingHints;
  * Custom Graphics2D visual picture panel that renders multiple Black & White illustrations
  * (Architecture/Artifact, Process/Mechanism, and Textbook Concept) for each lesson.
  */
-public class VisualDiagramPanel extends JPanel {
-    private final Lesson lesson;
+public final class VisualDiagramPanel extends JPanel {
+    private static final long serialVersionUID = 1L;
+    private final transient Lesson lesson;
     private final int pictureIndex;
 
     public VisualDiagramPanel(Lesson lesson) {
@@ -26,9 +27,9 @@ public class VisualDiagramPanel extends JPanel {
     public VisualDiagramPanel(Lesson lesson, int pictureIndex) {
         this.lesson = lesson;
         this.pictureIndex = pictureIndex;
-        setPreferredSize(new Dimension(260, 175));
-        setMaximumSize(new Dimension(Integer.MAX_VALUE, 175));
-        setBackground(Color.WHITE);
+        super.setPreferredSize(new Dimension(260, 175));
+        super.setMaximumSize(new Dimension(Integer.MAX_VALUE, 175));
+        super.setBackground(Color.WHITE);
     }
 
     @Override

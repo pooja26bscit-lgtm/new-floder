@@ -53,7 +53,8 @@ import java.util.Map;
 /**
  * Main Swing desktop window for Markiva, a digital learning platform for global culture and heritage.
  */
-public class MarkivaFrame extends JFrame {
+public final class MarkivaFrame extends JFrame {
+    private static final long serialVersionUID = 1L;
     private static final String ROOT_LOGIN = "root_login";
     private static final String ROOT_APP = "root_app";
     private static final String CARD_HOME = "home";
@@ -64,7 +65,7 @@ public class MarkivaFrame extends JFrame {
     private static final String CARD_QUIZ = "quiz";
     private static final String CARD_PROGRESS = "progress";
 
-    private final LearningService service;
+    private final transient LearningService service;
 
     private final CardLayout rootLayout = new CardLayout();
     private final JPanel rootCards = new JPanel(rootLayout);
@@ -99,14 +100,14 @@ public class MarkivaFrame extends JFrame {
 
     // Reader state
     private JPanel readerContainer;
-    private Lesson currentLesson;
+    private transient Lesson currentLesson;
 
     // Quiz state
     private JPanel quizContainer;
     private String activeQuizLessonId;
-    private List<QuizQuestion> activeQuizQuestions = new ArrayList<>();
+    private transient List<QuizQuestion> activeQuizQuestions = new ArrayList<>();
     private int activeQuestionIndex = 0;
-    private final List<Integer> selectedAnswers = new ArrayList<>();
+    private final transient List<Integer> selectedAnswers = new ArrayList<>();
     private boolean currentQuestionChecked = false;
 
     // Home, Bookmarks & Progress dashboard
