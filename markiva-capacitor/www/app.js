@@ -1,0 +1,751 @@
+const STORAGE_KEY = "markiva_learner_progress_v1";
+const XP_PER_LESSON = 50;
+const XP_PER_CORRECT = 25;
+
+const REGIONS = ["All Regions", "Asia", "Europe", "Africa", "Americas", "Middle East", "Oceania"];
+const CATEGORIES = [
+  "All Categories",
+  "Architecture & Monuments",
+  "Performing Arts & Music",
+  "Culinary Traditions",
+  "Festivals & Rituals",
+  "Scripts & Oral Traditions",
+  "Crafts & Textiles"
+];
+
+const LESSONS = [
+  {
+    id: "indus-stepwells",
+    title: "Stepwells of Western India",
+    subtitle: "Rani ki Vav and the Sacred Geometry of Water",
+    region: "Asia",
+    category: "Architecture & Monuments",
+    era: "11th Century CE",
+    origin: "Patan, Gujarat, India",
+    minutes: 8,
+    summary: "Explore how medieval Indian architects turned subterranean water reservoirs into inverted temples of stone, shade, and sculpture.",
+    sections: [
+      {
+        heading: "Engineering for Monsoon Scarcity",
+        body: "In arid regions of Gujarat and Rajasthan, monsoon rains arrive in brief, intense bursts. Stepwells—known locally as vav or baori—were engineered to capture and preserve groundwater year-round. Descending flights of stone steps allowed communities to reach the water table regardless of seasonal fluctuations."
+      },
+      {
+        heading: "Rani ki Vav: An Inverted Temple",
+        body: "Commissioned in the 11th century by Queen Udayamati in Patan, Rani ki Vav descends seven levels of sculpted pavilions. Rather than rising skyward like a traditional temple, its corridors plunge downward, honoring the sanctity of water with over 500 principal sculptures."
+      },
+      {
+        heading: "Civic Gathering Spaces",
+        body: "Beyond hydration, stepwells functioned as cool subterranean sanctuaries for travelers, traders, and local women during scorching summers."
+      }
+    ],
+    keyFacts: [
+      "Inscribed as a UNESCO World Heritage Site in 2014.",
+      "Built in the Maru-Gurjara architectural style using sandstone.",
+      "Features seven terraced levels reaching roughly 27 meters below ground."
+    ]
+  },
+  {
+    id: "japanese-kintsugi",
+    title: "Kintsugi: The Art of Golden Joinery",
+    subtitle: "Mending Broken Ceramics with Lacquer and Gold",
+    region: "Asia",
+    category: "Crafts & Textiles",
+    era: "15th Century – Present",
+    origin: "Kyoto & Honshu, Japan",
+    minutes: 6,
+    summary: "Discover the Japanese craft of repairing broken pottery with urushi lacquer dusted in gold, celebrating imperfection and resilience.",
+    sections: [
+      {
+        heading: "Origins in Tea Ceremony Culture",
+        body: "Kintsugi ('golden joinery') emerged alongside chanoyu, the Japanese tea ceremony, during the Muromachi period. When prized tea bowls cracked, artisans elevated the repair into a visible aesthetic statement."
+      },
+      {
+        heading: "The Craft of Urushi Lacquer",
+        body: "Traditional kintsugi relies on urushi—sap harvested from the Toxicodendron vernicifluum tree—which cures in warm, humid conditions into a durable, food-safe bond dusted with powdered gold."
+      },
+      {
+        heading: "Philosophy of Wabi-Sabi",
+        body: "Kintsugi embodies wabi-sabi, finding beauty in transience and imperfection, and mottainai, regret over waste."
+      }
+    ],
+    keyFacts: [
+      "Uses natural urushi tree sap rather than synthetic glue in traditional practice.",
+      "Closely linked to the aesthetics of wabi-sabi and chanoyu.",
+      "Three classic styles: crack (hibi), piece-method (makienaoshi), and joint-call (yobitsugi)."
+    ]
+  },
+  {
+    id: "west-african-griots",
+    title: "Griots: Living Libraries of West Africa",
+    subtitle: "Oral History, Genealogy, and the Kora",
+    region: "Africa",
+    category: "Scripts & Oral Traditions",
+    era: "13th Century – Present",
+    origin: "Mali, Senegal, Guinea & The Gambia",
+    minutes: 7,
+    summary: "Learn how Mandé griots (jali) preserve centuries of history, diplomacy, and epic poetry through voice and the 21-string kora.",
+    sections: [
+      {
+        heading: "Guardians of Memory",
+        body: "Across the former Mali Empire, griots—known as jali in Mandinka—serve as historians, genealogists, mediators, and praise singers, memorizing epics such as the Epic of Sundiata."
+      },
+      {
+        heading: "The Voice of the Kora",
+        body: "Many griots accompany recitations on the kora, a 21-string bridge-harp crafted from a calabash gourd covered with cowhide and a hardwood neck."
+      }
+    ],
+    keyFacts: [
+      "The Mandé Charter (Kouroukan Fouga) is preserved through griot oral transmission.",
+      "A traditional kora has 21 strings—11 played by the left hand and 10 by the right.",
+      "Griots historically acted as royal advisors and conflict mediators."
+    ]
+  },
+  {
+    id: "andes-quipu",
+    title: "Quipu: Knotted Records of the Andes",
+    subtitle: "Tactile Information Systems of the Inca Empire",
+    region: "Americas",
+    category: "Scripts & Oral Traditions",
+    era: "c. 1400 – 1532 CE",
+    origin: "Cusco & Andean South America",
+    minutes: 7,
+    summary: "Uncover how the Inca administered a vast mountain empire without alphabetic writing using knotted cotton and camelid-fiber cords.",
+    sections: [
+      {
+        heading: "Anatomy of a Quipu",
+        body: "A quipu consists of a horizontal primary cord from which dozens or thousands of dyed pendant cords hang. Specialists called quipucamayocs encoded data through cord color, spin direction, and knot type."
+      },
+      {
+        heading: "Base-10 Accounting",
+        body: "Numerical quipus used a decimal positional system: figure-eight knots marked single units, long knots indicated 2–9, and overhand knots represented tens, hundreds, and thousands."
+      }
+    ],
+    keyFacts: [
+      "Quipucamayocs ('keepers of the knots') managed imperial censuses and storehouses.",
+      "Made from spun cotton or alpaca and llama wool.",
+      "Used a base-10 positional system with distinct knot types."
+    ]
+  },
+  {
+    id: "alhambra-geometry",
+    title: "Tessellations of the Alhambra",
+    subtitle: "Mathematics, Light, and Poetry in Nasrid Granada",
+    region: "Europe",
+    category: "Architecture & Monuments",
+    era: "13th – 14th Century CE",
+    origin: "Granada, Spain",
+    minutes: 8,
+    summary: "Examine how Nasrid artisans united geometric symmetry, Arabic calligraphy, and water courtyards inside the Alhambra palace complex.",
+    sections: [
+      {
+        heading: "Infinite Symmetry in Tilework",
+        body: "The Alhambra's glazed ceramic zellij mosaics and carved stucco panels showcase intricate geometric tessellations, displaying all 17 mathematical wallpaper symmetry groups."
+      },
+      {
+        heading: "Calligraphy & Water Courtyards",
+        body: "Walls are inscribed with poetry by court poets such as Ibn Zamrak, while narrow channels and fountains in the Court of the Lions naturally cool the air."
+      }
+    ],
+    keyFacts: [
+      "Built primarily under the Nasrid dynasty in the Emirate of Granada.",
+      "Famed for muqarnas (honeycomb) vaulting and carved stucco.",
+      "Inspired M. C. Escher's 20th-century studies of plane symmetry."
+    ]
+  },
+  {
+    id: "levant-mezze",
+    title: "Hospitality & Spice in Levantine Cuisine",
+    subtitle: "Bread, Olive Oil, and Shared Tables Across the Eastern Mediterranean",
+    region: "Middle East",
+    category: "Culinary Traditions",
+    era: "Ancient – Present",
+    origin: "Lebanon, Syria, Jordan & Palestine",
+    minutes: 6,
+    summary: "Taste the cultural history of the Levant through communal mezze, wild herbs like za'atar, and centuries-old preservation techniques.",
+    sections: [
+      {
+        heading: "The Philosophy of Mezze",
+        body: "Mezze is a social ritual of unhurried conversation. Small plates of hummus, baba ganoush, tabbouleh, and pickled turnips invite everyone at the table to share equally."
+      },
+      {
+        heading: "Za'atar and Olive Oil",
+        body: "Wild thyme blended with toasted sesame seeds and tangy sumac forms za'atar, paired with warm flatbread and cold-pressed olive oil from ancient terraced groves."
+      }
+    ],
+    keyFacts: [
+      "Sumac provides bright citrus-like acidity without lemon juice.",
+      "Ancient olive trees in the Levant can live for over a thousand years.",
+      "Hospitality (karam) is a central cultural value expressed through shared food."
+    ]
+  },
+  {
+    id: "maori-whakairo",
+    title: "Māori Whakairo & Kapa Haka",
+    subtitle: "Carved Whakapapa and Living Performance in Aotearoa",
+    region: "Oceania",
+    category: "Performing Arts & Music",
+    era: "Pre-European – Present",
+    origin: "Aotearoa (New Zealand)",
+    minutes: 7,
+    summary: "Explore how Māori wood carving (whakairo) and performing arts (kapa haka) pass down genealogy, tribal identity, and reverence for the land.",
+    sections: [
+      {
+        heading: "Wharenui as Ancestral Body",
+        body: "A traditional Māori meeting house (wharenui) represents an ancestor's body: the ridgepole is the spine, the rafters are ribs, and carved panels record whakapapa (genealogy)."
+      },
+      {
+        heading: "Kapa Haka in Community Life",
+        body: "Kapa haka brings together choral singing (waiata), poi, and haka—ceremonial posture dances used to welcome guests or honor those who have passed."
+      }
+    ],
+    keyFacts: [
+      "Whakapapa traces interconnected lineage between people, ancestors, and nature.",
+      "Kapa haka combines vocal harmony, rhythmic movement, and storytelling.",
+      "Te Matatini is the premier national kapa haka festival in Aotearoa."
+    ]
+  },
+  {
+    id: "dia-de-muertos",
+    title: "Día de los Muertos: Memory in Color",
+    subtitle: "Ofrendas, Marigolds, and Mesoamerican Remembrance",
+    region: "Americas",
+    category: "Festivals & Rituals",
+    era: "Pre-Hispanic Roots – Present",
+    origin: "Mexico & Mesoamerica",
+    minutes: 6,
+    summary: "Understand how Indigenous Mesoamerican traditions and Catholic All Saints' observances blended into a joyful celebration of remembrance.",
+    sections: [
+      {
+        heading: "Building the Ofrenda",
+        body: "Families construct multi-tiered home altars (ofrendas) adorned with photographs, candles, pan de muerto, and the favorite foods of departed loved ones."
+      },
+      {
+        heading: "Cempasúchil and Symbolism",
+        body: "Bright orange Mexican marigolds (cempasúchil) are arranged in petals and paths—their vibrant color and fragrance are believed to guide spirits back to their families."
+      }
+    ],
+    keyFacts: [
+      "Recognized by UNESCO as Intangible Cultural Heritage of Humanity in 2008.",
+      "Ofrendas traditionally include elements of earth, wind, fire, and water.",
+      "Cempasúchil comes from the Nahuatl word cempohualxochitl ('twenty flowers')."
+    ]
+  }
+];
+
+const QUIZ_QUESTIONS = [
+  {
+    id: "q-stepwells-1",
+    lessonId: "indus-stepwells",
+    prompt: "Why were stepwells like Rani ki Vav built with descending terraced levels?",
+    options: [
+      "To follow seasonal changes in the groundwater table while providing shade",
+      "To serve as defensive underground fortresses against cavalry",
+      "To store grain above the monsoon flood line",
+      "To function as astronomical observatories"
+    ],
+    correctIndex: 0,
+    explanation: "Descending flights of steps allowed communities to reach water year-round as the water table rose and fell."
+  },
+  {
+    id: "q-stepwells-2",
+    lessonId: "indus-stepwells",
+    prompt: "In which Indian state is the 11th-century Rani ki Vav stepwell located?",
+    options: ["Kerala", "Gujarat", "Assam", "Odisha"],
+    correctIndex: 1,
+    explanation: "Rani ki Vav is located in Patan, Gujarat, and was inscribed as a UNESCO World Heritage Site in 2014."
+  },
+  {
+    id: "q-kintsugi-1",
+    lessonId: "japanese-kintsugi",
+    prompt: "What natural material forms the traditional adhesive in Japanese kintsugi?",
+    options: ["Pine resin mixed with beeswax", "Urushi sap from the Japanese lacquer tree", "Rice starch paste", "Lime mortar"],
+    correctIndex: 1,
+    explanation: "Traditional kintsugi uses urushi tree sap, which cures into a durable, food-safe lacquer before being dusted with gold."
+  },
+  {
+    id: "q-kintsugi-2",
+    lessonId: "japanese-kintsugi",
+    prompt: "Which Japanese aesthetic philosophy is most closely associated with kintsugi?",
+    options: ["Wabi-sabi", "Ikebana", "Origami", "Kabuki"],
+    correctIndex: 0,
+    explanation: "Wabi-sabi embraces imperfection, transience, and visible history."
+  },
+  {
+    id: "q-griots-1",
+    lessonId: "west-african-griots",
+    prompt: "What is the traditional 21-string bridge-harp played by many West African griots?",
+    options: ["Sitar", "Kora", "Oud", "Balalaika"],
+    correctIndex: 1,
+    explanation: "The kora is a 21-string harp-lute made from a calabash gourd and hardwood neck."
+  },
+  {
+    id: "q-griots-2",
+    lessonId: "west-african-griots",
+    prompt: "Which historical epic is famously preserved by Mandé griots?",
+    options: ["The Epic of Gilgamesh", "The Epic of Sundiata", "The Kalevala", "The Tale of Genji"],
+    correctIndex: 1,
+    explanation: "The Epic of Sundiata recounts the life of Sundiata Keita, founder of the 13th-century Mali Empire."
+  },
+  {
+    id: "q-quipu-1",
+    lessonId: "andes-quipu",
+    prompt: "What numerical base did Inca quipus use to record censuses and tributes?",
+    options: ["Base 2 (binary)", "Base 10 (decimal)", "Base 12 (duodecimal)", "Base 60 (sexagesimal)"],
+    correctIndex: 1,
+    explanation: "Quipucamayocs encoded numbers in a base-10 positional system using distinct knot types."
+  },
+  {
+    id: "q-quipu-2",
+    lessonId: "andes-quipu",
+    prompt: "Who were the trained specialists responsible for creating and reading quipus?",
+    options: ["Quipucamayocs", "Samurai", "Druids", "Skalds"],
+    correctIndex: 0,
+    explanation: "Quipucamayocs ('keepers of the knots') maintained imperial records across the Inca road network."
+  },
+  {
+    id: "q-alhambra-1",
+    lessonId: "alhambra-geometry",
+    prompt: "Which mathematical property is famously illustrated by the tilework of the Alhambra?",
+    options: ["Non-Euclidean hyperbolic domes", "All 17 planar wallpaper symmetry groups", "Fibonacci spiral staircases", "Prime-number column spacing"],
+    correctIndex: 1,
+    explanation: "The Alhambra's geometric mosaics exhibit all 17 two-dimensional wallpaper symmetry groups."
+  },
+  {
+    id: "q-alhambra-2",
+    lessonId: "alhambra-geometry",
+    prompt: "Which dynasty built the core palaces of the Alhambra in Granada?",
+    options: ["Nasrid dynasty", "Mughal dynasty", "Ming dynasty", "Plantagenet dynasty"],
+    correctIndex: 0,
+    explanation: "The Nasrid dynasty constructed the Alhambra's iconic palaces during the 13th and 14th centuries."
+  },
+  {
+    id: "q-levant-1",
+    lessonId: "levant-mezze",
+    prompt: "Which three core ingredients traditionally make up Levantine za'atar?",
+    options: ["Cinnamon, cloves, and nutmeg", "Wild thyme, toasted sesame seeds, and sumac", "Turmeric, cumin, and fenugreek", "Saffron, cardamom, and rosewater"],
+    correctIndex: 1,
+    explanation: "Za'atar blends wild thyme with nutty toasted sesame seeds and tangy crimson sumac."
+  },
+  {
+    id: "q-levant-2",
+    lessonId: "levant-mezze",
+    prompt: "What does the tradition of mezze primarily emphasize in Levantine dining?",
+    options: ["Strict silent individual courses", "Communal sharing and unhurried hospitality", "Cooking exclusively over volcanic stone", "Serving desserts before savory dishes"],
+    correctIndex: 1,
+    explanation: "Mezze centers on shared small plates that encourage conversation and community."
+  },
+  {
+    id: "q-maori-1",
+    lessonId: "maori-whakairo",
+    prompt: "In Māori culture, what does a traditional meeting house (wharenui) symbolically represent?",
+    options: ["A sailing canoe's mast", "The body of an ancestor", "A volcanic crater", "A constellation of stars"],
+    correctIndex: 1,
+    explanation: "The wharenui embodies an ancestor—with ridgepole as spine, rafters as ribs, and carvings recording whakapapa."
+  },
+  {
+    id: "q-maori-2",
+    lessonId: "maori-whakairo",
+    prompt: "What is the premier national kapa haka festival held in Aotearoa (New Zealand)?",
+    options: ["Te Matatini", "Inti Raymi", "Gion Matsuri", "Naadam"],
+    correctIndex: 0,
+    explanation: "Te Matatini celebrates excellence in Māori performing arts across Aotearoa."
+  },
+  {
+    id: "q-muertos-1",
+    lessonId: "dia-de-muertos",
+    prompt: "Which flower is traditionally used to guide spirits home to Día de los Muertos ofrendas?",
+    options: ["Lotus", "Cempasúchil (Mexican marigold)", "Cherry blossom", "Bluebell"],
+    correctIndex: 1,
+    explanation: "Cempasúchil petals are laid in bright orange paths to guide loved ones' spirits home."
+  },
+  {
+    id: "q-muertos-2",
+    lessonId: "dia-de-muertos",
+    prompt: "In what year was Día de los Muertos inscribed by UNESCO as Intangible Cultural Heritage?",
+    options: ["1985", "1996", "2008", "2020"],
+    correctIndex: 2,
+    explanation: "UNESCO inscribed the Indigenous festivity dedicated to the dead in 2008."
+  }
+];
+
+let state = loadState();
+let activeTab = "explore";
+let activeLessonId = null;
+let quizState = null;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      return {
+        learnerName: parsed.learnerName || "Heritage Learner",
+        completed: Array.isArray(parsed.completed) ? parsed.completed : [],
+        bookmarked: Array.isArray(parsed.bookmarked) ? parsed.bookmarked : [],
+        quizScores: parsed.quizScores || {},
+        totalXp: Number(parsed.totalXp) || 0
+      };
+    }
+  } catch (_) {}
+  return { learnerName: "Heritage Learner", completed: [], bookmarked: [], quizScores: {}, totalXp: 0 };
+}
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  document.getElementById("headerXpPill").textContent = `${state.totalXp} XP`;
+}
+
+function getRankTitle(xp) {
+  if (xp >= 600) return "Master Heritage Curator";
+  if (xp >= 350) return "Cultural Archivist";
+  if (xp >= 150) return "Heritage Explorer";
+  return "Apprentice Traveler";
+}
+
+function init() {
+  const regionSelect = document.getElementById("regionSelect");
+  REGIONS.forEach((r) => {
+    const opt = document.createElement("option");
+    opt.value = r;
+    opt.textContent = r;
+    regionSelect.appendChild(opt);
+  });
+
+  const categorySelect = document.getElementById("categorySelect");
+  CATEGORIES.forEach((c) => {
+    const opt = document.createElement("option");
+    opt.value = c;
+    opt.textContent = c;
+    categorySelect.appendChild(opt);
+  });
+
+  document.getElementById("searchInput").addEventListener("input", render);
+  regionSelect.addEventListener("change", render);
+  categorySelect.addEventListener("change", render);
+
+  document.querySelectorAll(".nav-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeTab = btn.dataset.tab;
+      activeLessonId = null;
+      if (activeTab === "quiz") {
+        startQuiz(null);
+      } else {
+        render();
+      }
+    });
+  });
+
+  saveState();
+  render();
+}
+
+function setActiveNav(tab) {
+  document.querySelectorAll(".nav-btn").forEach((b) => {
+    b.classList.toggle("active", b.dataset.tab === tab);
+  });
+}
+
+function render() {
+  setActiveNav(activeTab);
+  const filterControls = document.getElementById("filterControls");
+  const showFilters = (activeTab === "explore" || activeTab === "bookmarks") && !activeLessonId;
+  filterControls.classList.toggle("hidden", !showFilters);
+
+  const main = document.getElementById("mainContent");
+  main.innerHTML = "";
+
+  if (activeLessonId) {
+    renderLessonReader(main, activeLessonId);
+    return;
+  }
+
+  if (activeTab === "explore" || activeTab === "bookmarks") {
+    renderLessonList(main, activeTab === "bookmarks");
+  } else if (activeTab === "quiz") {
+    renderQuiz(main);
+  } else if (activeTab === "progress") {
+    renderProgress(main);
+  }
+}
+
+function renderLessonList(container, bookmarksOnly) {
+  const heading = document.createElement("h2");
+  heading.className = "section-heading";
+  heading.textContent = bookmarksOnly ? "Saved Heritage Bookmarks" : "Explore Global Heritage";
+  container.appendChild(heading);
+
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  const region = document.getElementById("regionSelect").value;
+  const category = document.getElementById("categorySelect").value;
+
+  const filtered = LESSONS.filter((l) => {
+    if (region !== "All Regions" && l.region !== region) return false;
+    if (category !== "All Categories" && l.category !== category) return false;
+    if (bookmarksOnly && !state.bookmarked.includes(l.id)) return false;
+    if (!q) return true;
+    return (
+      l.title.toLowerCase().includes(q) ||
+      l.subtitle.toLowerCase().includes(q) ||
+      l.origin.toLowerCase().includes(q) ||
+      l.summary.toLowerCase().includes(q)
+    );
+  });
+
+  if (filtered.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "lesson-card";
+    empty.textContent = bookmarksOnly
+      ? "No saved bookmarks yet. Tap Save on any lesson to bookmark it."
+      : "No lessons match your search. Try another keyword or filter.";
+    container.appendChild(empty);
+    return;
+  }
+
+  filtered.forEach((lesson) => {
+    const done = state.completed.includes(lesson.id);
+    const saved = state.bookmarked.includes(lesson.id);
+
+    const card = document.createElement("article");
+    card.className = "lesson-card";
+    card.innerHTML = `
+      <div class="badge-row">
+        <span class="badge badge-region">${lesson.region}</span>
+        <span class="badge badge-category">${lesson.category}</span>
+        <span class="badge badge-time">${lesson.minutes} min read</span>
+        ${done ? '<span class="badge badge-done">Completed</span>' : ""}
+      </div>
+      <h3 class="lesson-title">${lesson.title}</h3>
+      <p class="lesson-meta">${lesson.origin} • ${lesson.era}</p>
+      <p class="lesson-summary">${lesson.summary}</p>
+      <div class="btn-row">
+        <button class="btn btn-primary open-btn">Open Lesson</button>
+        <button class="btn btn-secondary save-btn">${saved ? "Saved" : "Save"}</button>
+      </div>
+    `;
+    card.querySelector(".open-btn").addEventListener("click", () => {
+      activeLessonId = lesson.id;
+      render();
+    });
+    card.querySelector(".save-btn").addEventListener("click", () => {
+      toggleBookmark(lesson.id);
+      render();
+    });
+    container.appendChild(card);
+  });
+}
+
+function renderLessonReader(container, lessonId) {
+  const lesson = LESSONS.find((l) => l.id === lessonId);
+  if (!lesson) return;
+
+  const done = state.completed.includes(lesson.id);
+  const saved = state.bookmarked.includes(lesson.id);
+
+  const card = document.createElement("article");
+  card.className = "reader-card";
+  card.innerHTML = `
+    <div class="btn-row" style="margin-bottom: 12px;">
+      <button class="btn btn-secondary" id="backBtn">← Back</button>
+      <button class="btn btn-secondary" id="bookmarkBtn">${saved ? "Bookmarked" : "Bookmark"}</button>
+      <button class="btn btn-primary" id="completeBtn" ${done ? "disabled" : ""}>
+        ${done ? "Completed (+50 XP)" : "Mark Complete (+50 XP)"}
+      </button>
+      <button class="btn btn-secondary" id="lessonQuizBtn">Take Quiz</button>
+    </div>
+    <h2 class="section-heading" style="margin-bottom: 4px;">${lesson.title}</h2>
+    <p class="reader-subtitle">${lesson.subtitle}</p>
+    <p class="lesson-meta">${lesson.region} • ${lesson.category} • ${lesson.origin} (${lesson.era})</p>
+    ${lesson.sections
+      .map(
+        (s) => `
+      <div class="reader-section">
+        <h3>${s.heading}</h3>
+        <p>${s.body}</p>
+      </div>
+    `
+      )
+      .join("")}
+    <div class="facts-box">
+      <h4>Key Heritage Facts</h4>
+      <ul>${lesson.keyFacts.map((f) => `<li>${f}</li>`).join("")}</ul>
+    </div>
+  `;
+
+  card.querySelector("#backBtn").addEventListener("click", () => {
+    activeLessonId = null;
+    render();
+  });
+  card.querySelector("#bookmarkBtn").addEventListener("click", () => {
+    toggleBookmark(lesson.id);
+    render();
+  });
+  card.querySelector("#completeBtn").addEventListener("click", () => {
+    if (!state.completed.includes(lesson.id)) {
+      state.completed.push(lesson.id);
+      state.totalXp += XP_PER_LESSON;
+      saveState();
+      render();
+    }
+  });
+  card.querySelector("#lessonQuizBtn").addEventListener("click", () => {
+    activeLessonId = null;
+    activeTab = "quiz";
+    startQuiz(lesson.id);
+  });
+
+  container.appendChild(card);
+}
+
+function toggleBookmark(lessonId) {
+  const idx = state.bookmarked.indexOf(lessonId);
+  if (idx >= 0) state.bookmarked.splice(idx, 1);
+  else state.bookmarked.push(lessonId);
+  saveState();
+}
+
+function startQuiz(lessonId) {
+  const questions = lessonId ? QUIZ_QUESTIONS.filter((q) => q.lessonId === lessonId) : QUIZ_QUESTIONS;
+  quizState = { lessonId, questions, index: 0, correct: 0, checked: false, selected: null };
+  render();
+}
+
+function renderQuiz(container) {
+  if (!quizState) startQuiz(null);
+  const { questions, index } = quizState;
+
+  const heading = document.createElement("h2");
+  heading.className = "section-heading";
+  heading.textContent = quizState.lessonId ? "Lesson Knowledge Check" : "Global Heritage Quiz Arena";
+  container.appendChild(heading);
+
+  if (index >= questions.length) {
+    const pct = Math.round((quizState.correct * 100) / questions.length);
+    const earnedXp = quizState.correct * XP_PER_CORRECT;
+    if (quizState.lessonId) {
+      const prev = state.quizScores[quizState.lessonId] || 0;
+      if (pct > prev) state.quizScores[quizState.lessonId] = pct;
+    }
+    state.totalXp += earnedXp;
+    saveState();
+
+    const summary = document.createElement("div");
+    summary.className = "quiz-card";
+    summary.innerHTML = `
+      <h3 class="lesson-title">Quiz Complete!</h3>
+      <p style="margin: 10px 0; font-size: 1rem; font-weight: 700;">
+        Score: ${quizState.correct} / ${questions.length} (${pct}%) • Earned +${earnedXp} XP
+      </p>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="retryBtn">Retake Quiz</button>
+        <button class="btn btn-secondary" id="allQuizBtn">Full 16-Question Quiz</button>
+      </div>
+    `;
+    summary.querySelector("#retryBtn").addEventListener("click", () => startQuiz(quizState.lessonId));
+    summary.querySelector("#allQuizBtn").addEventListener("click", () => startQuiz(null));
+    container.appendChild(summary);
+    return;
+  }
+
+  const q = questions[index];
+  const card = document.createElement("div");
+  card.className = "quiz-card";
+  card.innerHTML = `
+    <div class="badge-row">
+      <span class="badge badge-region">Question ${index + 1} of ${questions.length}</span>
+    </div>
+    <h3 class="lesson-title" style="margin-bottom: 12px;">${q.prompt}</h3>
+    <div id="optionsList">
+      ${q.options
+        .map(
+          (opt, i) => `
+        <label class="option-label">
+          <input type="radio" name="quizOpt" value="${i}" ${quizState.checked ? "disabled" : ""} ${quizState.selected === i ? "checked" : ""} />
+          <span>${opt}</span>
+        </label>
+      `
+        )
+        .join("")}
+    </div>
+    <div class="btn-row" style="margin-top: 10px;">
+      <button class="btn btn-primary" id="checkBtn" ${quizState.checked ? "disabled" : ""}>Check Answer</button>
+      ${quizState.checked ? `<button class="btn btn-secondary" id="nextBtn">${index === questions.length - 1 ? "Finish Quiz" : "Next Question →"}</button>` : ""}
+    </div>
+    <div id="feedbackArea"></div>
+  `;
+
+  if (quizState.checked) {
+    const ok = quizState.selected === q.correctIndex;
+    const fb = card.querySelector("#feedbackArea");
+    fb.innerHTML = `
+      <div class="feedback-banner ${ok ? "feedback-ok" : "feedback-err"}">
+        <strong>${ok ? "Correct! +25 XP" : "Not quite — Answer: " + q.options[q.correctIndex]}</strong><br />
+        ${q.explanation}
+      </div>
+    `;
+  }
+
+  card.querySelectorAll('input[name="quizOpt"]').forEach((el) => {
+    el.addEventListener("change", (e) => {
+      quizState.selected = Number(e.target.value);
+    });
+  });
+
+  card.querySelector("#checkBtn").addEventListener("click", () => {
+    if (quizState.selected === null) return;
+    quizState.checked = true;
+    if (quizState.selected === q.correctIndex) quizState.correct += 1;
+    render();
+  });
+
+  const nextBtn = card.querySelector("#nextBtn");
+  if (nextBtn) {
+    nextBtn.addEventListener("click", () => {
+      quizState.index += 1;
+      quizState.checked = false;
+      quizState.selected = null;
+      render();
+    });
+  }
+
+  container.appendChild(card);
+}
+
+function renderProgress(container) {
+  const pct = Math.round((state.completed.length * 100) / LESSONS.length);
+  const heading = document.createElement("h2");
+  heading.className = "section-heading";
+  heading.textContent = "Learner Progress & Mastery";
+  container.appendChild(heading);
+
+  const stats = document.createElement("div");
+  stats.className = "stats-grid";
+  stats.innerHTML = `
+    <div class="stat-box"><div class="stat-val">${state.completed.length}/${LESSONS.length}</div><div class="stat-lbl">Completed</div></div>
+    <div class="stat-box"><div class="stat-val">${state.totalXp}</div><div class="stat-lbl">Total XP</div></div>
+    <div class="stat-box"><div class="stat-val">${state.bookmarked.length}</div><div class="stat-lbl">Saved</div></div>
+  `;
+  container.appendChild(stats);
+
+  const profile = document.createElement("div");
+  profile.className = "progress-card";
+  profile.innerHTML = `
+    <p class="lesson-meta">Rank: <strong>${getRankTitle(state.totalXp)}</strong></p>
+    <div style="display:flex; gap:8px; margin-bottom:12px;">
+      <input type="text" id="nameInput" class="search-input" value="${state.learnerName}" aria-label="Learner name" />
+      <button class="btn btn-primary" id="saveNameBtn">Save</button>
+    </div>
+    <p style="font-size:0.9rem; font-weight:700;">Curriculum Mastery: ${pct}%</p>
+    <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+  `;
+  profile.querySelector("#saveNameBtn").addEventListener("click", () => {
+    const val = profile.querySelector("#nameInput").value.trim();
+    if (val) {
+      state.learnerName = val;
+      saveState();
+      render();
+    }
+  });
+  container.appendChild(profile);
+}
+
+init();

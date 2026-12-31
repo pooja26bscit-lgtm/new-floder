@@ -1,0 +1,17 @@
+{
+  "name": "markiva-capacitor",
+  "version": "1.0.0",
+  "description": "Markiva — Digital Learning Platform for Culture and Heritage (Capacitor + Gradle Android App)",
+  "main": "index.js",
+  "scripts": {
+    "cap:sync": "npx cap sync android",
+    "android:build": "cd android && gradlew.bat assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/core": "^6.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.0"
+  }
+}

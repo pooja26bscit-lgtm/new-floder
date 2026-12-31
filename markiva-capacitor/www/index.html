@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Markiva — Culture &amp; Heritage Learning</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand-row">
+        <div>
+          <h1 class="brand-title">MARKIVA</h1>
+          <p class="brand-sub">Culture &amp; Heritage Learning</p>
+        </div>
+        <div class="xp-pill" id="headerXpPill">0 XP</div>
+      </div>
+
+      <div id="filterControls" class="filter-controls">
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          placeholder="Search lessons, regions, origins..."
+          aria-label="Search heritage lessons"
+        />
+        <div class="select-row">
+          <select id="regionSelect" aria-label="Filter by region"></select>
+          <select id="categorySelect" aria-label="Filter by topic"></select>
+        </div>
+      </div>
+    </header>
+
+    <main id="mainContent" class="main-content">
+      <!-- Dynamic views rendered by app.js -->
+    </main>
+
+    <nav class="bottom-nav" aria-label="Primary navigation">
+      <button class="nav-btn active" data-tab="explore" id="navExplore">
+        <span class="nav-icon">🏛️</span>
+        <span>Explore</span>
+      </button>
+      <button class="nav-btn" data-tab="quiz" id="navQuiz">
+        <span class="nav-icon">🧭</span>
+        <span>Quiz</span>
+      </button>
+      <button class="nav-btn" data-tab="bookmarks" id="navBookmarks">
+        <span class="nav-icon">🔖</span>
+        <span>Saved</span>
+      </button>
+      <button class="nav-btn" data-tab="progress" id="navProgress">
+        <span class="nav-icon">📜</span>
+        <span>Progress</span>
+      </button>
+    </nav>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
