@@ -444,6 +444,39 @@ select {
   margin-bottom: 8px;
 }
 
+.login-art {
+  margin-bottom: 10px;
+}
+
+.home-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 10px;
+}
+
+@media (min-width: 600px) {
+  .home-showcase-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.showcase-tile {
+  background: #ffffff;
+  border: 1.3px solid #111111;
+  border-radius: 12px;
+  padding: 8px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.showcase-tile-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #111111;
+  margin-top: 6px;
+}
+
 .picture-gallery {
   display: grid;
   grid-template-columns: 1fr;
@@ -453,7 +486,7 @@ select {
 
 @media (min-width: 600px) {
   .picture-gallery {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
