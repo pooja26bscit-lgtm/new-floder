@@ -41,6 +41,9 @@ public final class MarkivaTest {
             require(!lesson.getSections().isEmpty(), "Lesson missing sections: " + lesson.getId());
             require(!lesson.getKeyFacts().isEmpty(), "Lesson missing key facts: " + lesson.getId());
             require(!lesson.getFlashcards().isEmpty(), "Lesson missing flashcards: " + lesson.getId());
+            require(lesson.getTextbookChapter() != null && !lesson.getTextbookChapter().isBlank(),
+                    "Lesson missing textbook chapter: " + lesson.getId());
+            require(!lesson.getExamTakeaways().isEmpty(), "Lesson missing exam takeaways: " + lesson.getId());
             require(lesson.getSchoolSubject() != null && lesson.getSchoolSubject() != SchoolSubject.ALL,
                     "Lesson missing school subject: " + lesson.getId());
             List<QuizQuestion> lessonQuestions = service.getQuestionsForLesson(lesson.getId());
@@ -49,6 +52,10 @@ public final class MarkivaTest {
 
         List<Lesson> mathLessons = service.searchLessons("", HeritageRegion.ALL, HeritageCategory.ALL, SchoolSubject.MATH_GEOMETRY, false, false);
         require(mathLessons.size() == 2, "Expected 2 Math & Geometry lessons, found " + mathLessons.size());
+
+        List<Lesson> textbookMatch = service.searchLessons("wallpaper symmetry", HeritageRegion.ALL, HeritageCategory.ALL, SchoolSubject.ALL, false, false);
+        require(textbookMatch.size() == 1 && "alhambra-geometry".equals(textbookMatch.get(0).getId()),
+                "Textbook explanation search failed for 'wallpaper symmetry'");
 
         // 2. Search & filter
         List<Lesson> asiaArch = service.searchLessons("", HeritageRegion.ASIA, HeritageCategory.ARCHITECTURE, false);

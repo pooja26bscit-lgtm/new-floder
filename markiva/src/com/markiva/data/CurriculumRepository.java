@@ -46,6 +46,12 @@ public final class CurriculumRepository {
                 LearningClass.HIGH,
                 SchoolSubject.GEOGRAPHY,
                 "Water Conservation & Groundwater Table",
+                "Geography Ch. 3: Water Resources & Rainwater Harvesting",
+                "In your Geography textbook, the water table is the underground level where soil and rock hold water. Stepwells like Rani ki Vav make this concept visible: as groundwater drops in dry months, people walk down deeper stone steps to reach it—while thick stone walls keep the air cool.",
+                List.of(
+                        "Groundwater recharge depends on monsoon infiltration through porous rock.",
+                        "Traditional stepwells combine water storage with passive architectural cooling."
+                ),
                 "11th Century CE",
                 "Patan, Gujarat, India",
                 8,
@@ -82,6 +88,12 @@ public final class CurriculumRepository {
                 LearningClass.MIDDLE,
                 SchoolSubject.SCIENCE_MATERIALS,
                 "Natural Polymers & Material Curing",
+                "Science Ch. 4: Natural Polymers, Resins & Material Properties",
+                "Your Science textbook explains how monomers link into strong polymers. Kintsugi demonstrates natural polymerization: urushi tree sap reacts with moisture in warm air to cross-link into a tough, waterproof, food-safe resin.",
+                List.of(
+                        "Polymerization turns liquid sap into a durable solid network.",
+                        "Natural adhesives can be both heat-resistant and food-safe once cured."
+                ),
                 "15th Century – Present",
                 "Kyoto & Honshu, Japan",
                 6,
@@ -118,6 +130,12 @@ public final class CurriculumRepository {
                 LearningClass.COLLEGE,
                 SchoolSubject.HISTORY_CIVICS,
                 "Oral Historiography & Medieval Mali Empire",
+                "History Ch. 5: Kingdoms, Empires & Oral Historical Sources",
+                "History textbooks classify sources as archaeological, written, or oral. West African griots show why oral sources matter: trained historians memorized royal lineages, laws (Kouroukan Fouga), and treaties across centuries.",
+                List.of(
+                        "Primary sources include oral epics alongside written chronicles.",
+                        "The Mali Empire flourished in West Africa from the 13th century."
+                ),
                 "13th Century – Present",
                 "Mali, Senegal, Guinea & The Gambia",
                 7,
@@ -154,6 +172,12 @@ public final class CurriculumRepository {
                 LearningClass.COLLEGE,
                 SchoolSubject.MATH_GEOMETRY,
                 "Base-10 Positional Number Systems",
+                "Mathematics Ch. 1: Place Value & Positional Number Systems",
+                "In Mathematics, place value means a digit's position determines whether it counts ones, tens, or hundreds. Inca quipus show place value physically: knots higher up the cord count 100s and 10s, while knots at the bottom count 1s.",
+                List.of(
+                        "Base-10 systems group quantities in powers of 10 (1, 10, 100, 1000).",
+                        "Positional notation works even without written numerals."
+                ),
                 "c. 1400 – 1532 CE (and earlier Wari precedents)",
                 "Cusco & Andean South America",
                 7,
@@ -190,6 +214,12 @@ public final class CurriculumRepository {
                 LearningClass.HIGH,
                 SchoolSubject.MATH_GEOMETRY,
                 "Geometric Tessellations & Plane Symmetry",
+                "Mathematics Ch. 10: Symmetry, Rotations & Tessellations",
+                "Geometry textbooks define tessellations as repeating shapes that cover a plane with zero gaps or overlaps. The Alhambra's tilework illustrates all 17 mathematical wallpaper symmetry groups using rotations and reflections.",
+                List.of(
+                        "Tessellations require angles meeting at a vertex to sum to 360 degrees.",
+                        "Symmetry transformations include translation, rotation, and reflection."
+                ),
                 "13th – 14th Century CE",
                 "Granada, Spain",
                 8,
@@ -226,6 +256,12 @@ public final class CurriculumRepository {
                 LearningClass.PRIMARY,
                 SchoolSubject.SCIENCE_MATERIALS,
                 "Food Preservation & Mediterranean Plants",
+                "Science Ch. 2: Microorganisms, Fermentation & Food Preservation",
+                "Science textbooks explain how helpful bacteria preserve food by producing lactic acid. Turning milk into labneh and curing olives prevents spoilage by creating an environment where harmful microbes cannot grow.",
+                List.of(
+                        "Beneficial fermentation extends shelf life and enhances nutrition.",
+                        "Drying and salting remove moisture needed by spoilage bacteria."
+                ),
                 "Ancient – Present",
                 "Lebanon, Syria, Jordan & Palestine",
                 6,
@@ -262,6 +298,12 @@ public final class CurriculumRepository {
                 LearningClass.MIDDLE,
                 SchoolSubject.ART_LITERATURE,
                 "Symbolism, Carving & Oral Storytelling",
+                "Social Studies Ch. 6: Cultural Identity, Symbolism & Community",
+                "Social Studies textbooks explore how communities express identity through symbols and art. A Māori wharenui uses architectural symbolism—ridgepole as spine, rafters as ribs—to teach genealogy and shared ancestry.",
+                List.of(
+                        "Cultural architecture can encode family history and community values.",
+                        "Performing arts preserve language and collective memory."
+                ),
                 "Pre-European – Present",
                 "Aotearoa (New Zealand)",
                 7,
@@ -298,6 +340,12 @@ public final class CurriculumRepository {
                 LearningClass.PRIMARY,
                 SchoolSubject.ART_LITERATURE,
                 "Cultural Symbolism & Folk Art",
+                "Language & Art Ch. 4: Cultural Festivals & Visual Symbolism",
+                "Art and Language textbooks highlight how festivals use color and objects as symbols. On Día de los Muertos, marigolds, candles, and ofrendas represent light, memory, and cultural syncretism.",
+                List.of(
+                        "Syncretism blends Indigenous traditions with later cultural influences.",
+                        "Visual symbols communicate shared meaning across generations."
+                ),
                 "Pre-Hispanic Roots – Present",
                 "Mexico & Mesoamerica",
                 6,

@@ -15,6 +15,9 @@ public class Lesson {
     private final LearningClass recommendedClass;
     private final SchoolSubject schoolSubject;
     private final String schoolTopicTitle;
+    private final String textbookChapter;
+    private final String textbookExplanation;
+    private final List<String> examTakeaways;
     private final String era;
     private final String origin;
     private final int estimatedMinutes;
@@ -32,6 +35,9 @@ public class Lesson {
             LearningClass recommendedClass,
             SchoolSubject schoolSubject,
             String schoolTopicTitle,
+            String textbookChapter,
+            String textbookExplanation,
+            List<String> examTakeaways,
             String era,
             String origin,
             int estimatedMinutes,
@@ -47,6 +53,9 @@ public class Lesson {
         this.recommendedClass = recommendedClass;
         this.schoolSubject = schoolSubject;
         this.schoolTopicTitle = schoolTopicTitle;
+        this.textbookChapter = textbookChapter;
+        this.textbookExplanation = textbookExplanation;
+        this.examTakeaways = Collections.unmodifiableList(examTakeaways);
         this.era = era;
         this.origin = origin;
         this.estimatedMinutes = estimatedMinutes;
@@ -86,6 +95,18 @@ public class Lesson {
 
     public String getSchoolTopicTitle() {
         return schoolTopicTitle;
+    }
+
+    public String getTextbookChapter() {
+        return textbookChapter;
+    }
+
+    public String getTextbookExplanation() {
+        return textbookExplanation;
+    }
+
+    public List<String> getExamTakeaways() {
+        return examTakeaways;
     }
 
     public List<Flashcard> getFlashcards() {

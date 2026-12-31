@@ -220,6 +220,46 @@ select {
   color: var(--indigo);
 }
 
+.textbook-box {
+  margin-top: 14px;
+  background: #eef4fa;
+  border: 1px solid var(--indigo-mid);
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.textbook-chapter {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--indigo);
+  margin-bottom: 6px;
+}
+
+.exam-tip {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--olive);
+  margin-top: 4px;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0 14px;
+}
+
+.chip-btn {
+  background: var(--sandstone);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--indigo);
+  cursor: pointer;
+}
+
 .main-content {
   flex: 1;
   padding: 16px;
@@ -463,7 +503,7 @@ select {
   padding-bottom: env(safe-area-inset-bottom, 0px);
   background: var(--indigo);
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   border-top: 1px solid rgba(255, 255, 255, 0.12);
   z-index: 30;
 }

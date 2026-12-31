@@ -97,7 +97,9 @@ public class LearningService {
                 || lesson.getRegion().getDisplayName().toLowerCase(Locale.ROOT).contains(normalizedQuery)
                 || lesson.getCategory().getDisplayName().toLowerCase(Locale.ROOT).contains(normalizedQuery)
                 || lesson.getSchoolSubject().getDisplayName().toLowerCase(Locale.ROOT).contains(normalizedQuery)
-                || lesson.getSchoolTopicTitle().toLowerCase(Locale.ROOT).contains(normalizedQuery);
+                || lesson.getSchoolTopicTitle().toLowerCase(Locale.ROOT).contains(normalizedQuery)
+                || lesson.getTextbookChapter().toLowerCase(Locale.ROOT).contains(normalizedQuery)
+                || lesson.getTextbookExplanation().toLowerCase(Locale.ROOT).contains(normalizedQuery);
     }
 
     public List<QuizQuestion> getQuestionsForLesson(String lessonId) {

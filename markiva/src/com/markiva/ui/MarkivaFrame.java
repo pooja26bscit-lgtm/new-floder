@@ -53,6 +53,7 @@ public class MarkivaFrame extends JFrame {
     private static final String ROOT_LOGIN = "root_login";
     private static final String ROOT_APP = "root_app";
     private static final String CARD_EXPLORE = "explore";
+    private static final String CARD_TEXTBOOK = "textbook";
     private static final String CARD_READER = "reader";
     private static final String CARD_QUIZ = "quiz";
     private static final String CARD_PROGRESS = "progress";
@@ -73,6 +74,7 @@ public class MarkivaFrame extends JFrame {
 
     // Navigation buttons
     private JButton navExploreBtn;
+    private JButton navTextbookBtn;
     private JButton navQuizBtn;
     private JButton navBookmarksBtn;
     private JButton navProgressBtn;
@@ -103,6 +105,10 @@ public class MarkivaFrame extends JFrame {
     // Progress dashboard
     private JPanel progressContainer;
 
+    // Textbook helper
+    private JPanel textbookResultsContainer;
+    private JTextField textbookQueryField;
+
     public MarkivaFrame(LearningService service) {
         super("Markiva — Culture & Heritage Digital Learning Platform");
         this.service = service;
@@ -130,6 +136,7 @@ public class MarkivaFrame extends JFrame {
 
         contentCards.setBackground(Theme.PARCHMENT_BG);
         contentCards.add(buildExploreCard(), CARD_EXPLORE);
+        contentCards.add(buildTextbookCard(), CARD_TEXTBOOK);
         contentCards.add(buildReaderCard(), CARD_READER);
         contentCards.add(buildQuizCard(), CARD_QUIZ);
         contentCards.add(buildProgressCard(), CARD_PROGRESS);
@@ -285,11 +292,14 @@ public class MarkivaFrame extends JFrame {
         topBrand.add(Box.createVerticalStrut(28));
 
         navExploreBtn = createNavButton("Explore Lessons", () -> showExploreView(false));
+        navTextbookBtn = createNavButton("Textbook Helper", this::showTextbookView);
         navQuizBtn = createNavButton("Quiz Arena", () -> startQuiz(null));
         navBookmarksBtn = createNavButton("Saved Bookmarks", () -> showExploreView(true));
         navProgressBtn = createNavButton("My Progress", this::showProgressView);
 
         topBrand.add(navExploreBtn);
+        topBrand.add(Box.createVerticalStrut(8));
+        topBrand.add(navTextbookBtn);
         topBrand.add(Box.createVerticalStrut(8));
         topBrand.add(navQuizBtn);
         topBrand.add(Box.createVerticalStrut(8));
@@ -363,7 +373,7 @@ public class MarkivaFrame extends JFrame {
     }
 
     private void highlightNavButton(JButton active) {
-        JButton[] all = {navExploreBtn, navQuizBtn, navBookmarksBtn, navProgressBtn};
+        JButton[] all = {navExploreBtn, navTextbookBtn, navQuizBtn, navBookmarksBtn, navProgressBtn};
         for (JButton b : all) {
             b.setBackground(b == active ? Theme.TERRACOTTA : Theme.INDIGO_DARK);
         }
@@ -698,6 +708,8 @@ public class MarkivaFrame extends JFrame {
         articleCard.add(Box.createVerticalStrut(4));
         articleCard.add(meta);
         articleCard.add(Box.createVerticalStrut(12));
+        articleCard.add(buildTextbookCompanionBox(lesson));
+        articleCard.add(Box.createVerticalStrut(12));
         articleCard.add(new VisualDiagramPanel(lesson));
         articleCard.add(Box.createVerticalStrut(14));
         articleCard.add(buildFlashcardDeck(lesson));
@@ -751,6 +763,149 @@ public class MarkivaFrame extends JFrame {
         readerContainer.repaint();
 
         cardLayout.show(contentCards, CARD_READER);
+    }
+
+    private JPanel buildTextbookCompanionBox(Lesson lesson) {
+        JPanel box = new JPanel();
+        box.setLayout(new BoxLayout(box, BoxLayout.Y_AXIS));
+        box.setBackground(new Color(0xEE, 0xF4, 0xFA));
+        box.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(Theme.INDIGO_MID, 1),
+                BorderFactory.createEmptyBorder(12, 14, 12, 14)
+        ));
+        box.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+        JLabel chapter = new JLabel("Textbook Companion: " + lesson.getTextbookChapter());
+        chapter.setFont(Theme.FONT_SUBHEADING);
+        chapter.setForeground(Theme.INDIGO_DARK);
+
+        JTextArea expl = new JTextArea(lesson.getTextbookExplanation());
+        expl.setFont(Theme.FONT_BODY);
+        expl.setForeground(Theme.TEXT_PRIMARY);
+        expl.setLineWrap(true);
+        expl.setWrapStyleWord(true);
+        expl.setEditable(false);
+        expl.setOpaque(false);
+
+        box.add(chapter);
+        box.add(Box.createVerticalStrut(6));
+        box.add(expl);
+        box.add(Box.createVerticalStrut(6));
+        for (String tip : lesson.getExamTakeaways()) {
+            JLabel t = new JLabel("✓ Exam Tip: " + tip);
+            t.setFont(Theme.FONT_SMALL.deriveFont(Font.BOLD));
+            t.setForeground(Theme.OLIVE_SUCCESS);
+            box.add(t);
+        }
+        return box;
+    }
+
+    private JPanel buildTextbookCard() {
+        JPanel wrapper = new JPanel(new BorderLayout(0, 12));
+        wrapper.setBackground(Theme.PARCHMENT_BG);
+        wrapper.setBorder(BorderFactory.createEmptyBorder(18, 22, 22, 22));
+
+        JPanel searchPanel = new JPanel();
+        searchPanel.setLayout(new BoxLayout(searchPanel, BoxLayout.Y_AXIS));
+        searchPanel.setBackground(Theme.CARD_BG);
+        searchPanel.setBorder(Theme.cardBorder());
+
+        JLabel prompt = new JLabel("Type any textbook topic or chapter keyword (e.g. water table, place value, symmetry, polymer, fermentation):");
+        prompt.setFont(Theme.FONT_SUBHEADING);
+        prompt.setForeground(Theme.INDIGO_DARK);
+
+        JPanel inputRow = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 6));
+        inputRow.setOpaque(false);
+        textbookQueryField = new JTextField(28);
+        textbookQueryField.setFont(Theme.FONT_BODY);
+        textbookQueryField.getDocument().addDocumentListener(new DocumentListener() {
+            @Override public void insertUpdate(DocumentEvent e) { refreshTextbookResults(); }
+            @Override public void removeUpdate(DocumentEvent e) { refreshTextbookResults(); }
+            @Override public void changedUpdate(DocumentEvent e) { refreshTextbookResults(); }
+        });
+
+        String[] quickTopics = {"Water Table", "Place Value", "Symmetry", "Polymers", "Fermentation", "Oral History"};
+        inputRow.add(textbookQueryField);
+        for (String qt : quickTopics) {
+            JButton chip = Theme.secondaryButton(qt);
+            chip.addActionListener(e -> textbookQueryField.setText(qt));
+            inputRow.add(chip);
+        }
+
+        searchPanel.add(prompt);
+        searchPanel.add(Box.createVerticalStrut(6));
+        searchPanel.add(inputRow);
+
+        textbookResultsContainer = new JPanel();
+        textbookResultsContainer.setLayout(new BoxLayout(textbookResultsContainer, BoxLayout.Y_AXIS));
+        textbookResultsContainer.setBackground(Theme.PARCHMENT_BG);
+
+        JScrollPane scroll = new JScrollPane(textbookResultsContainer);
+        scroll.setBorder(null);
+        scroll.getVerticalScrollBar().setUnitIncrement(16);
+
+        wrapper.add(searchPanel, BorderLayout.NORTH);
+        wrapper.add(scroll, BorderLayout.CENTER);
+        return wrapper;
+    }
+
+    private void showTextbookView() {
+        headerTitleLabel.setText("Textbook Topic Helper");
+        filterBarPanel.setVisible(false);
+        highlightNavButton(navTextbookBtn);
+        refreshTextbookResults();
+        cardLayout.show(contentCards, CARD_TEXTBOOK);
+    }
+
+    private void refreshTextbookResults() {
+        textbookResultsContainer.removeAll();
+        String q = textbookQueryField == null ? "" : textbookQueryField.getText();
+        List<Lesson> matches = service.searchLessons(q, HeritageRegion.ALL, HeritageCategory.ALL, SchoolSubject.ALL, false, false);
+
+        if (matches.isEmpty()) {
+            JLabel empty = new JLabel("No textbook topics matched '" + q + "'. Try keywords like 'symmetry', 'water', 'place value', or 'polymer'.");
+            empty.setFont(Theme.FONT_BODY);
+            empty.setForeground(Theme.TEXT_MUTED);
+            textbookResultsContainer.add(empty);
+        } else {
+            for (Lesson lesson : matches) {
+                JPanel card = new JPanel(new BorderLayout(8, 8));
+                card.setBackground(Theme.CARD_BG);
+                card.setBorder(Theme.cardBorder());
+                card.setMaximumSize(new Dimension(Integer.MAX_VALUE, 210));
+
+                JPanel top = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
+                top.setOpaque(false);
+                top.add(Theme.badgeLabel(lesson.getSchoolSubject().getDisplayName(), new Color(0xE6, 0xEE, 0xF8), Theme.INDIGO_DARK));
+                top.add(Theme.badgeLabel(lesson.getTextbookChapter(), Theme.SANDSTONE_BG, Theme.TERRACOTTA));
+
+                JTextArea expl = new JTextArea(lesson.getTextbookExplanation());
+                expl.setFont(Theme.FONT_BODY);
+                expl.setForeground(Theme.TEXT_PRIMARY);
+                expl.setLineWrap(true);
+                expl.setWrapStyleWord(true);
+                expl.setEditable(false);
+                expl.setOpaque(false);
+
+                JPanel bottom = new JPanel(new BorderLayout());
+                bottom.setOpaque(false);
+                JLabel tip = new JLabel("Exam Tip: " + String.join("  |  ", lesson.getExamTakeaways()));
+                tip.setFont(Theme.FONT_SMALL);
+                tip.setForeground(Theme.OLIVE_SUCCESS);
+                JButton openBtn = Theme.primaryButton("Open Visual Lesson & Flashcards");
+                openBtn.addActionListener(e -> openLessonReader(lesson));
+                bottom.add(tip, BorderLayout.CENTER);
+                bottom.add(openBtn, BorderLayout.EAST);
+
+                card.add(top, BorderLayout.NORTH);
+                card.add(expl, BorderLayout.CENTER);
+                card.add(bottom, BorderLayout.SOUTH);
+                textbookResultsContainer.add(card);
+                textbookResultsContainer.add(Box.createVerticalStrut(12));
+            }
+        }
+        textbookResultsContainer.revalidate();
+        textbookResultsContainer.repaint();
     }
 
     private JPanel buildFlashcardDeck(Lesson lesson) {

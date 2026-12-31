@@ -38,6 +38,9 @@ const LESSONS = [
     recommendedClass: "HIGH",
     schoolSubject: "Geography & Environment",
     schoolTopic: "Water Conservation & Groundwater Table",
+    textbookChapter: "Geography Ch. 3: Water Resources & Rainwater Harvesting",
+    textbookExplanation: "In your Geography textbook, the water table is the underground level where soil and rock hold water. Stepwells like Rani ki Vav make this visible: as groundwater drops in dry months, people walk down deeper stone steps to reach it.",
+    examTakeaways: ["Groundwater recharge depends on monsoon infiltration.", "Stepwells combine water storage with passive cooling."],
     flashcards: [
       { front: "Water Table", back: "Underground level where soil and rock are saturated with water—stepwells descend to reach it year-round." },
       { front: "Passive Cooling", back: "Using thick stone walls and deep shade below ground to lower air temperature without electricity." }
@@ -75,6 +78,9 @@ const LESSONS = [
     recommendedClass: "MIDDLE",
     schoolSubject: "Science & Materials",
     schoolTopic: "Natural Polymers & Material Curing",
+    textbookChapter: "Science Ch. 4: Natural Polymers, Resins & Material Properties",
+    textbookExplanation: "Your Science textbook explains how monomers link into strong polymers. Kintsugi demonstrates natural polymerization: urushi tree sap reacts with moisture in warm air to cross-link into a tough, food-safe resin.",
+    examTakeaways: ["Polymerization turns liquid sap into a durable solid network.", "Natural adhesives can be food-safe once cured."],
     flashcards: [
       { front: "Urushi Polymer", back: "Natural tree sap that hardens via moisture-activated polymerization into a waterproof, food-safe resin." },
       { front: "Wabi-Sabi", back: "Aesthetic principle appreciating natural aging, asymmetry, and repair." }
@@ -112,6 +118,9 @@ const LESSONS = [
     recommendedClass: "COLLEGE",
     schoolSubject: "History & Civics",
     schoolTopic: "Oral Historiography & Medieval Mali Empire",
+    textbookChapter: "History Ch. 5: Kingdoms, Empires & Oral Historical Sources",
+    textbookExplanation: "History textbooks classify sources as archaeological, written, or oral. West African griots show why oral sources matter: trained historians memorized royal lineages, laws (Kouroukan Fouga), and treaties across centuries.",
+    examTakeaways: ["Primary sources include oral epics alongside written chronicles.", "The Mali Empire flourished from the 13th century."],
     flashcards: [
       { front: "Jali / Griot", back: "West African oral historian, genealogist, poet, and diplomatic mediator." },
       { front: "Kora Acoustics", back: "21-string calabash harp-lute whose gourd acts as a natural sound resonator." }
@@ -145,6 +154,9 @@ const LESSONS = [
     recommendedClass: "COLLEGE",
     schoolSubject: "Math & Geometry",
     schoolTopic: "Base-10 Positional Number Systems",
+    textbookChapter: "Mathematics Ch. 1: Place Value & Positional Number Systems",
+    textbookExplanation: "In Mathematics, place value means a digit's position determines whether it counts ones, tens, or hundreds. Inca quipus show place value physically: knots higher up the cord count 100s and 10s, while bottom knots count 1s.",
+    examTakeaways: ["Base-10 systems group quantities in powers of 10.", "Positional notation works even without written numerals."],
     flashcards: [
       { front: "Base-10 Place Value", back: "Higher knots on a cord represent 100s and 10s, while the lowest knot represents 1s." },
       { front: "Quipucamayoc", back: "Trained Inca record-keeper who encoded census and tribute data in knotted cords." }
@@ -178,6 +190,9 @@ const LESSONS = [
     recommendedClass: "HIGH",
     schoolSubject: "Math & Geometry",
     schoolTopic: "Geometric Tessellations & Plane Symmetry",
+    textbookChapter: "Mathematics Ch. 10: Symmetry, Rotations & Tessellations",
+    textbookExplanation: "Geometry textbooks define tessellations as repeating shapes that cover a plane with zero gaps or overlaps. The Alhambra's tilework illustrates all 17 mathematical wallpaper symmetry groups.",
+    examTakeaways: ["Angles meeting at a tessellation vertex sum to 360°.", "Symmetry includes translation, rotation, and reflection."],
     flashcards: [
       { front: "Tessellation", back: "Covering a flat surface with repeating geometric tiles without gaps or overlaps." },
       { front: "17 Symmetry Groups", back: "All mathematically possible 2D repeating patterns—rotations, reflections, and glide reflections." }
@@ -211,6 +226,9 @@ const LESSONS = [
     recommendedClass: "PRIMARY",
     schoolSubject: "Science & Materials",
     schoolTopic: "Food Preservation & Mediterranean Plants",
+    textbookChapter: "Science Ch. 2: Microorganisms, Fermentation & Food Preservation",
+    textbookExplanation: "Science textbooks explain how helpful bacteria preserve food by producing lactic acid. Turning milk into labneh and curing olives prevents spoilage by stopping harmful microbes.",
+    examTakeaways: ["Beneficial fermentation extends shelf life and nutrition.", "Drying and salting remove moisture needed by spoilage bacteria."],
     flashcards: [
       { front: "Fermentation", back: "Beneficial bacteria turn yogurt into tangy labneh and preserve vegetables naturally." },
       { front: "Za'atar Blend", back: "Wild thyme + toasted sesame seeds + tangy sumac berries." }
@@ -244,6 +262,9 @@ const LESSONS = [
     recommendedClass: "MIDDLE",
     schoolSubject: "Art & Literature",
     schoolTopic: "Symbolism, Carving & Oral Storytelling",
+    textbookChapter: "Social Studies Ch. 6: Cultural Identity, Symbolism & Community",
+    textbookExplanation: "Social Studies textbooks explore how communities express identity through symbols. A Māori wharenui uses architectural symbolism—ridgepole as spine, rafters as ribs—to teach genealogy.",
+    examTakeaways: ["Architecture can encode family history and community values.", "Performing arts preserve language and collective memory."],
     flashcards: [
       { front: "Whakapapa", back: "Genealogical framework connecting people, ancestors, and the natural environment." },
       { front: "Wharenui", back: "Carved Māori meeting house symbolically structured like an ancestor's body." }
@@ -277,6 +298,9 @@ const LESSONS = [
     recommendedClass: "PRIMARY",
     schoolSubject: "Art & Literature",
     schoolTopic: "Cultural Symbolism & Folk Art",
+    textbookChapter: "Language & Art Ch. 4: Cultural Festivals & Visual Symbolism",
+    textbookExplanation: "Art and Language textbooks highlight how festivals use color and objects as symbols. On Día de los Muertos, marigolds, candles, and ofrendas represent light, memory, and cultural syncretism.",
+    examTakeaways: ["Syncretism blends Indigenous traditions with later influences.", "Visual symbols communicate shared meaning across generations."],
     flashcards: [
       { front: "Ofrenda", back: "Multi-tiered remembrance altar featuring photos, candles, water, and favorite foods." },
       { front: "Cempasúchil", back: "Bright orange Mexican marigold whose scent and color symbolize guiding light." }
@@ -597,11 +621,97 @@ function render() {
 
   if (activeTab === "explore" || activeTab === "bookmarks") {
     renderLessonList(main, activeTab === "bookmarks");
+  } else if (activeTab === "textbook") {
+    renderTextbookHelper(main);
   } else if (activeTab === "quiz") {
     renderQuiz(main);
   } else if (activeTab === "progress") {
     renderProgress(main);
   }
+}
+
+let textbookQuery = "";
+
+function renderTextbookHelper(container) {
+  const heading = document.createElement("h2");
+  heading.className = "section-heading";
+  heading.textContent = "Textbook Topic Helper";
+  container.appendChild(heading);
+
+  const searchCard = document.createElement("div");
+  searchCard.className = "lesson-card";
+  searchCard.innerHTML = `
+    <p style="font-size:0.86rem; font-weight:700; color:var(--indigo); margin-bottom:8px;">
+      Search any textbook chapter or topic to understand it with real-world culture &amp; heritage:
+    </p>
+    <input type="search" id="tbInput" class="search-input" placeholder="e.g. water table, place value, symmetry, polymer, fermentation..." value="${textbookQuery}" />
+    <div class="chip-row">
+      ${["Water Table", "Place Value", "Symmetry", "Polymers", "Fermentation", "Oral History"]
+        .map((t) => `<button type="button" class="chip-btn" data-topic="${t}">${t}</button>`)
+        .join("")}
+    </div>
+  `;
+  container.appendChild(searchCard);
+
+  const resultsEl = document.createElement("div");
+  container.appendChild(resultsEl);
+
+  const renderResults = () => {
+    resultsEl.innerHTML = "";
+    const q = textbookQuery.trim().toLowerCase();
+    const matches = LESSONS.filter(
+      (l) =>
+        !q ||
+        l.textbookChapter.toLowerCase().includes(q) ||
+        l.textbookExplanation.toLowerCase().includes(q) ||
+        l.schoolTopic.toLowerCase().includes(q) ||
+        l.schoolSubject.toLowerCase().includes(q) ||
+        l.title.toLowerCase().includes(q)
+    );
+
+    if (matches.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "lesson-card";
+      empty.textContent = "No textbook topics matched. Try 'symmetry', 'place value', 'water table', or 'polymer'.";
+      resultsEl.appendChild(empty);
+      return;
+    }
+
+    matches.forEach((lesson) => {
+      const card = document.createElement("article");
+      card.className = "lesson-card";
+      card.innerHTML = `
+        <div class="badge-row">
+          <span class="badge badge-subject">${lesson.schoolSubject}</span>
+          <span class="badge badge-region">${lesson.textbookChapter}</span>
+        </div>
+        <p class="lesson-summary">${lesson.textbookExplanation}</p>
+        ${lesson.examTakeaways.map((t) => `<p class="exam-tip">✓ Exam Tip: ${t}</p>`).join("")}
+        <div class="btn-row" style="margin-top:10px;">
+          <button class="btn btn-primary open-tb-btn">Open Visual Lesson &amp; Flashcards</button>
+        </div>
+      `;
+      card.querySelector(".open-tb-btn").addEventListener("click", () => {
+        activeLessonId = lesson.id;
+        render();
+      });
+      resultsEl.appendChild(card);
+    });
+  };
+
+  searchCard.querySelector("#tbInput").addEventListener("input", (e) => {
+    textbookQuery = e.target.value;
+    renderResults();
+  });
+  searchCard.querySelectorAll(".chip-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      textbookQuery = btn.dataset.topic;
+      searchCard.querySelector("#tbInput").value = textbookQuery;
+      renderResults();
+    });
+  });
+
+  renderResults();
 }
 
 function renderLessonList(container, bookmarksOnly) {
@@ -727,6 +837,11 @@ function renderLessonReader(container, lessonId) {
     <h2 class="section-heading" style="margin-bottom: 4px;">${lesson.title}</h2>
     <p class="reader-subtitle">${lesson.subtitle}</p>
     <p class="lesson-meta">${lesson.schoolSubject} • ${lesson.region} • ${lesson.origin} (${lesson.era})</p>
+    <div class="textbook-box">
+      <div class="textbook-chapter">Textbook Companion: ${lesson.textbookChapter}</div>
+      <p style="font-size:0.9rem;">${lesson.textbookExplanation}</p>
+      ${lesson.examTakeaways.map((t) => `<p class="exam-tip">✓ Exam Tip: ${t}</p>`).join("")}
+    </div>
     ${buildDiagramSvg(lesson)}
     <div class="flashcard-box">
       <div class="diagram-title" style="margin-bottom:4px;">Interactive School Flashcards (<span id="fcCount">1/${lesson.flashcards.length}</span>)</div>
