@@ -17,6 +17,7 @@ import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.ButtonGroup;
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
@@ -42,6 +43,8 @@ import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.GridLayout;
+import java.awt.Image;
+import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -115,10 +118,31 @@ public class MarkivaFrame extends JFrame {
     public MarkivaFrame(LearningService service) {
         super("Markiva — Culture & Heritage Digital Learning Platform");
         this.service = service;
+        applyWindowLogo();
         initializeUi();
         refreshSidebarStats();
         showHomeView();
         rootLayout.show(rootCards, service.getProgress().isLoggedIn() ? ROOT_APP : ROOT_LOGIN);
+    }
+
+    private void applyWindowLogo() {
+        ImageIcon icon = loadScaledLogo(64);
+        if (icon != null) {
+            setIconImage(icon.getImage());
+        }
+    }
+
+    private ImageIcon loadScaledLogo(int size) {
+        File f = new File("resources/logo.png");
+        if (!f.exists()) {
+            f = new File("markiva/resources/logo.png");
+        }
+        if (!f.exists()) {
+            return null;
+        }
+        ImageIcon raw = new ImageIcon(f.getAbsolutePath());
+        Image scaled = raw.getImage().getScaledInstance(size, size, Image.SCALE_SMOOTH);
+        return new ImageIcon(scaled);
     }
 
     private void initializeUi() {
@@ -233,6 +257,13 @@ public class MarkivaFrame extends JFrame {
         passwordField.addActionListener(e -> doLogin.run());
 
         card.add(brand);
+        ImageIcon loginLogo = loadScaledLogo(68);
+        if (loginLogo != null) {
+            JLabel logoLbl = new JLabel(loginLogo);
+            logoLbl.setAlignmentX(Component.LEFT_ALIGNMENT);
+            card.add(Box.createVerticalStrut(6));
+            card.add(logoLbl);
+        }
         card.add(Box.createVerticalStrut(4));
         card.add(title);
         card.add(Box.createVerticalStrut(4));
@@ -284,6 +315,14 @@ public class MarkivaFrame extends JFrame {
         brand.setFont(Theme.FONT_BRAND);
         brand.setForeground(Theme.GOLD);
         brand.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+        ImageIcon sideLogo = loadScaledLogo(58);
+        if (sideLogo != null) {
+            JLabel logoLabel = new JLabel(sideLogo);
+            logoLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
+            topBrand.add(logoLabel);
+            topBrand.add(Box.createVerticalStrut(6));
+        }
 
         JLabel tagline = new JLabel("Culture & Heritage Learning");
         tagline.setFont(Theme.FONT_SMALL);
