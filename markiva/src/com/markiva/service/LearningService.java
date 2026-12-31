@@ -99,7 +99,11 @@ public class LearningService {
                 || lesson.getSchoolSubject().getDisplayName().toLowerCase(Locale.ROOT).contains(normalizedQuery)
                 || lesson.getSchoolTopicTitle().toLowerCase(Locale.ROOT).contains(normalizedQuery)
                 || lesson.getTextbookChapter().toLowerCase(Locale.ROOT).contains(normalizedQuery)
-                || lesson.getTextbookExplanation().toLowerCase(Locale.ROOT).contains(normalizedQuery);
+                || lesson.getTextbookExplanation().toLowerCase(Locale.ROOT).contains(normalizedQuery)
+                || lesson.getKeyFacts().stream().anyMatch(f -> f.toLowerCase(Locale.ROOT).contains(normalizedQuery))
+                || lesson.getSections().stream().anyMatch(s ->
+                        s.getHeading().toLowerCase(Locale.ROOT).contains(normalizedQuery)
+                                || s.getBody().toLowerCase(Locale.ROOT).contains(normalizedQuery));
     }
 
     public List<QuizQuestion> getQuestionsForLesson(String lessonId) {

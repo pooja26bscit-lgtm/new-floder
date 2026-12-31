@@ -574,6 +574,9 @@ function init() {
         startQuiz(null);
       } else {
         render();
+        if (activeTab === "search") {
+          setTimeout(() => document.getElementById("searchInput").focus(), 50);
+        }
       }
     });
   });
@@ -974,8 +977,32 @@ function renderTextbookHelper(container) {
 function renderLessonList(container, bookmarksOnly) {
   const heading = document.createElement("h2");
   heading.className = "section-heading";
-  heading.textContent = bookmarksOnly ? "Saved Bookmarks" : "Search Culture & Heritage";
+  heading.textContent = bookmarksOnly ? "Saved Bookmarks" : "Search Any Topic to Learn";
   container.appendChild(heading);
+
+  if (!bookmarksOnly) {
+    const topicBar = document.createElement("div");
+    topicBar.className = "chip-row";
+    const topics = ["Silk Road", "Stepwells", "Kintsugi", "Symmetry", "Place Value", "Oral History", "Mezze", "Māori"];
+    topicBar.innerHTML = topics
+      .map((t) => `<button type="button" class="chip-btn search-topic-chip" data-topic="${t}">${t}</button>`)
+      .join("") + `<button type="button" class="chip-btn" id="clearSearchChip">All Topics</button>`;
+    topicBar.querySelectorAll(".search-topic-chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.getElementById("searchInput").value = btn.dataset.topic;
+        render();
+      });
+    });
+    topicBar.querySelector("#clearSearchChip").addEventListener("click", () => {
+      document.getElementById("searchInput").value = "";
+      document.getElementById("regionSelect").value = "All Regions";
+      document.getElementById("categorySelect").value = "All Categories";
+      document.getElementById("subjectSelect").value = "All School Subjects";
+      document.getElementById("myClassOnlyToggle").checked = false;
+      render();
+    });
+    container.appendChild(topicBar);
+  }
 
   const activeClassInfo = CLASS_META[state.learningClass] || CLASS_META.MIDDLE;
   const banner = document.createElement("div");
@@ -1001,7 +1028,12 @@ function renderLessonList(container, bookmarksOnly) {
       l.subtitle.toLowerCase().includes(q) ||
       l.origin.toLowerCase().includes(q) ||
       l.schoolTopic.toLowerCase().includes(q) ||
-      l.summary.toLowerCase().includes(q)
+      l.schoolSubject.toLowerCase().includes(q) ||
+      l.textbookChapter.toLowerCase().includes(q) ||
+      l.textbookExplanation.toLowerCase().includes(q) ||
+      l.summary.toLowerCase().includes(q) ||
+      l.keyFacts.some((f) => f.toLowerCase().includes(q)) ||
+      l.sections.some((s) => s.heading.toLowerCase().includes(q) || s.body.toLowerCase().includes(q))
     );
   }).sort((a, b) => Number(b.recommendedClass === state.learningClass) - Number(a.recommendedClass === state.learningClass));
 

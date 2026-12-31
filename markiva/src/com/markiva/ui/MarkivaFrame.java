@@ -650,11 +650,14 @@ public class MarkivaFrame extends JFrame {
 
     private void showExploreView(boolean bookmarksOnly) {
         this.showingBookmarksOnly = bookmarksOnly;
-        headerTitleLabel.setText(bookmarksOnly ? "Saved Bookmarks" : "Search Culture & Heritage");
+        headerTitleLabel.setText(bookmarksOnly ? "Saved Bookmarks" : "Search Any Topic to Learn");
         filterBarPanel.setVisible(!bookmarksOnly);
         highlightNavButton(bookmarksOnly ? navBookmarksBtn : navExploreBtn);
         refreshLessonList();
         cardLayout.show(contentCards, CARD_EXPLORE);
+        if (!bookmarksOnly && searchField != null) {
+            searchField.requestFocusInWindow();
+        }
     }
 
     private void refreshLessonList() {
