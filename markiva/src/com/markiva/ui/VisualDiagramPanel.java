@@ -12,17 +12,23 @@ import java.awt.Graphics2D;
 import java.awt.RenderingHints;
 
 /**
- * Custom Graphics2D visual diagram panel that illustrates each lesson's school topic visually
- * so students do not rely solely on plain text.
+ * Custom Graphics2D visual picture panel that renders multiple Black & White illustrations
+ * (Architecture/Artifact, Process/Mechanism, and Textbook Concept) for each lesson.
  */
 public class VisualDiagramPanel extends JPanel {
     private final Lesson lesson;
+    private final int pictureIndex;
 
     public VisualDiagramPanel(Lesson lesson) {
+        this(lesson, 0);
+    }
+
+    public VisualDiagramPanel(Lesson lesson, int pictureIndex) {
         this.lesson = lesson;
-        setPreferredSize(new Dimension(640, 175));
+        this.pictureIndex = pictureIndex;
+        setPreferredSize(new Dimension(260, 175));
         setMaximumSize(new Dimension(Integer.MAX_VALUE, 175));
-        setBackground(Theme.PARCHMENT_BG);
+        setBackground(Color.WHITE);
     }
 
     @Override
@@ -34,149 +40,138 @@ public class VisualDiagramPanel extends JPanel {
         int w = getWidth();
         int h = getHeight();
 
-        g2.setColor(Theme.BORDER_WARM);
+        g2.setColor(Color.BLACK);
         g2.drawRect(0, 0, w - 1, h - 1);
 
         g2.setFont(Theme.FONT_SMALL.deriveFont(Font.BOLD));
-        g2.setColor(Theme.TERRACOTTA);
-        g2.drawString("VISUAL SCHOOL TOPIC DIAGRAM: " + lesson.getSchoolTopicTitle().toUpperCase(), 14, 22);
-
-        switch (lesson.getId()) {
-            case "indus-stepwells" -> drawStepwellDiagram(g2, w, h);
-            case "japanese-kintsugi" -> drawKintsugiDiagram(g2, w, h);
-            case "west-african-griots" -> drawKoraDiagram(g2, w, h);
-            case "andes-quipu" -> drawQuipuDiagram(g2, w, h);
-            case "alhambra-geometry" -> drawTessellationDiagram(g2, w, h);
-            case "levant-mezze" -> drawLevantDiagram(g2, w, h);
-            case "maori-whakairo" -> drawWharenuiDiagram(g2, w, h);
-            default -> drawOfrendaDiagram(g2, w, h);
+        if (pictureIndex == 0) {
+            g2.drawString("FIG 1: HERITAGE STRUCTURE", 12, 20);
+            drawPrimaryPicture(g2, w, h);
+        } else if (pictureIndex == 1) {
+            g2.drawString("FIG 2: HOW IT WORKS", 12, 20);
+            drawProcessPicture(g2, w, h);
+        } else {
+            g2.drawString("FIG 3: TEXTBOOK CONCEPT", 12, 20);
+            drawTextbookPicture(g2, w, h);
         }
         g2.dispose();
     }
 
-    private void drawStepwellDiagram(Graphics2D g2, int w, int h) {
-        g2.setColor(Theme.INDIGO_DARK);
-        for (int i = 0; i < 4; i++) {
-            int stepW = 60 + i * 35;
-            int y = 45 + i * 24;
-            g2.drawRect(30, y, stepW, 20);
-        }
-        g2.setColor(new Color(0x33, 0x33, 0x33));
-        g2.fillRect(210, 118, 170, 38);
-        g2.setColor(Color.WHITE);
-        g2.setFont(Theme.FONT_SMALL);
-        g2.drawString("Groundwater Table", 240, 141);
-        g2.setColor(Theme.TEXT_MUTED);
-        g2.drawString("Terraced Steps (Passive Cooling)", 34, 155);
-    }
-
-    private void drawKintsugiDiagram(Graphics2D g2, int w, int h) {
-        g2.setColor(Theme.INDIGO_MID);
-        g2.fillArc(45, 45, 130, 95, 180, 180);
-        g2.setColor(Color.WHITE);
-        g2.setStroke(new BasicStroke(3f));
-        g2.drawLine(95, 92, 112, 114);
-        g2.drawLine(112, 114, 102, 138);
-        g2.setColor(Theme.TEXT_PRIMARY);
-        g2.setFont(Theme.FONT_SMALL);
-        g2.drawString("1. Ceramic Shard  ->  2. Urushi Sap Polymer  ->  3. Gold Dust Seam", 200, 96);
-        g2.setColor(Theme.TEXT_MUTED);
-        g2.drawString("Moisture-cured natural resin creates a durable, food-safe bond.", 200, 118);
-    }
-
-    private void drawKoraDiagram(Graphics2D g2, int w, int h) {
-        g2.setColor(Theme.SANDSTONE_BG);
-        g2.fillOval(45, 55, 90, 90);
-        g2.setColor(Theme.INDIGO_DARK);
-        g2.drawOval(45, 55, 90, 90);
-        g2.fillRect(130, 95, 160, 10);
-        g2.setColor(Theme.TERRACOTTA);
-        for (int i = 0; i < 6; i++) {
-            g2.drawLine(95, 80 + i * 8, 285, 96 + (i % 3) * 3);
-        }
-        g2.setColor(Theme.TEXT_PRIMARY);
-        g2.setFont(Theme.FONT_SMALL);
-        g2.drawString("Calabash Resonator + 21 Strings (11 Left / 10 Right)", 310, 95);
-        g2.setColor(Theme.TEXT_MUTED);
-        g2.drawString("Acoustic amplification of oral epics (Epic of Sundiata)", 310, 116);
-    }
-
-    private void drawQuipuDiagram(Graphics2D g2, int w, int h) {
-        g2.setColor(Theme.INDIGO_DARK);
-        g2.setStroke(new BasicStroke(3f));
-        g2.drawLine(35, 52, 340, 52);
-        int[] xs = {80, 150, 220};
-        String[] labels = {"100s", "10s", "1s"};
-        for (int i = 0; i < xs.length; i++) {
-            g2.setColor(Theme.TERRACOTTA);
-            g2.drawLine(xs[i], 52, xs[i], 140);
-            g2.setColor(Theme.INDIGO_DARK);
-            g2.fillOval(xs[i] - 6, 70 + i * 22, 12, 12);
-            g2.setColor(Theme.TEXT_PRIMARY);
-            g2.setFont(Theme.FONT_SMALL);
-            g2.drawString(labels[i], xs[i] + 10, 80 + i * 22);
-        }
-        g2.setColor(Theme.TEXT_MUTED);
-        g2.drawString("Base-10 Positional Place Value on Knotted Pendant Cords", 265, 102);
-    }
-
-    private void drawTessellationDiagram(Graphics2D g2, int w, int h) {
-        for (int row = 0; row < 3; row++) {
-            for (int col = 0; col < 5; col++) {
-                int x = 40 + col * 36;
-                int y = 45 + row * 36;
-                g2.setColor((row + col) % 2 == 0 ? Color.BLACK : Color.WHITE);
-                g2.fillRect(x, y, 32, 32);
+    private void drawPrimaryPicture(Graphics2D g2, int w, int h) {
+        switch (lesson.getId()) {
+            case "indus-stepwells" -> {
                 g2.setColor(Color.BLACK);
-                g2.drawRect(x, y, 32, 32);
+                for (int i = 0; i < 4; i++) {
+                    g2.drawRect(24, 40 + i * 24, 55 + i * 32, 20);
+                }
+                g2.fillRect(195, 114, Math.max(80, w - 215), 38);
+                g2.setColor(Color.WHITE);
+                g2.setFont(Theme.FONT_SMALL);
+                g2.drawString("Groundwater", 205, 138);
+            }
+            case "japanese-kintsugi" -> {
+                g2.setColor(new Color(0x22, 0x22, 0x22));
+                g2.fillArc(35, 42, 120, 90, 180, 180);
+                g2.setColor(Color.WHITE);
+                g2.setStroke(new BasicStroke(3f));
+                g2.drawLine(82, 86, 98, 108);
+                g2.drawLine(98, 108, 90, 130);
+                g2.setColor(Color.BLACK);
+                g2.setFont(Theme.FONT_SMALL);
+                g2.drawString("Mended Bowl Seam", 170, 95);
+            }
+            case "west-african-griots" -> {
+                g2.setColor(Theme.SANDSTONE_BG);
+                g2.fillOval(30, 50, 82, 82);
+                g2.setColor(Color.BLACK);
+                g2.drawOval(30, 50, 82, 82);
+                g2.fillRect(108, 86, 130, 10);
+                for (int i = 0; i < 5; i++) {
+                    g2.drawLine(72, 72 + i * 8, 234, 88 + (i % 3) * 3);
+                }
+                g2.setFont(Theme.FONT_SMALL);
+                g2.drawString("21-String Kora", 130, 138);
+            }
+            case "andes-quipu" -> {
+                g2.setStroke(new BasicStroke(3f));
+                g2.drawLine(25, 48, Math.max(220, w - 25), 48);
+                int[] xs = {65, 130, 195};
+                String[] lbl = {"100s", "10s", "1s"};
+                for (int i = 0; i < xs.length; i++) {
+                    g2.drawLine(xs[i], 48, xs[i], 138);
+                    g2.fillOval(xs[i] - 6, 66 + i * 20, 12, 12);
+                    g2.setFont(Theme.FONT_SMALL);
+                    g2.drawString(lbl[i], xs[i] + 10, 76 + i * 20);
+                }
+            }
+            case "alhambra-geometry" -> {
+                for (int r = 0; r < 3; r++) {
+                    for (int c = 0; c < 4; c++) {
+                        int x = 30 + c * 34;
+                        int y = 42 + r * 34;
+                        g2.setColor((r + c) % 2 == 0 ? Color.BLACK : Color.WHITE);
+                        g2.fillRect(x, y, 30, 30);
+                        g2.setColor(Color.BLACK);
+                        g2.drawRect(x, y, 30, 30);
+                    }
+                }
+            }
+            case "levant-mezze" -> {
+                g2.drawOval(35, 52, 90, 90);
+                g2.drawOval(55, 72, 50, 50);
+                g2.drawOval(145, 65, 65, 65);
+                g2.setFont(Theme.FONT_SMALL);
+                g2.drawString("Shared Mezze Table", 35, 158);
+            }
+            case "maori-whakairo" -> {
+                int[] px = {35, 105, 175};
+                int[] py = {125, 48, 125};
+                g2.drawPolygon(px, py, 3);
+                g2.drawRect(50, 125, 110, 22);
+                g2.setFont(Theme.FONT_SMALL);
+                g2.drawString("Wharenui Meeting House", 35, 162);
+            }
+            default -> {
+                g2.fillRect(65, 50, 65, 22);
+                g2.fillRect(45, 78, 105, 24);
+                g2.fillRect(25, 108, 145, 28);
+                g2.setFont(Theme.FONT_SMALL);
+                g2.drawString("3-Tiered Ofrenda", 35, 156);
             }
         }
-        g2.setColor(Theme.TEXT_PRIMARY);
-        g2.setFont(Theme.FONT_SMALL);
-        g2.drawString("17 Planar Wallpaper Symmetry Groups", 250, 88);
-        g2.setColor(Theme.TEXT_MUTED);
-        g2.drawString("Repeating polygons with rotation & reflection, zero gaps.", 250, 110);
     }
 
-    private void drawLevantDiagram(Graphics2D g2, int w, int h) {
-        String[] steps = {"Fresh Milk / Herbs", "Beneficial Fermentation", "Labneh & Za'atar"};
-        for (int i = 0; i < steps.length; i++) {
-            int x = 35 + i * 195;
-            g2.setColor(Theme.CARD_BG);
-            g2.fillRoundRect(x, 65, 165, 52, 10, 10);
-            g2.setColor(Theme.OLIVE_SUCCESS);
-            g2.drawRoundRect(x, 65, 165, 52, 10, 10);
-            g2.setColor(Theme.INDIGO_DARK);
-            g2.setFont(Theme.FONT_SMALL);
-            g2.drawString(steps[i], x + 14, 96);
-            if (i < 2) {
-                g2.drawString("->", x + 174, 96);
-            }
+    private void drawProcessPicture(Graphics2D g2, int w, int h) {
+        String[] steps = {"1. Observe", "2. Apply", "3. Preserve"};
+        int boxW = Math.max(70, (w - 60) / 3);
+        for (int i = 0; i < 3; i++) {
+            int x = 14 + i * (boxW + 14);
+            g2.setColor(i == 2 ? Color.BLACK : Theme.PARCHMENT_BG);
+            g2.fillRoundRect(x, 62, boxW, 54, 10, 10);
+            g2.setColor(Color.BLACK);
+            g2.drawRoundRect(x, 62, boxW, 54, 10, 10);
+            g2.setColor(i == 2 ? Color.WHITE : Color.BLACK);
+            g2.setFont(Theme.FONT_SMALL.deriveFont(Font.BOLD));
+            g2.drawString(steps[i], x + 10, 94);
         }
+        g2.setColor(Theme.TEXT_MUTED);
+        g2.setFont(Theme.FONT_SMALL);
+        g2.drawString(lesson.getOrigin(), 14, 145);
     }
 
-    private void drawWharenuiDiagram(Graphics2D g2, int w, int h) {
-        int[] px = {45, 115, 185};
-        int[] py = {130, 50, 130};
-        g2.setColor(Theme.TERRACOTTA);
-        g2.drawPolygon(px, py, 3);
-        g2.drawRect(60, 130, 110, 22);
-        g2.setColor(Theme.TEXT_PRIMARY);
+    private void drawTextbookPicture(Graphics2D g2, int w, int h) {
+        g2.setColor(Theme.SANDSTONE_BG);
+        g2.fillRoundRect(16, 44, w - 32, 46, 8, 8);
+        g2.setColor(Color.BLACK);
+        g2.drawRoundRect(16, 44, w - 32, 46, 8, 8);
+        g2.setFont(Theme.FONT_SMALL.deriveFont(Font.BOLD));
+        g2.drawString(lesson.getSchoolSubject().getDisplayName(), 26, 64);
         g2.setFont(Theme.FONT_SMALL);
-        g2.drawString("Ridgepole (Spine)  •  Rafters (Ribs)  •  Carved Panels (Whakapapa)", 215, 92);
-        g2.setColor(Theme.TEXT_MUTED);
-        g2.drawString("Architecture encodes tribal genealogy and ancestral storytelling.", 215, 114);
-    }
+        g2.drawString(lesson.getSchoolTopicTitle(), 26, 82);
 
-    private void drawOfrendaDiagram(Graphics2D g2, int w, int h) {
-        g2.setColor(Theme.TERRACOTTA);
-        g2.fillRect(75, 55, 70, 22);
-        g2.fillRect(55, 82, 110, 24);
-        g2.fillRect(35, 112, 150, 28);
-        g2.setColor(Theme.TEXT_PRIMARY);
-        g2.setFont(Theme.FONT_SMALL);
-        g2.drawString("3-Tiered Ofrenda: Earth • Wind • Fire • Water", 215, 88);
-        g2.setColor(Theme.TEXT_MUTED);
-        g2.drawString("Cempasúchil marigolds & folk art honor Mesoamerican heritage.", 215, 110);
+        g2.drawRoundRect(16, 104, w - 32, 46, 8, 8);
+        g2.drawString("Textbook Link:", 26, 123);
+        String ch = lesson.getTextbookChapter();
+        g2.drawString(ch.length() > 36 ? ch.substring(0, 36) + "..." : ch, 26, 140);
     }
 }

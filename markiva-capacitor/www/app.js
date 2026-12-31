@@ -689,6 +689,7 @@ function renderHomePage(container) {
     const card = document.createElement("article");
     card.className = "lesson-card";
     card.innerHTML = `
+      <div class="card-thumb">${getTopicPictureSvg(lesson, 0)}</div>
       <div class="badge-row">
         <span class="badge badge-subject">${lesson.schoolSubject}</span>
         <span class="badge badge-region">${lesson.textbookChapter}</span>
@@ -756,7 +757,8 @@ function renderTextbookHelper(container) {
       const card = document.createElement("article");
       card.className = "lesson-card";
       card.innerHTML = `
-        <div class="badge-row">
+        <div class="card-thumb">${getTopicPictureSvg(lesson, 0)}</div>
+      <div class="badge-row">
           <span class="badge badge-subject">${lesson.schoolSubject}</span>
           <span class="badge badge-region">${lesson.textbookChapter}</span>
         </div>
@@ -840,6 +842,7 @@ function renderLessonList(container, bookmarksOnly) {
     const card = document.createElement("article");
     card.className = "lesson-card";
     card.innerHTML = `
+      <div class="card-thumb">${getTopicPictureSvg(lesson, 0)}</div>
       <div class="badge-row">
         <span class="badge badge-region">${lesson.region}</span>
         <span class="badge badge-subject">${lesson.schoolSubject}</span>
@@ -868,22 +871,84 @@ function renderLessonList(container, bookmarksOnly) {
   });
 }
 
+function getTopicPictureSvg(lesson, index) {
+  if (index === 0) {
+    const artByLesson = {
+      "indus-stepwells": `
+        <rect x="18" y="18" width="50" height="14" fill="#fff" stroke="#000"/><rect x="18" y="34" width="85" height="14" fill="#fff" stroke="#000"/><rect x="18" y="50" width="120" height="14" fill="#fff" stroke="#000"/>
+        <rect x="150" y="42" width="110" height="36" fill="#000"/><text x="205" y="64" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">Groundwater</text>`,
+      "japanese-kintsugi": `
+        <path d="M50,25 A55,50 0 0,0 160,25 Z" fill="#1a1a1a" stroke="#000"/>
+        <polyline points="100,25 112,48 102,72" fill="none" stroke="#fff" stroke-width="3"/>
+        <text x="215" y="52" text-anchor="middle" font-size="10" fill="#000" font-weight="700">Urushi + Gold Seam</text>`,
+      "west-african-griots": `
+        <circle cx="70" cy="48" r="28" fill="#e6e6e6" stroke="#000" stroke-width="2"/>
+        <rect x="96" y="44" width="110" height="8" fill="#000"/>
+        <line x1="70" y1="30" x2="206" y2="45" stroke="#000"/><line x1="70" y1="40" x2="206" y2="47" stroke="#000"/><line x1="70" y1="50" x2="206" y2="49" stroke="#000"/>
+        <text x="245" y="52" text-anchor="middle" font-size="10" fill="#000" font-weight="700">21-String Kora</text>`,
+      "andes-quipu": `
+        <line x1="25" y1="22" x2="255" y2="22" stroke="#000" stroke-width="3"/>
+        <line x1="70" y1="22" x2="70" y2="78" stroke="#000" stroke-width="1.5"/><circle cx="70" cy="36" r="5" fill="#000"/><text x="86" y="40" font-size="9" fill="#000">100s</text>
+        <line x1="140" y1="22" x2="140" y2="78" stroke="#000" stroke-width="1.5"/><circle cx="140" cy="50" r="5" fill="#000"/><text x="156" y="54" font-size="9" fill="#000">10s</text>
+        <line x1="210" y1="22" x2="210" y2="78" stroke="#000" stroke-width="1.5"/><circle cx="210" cy="66" r="5" fill="#000"/><text x="226" y="70" font-size="9" fill="#000">1s</text>`,
+      "alhambra-geometry": `
+        <rect x="40" y="16" width="24" height="24" fill="#000"/><rect x="64" y="16" width="24" height="24" fill="#fff" stroke="#000"/><rect x="88" y="16" width="24" height="24" fill="#000"/>
+        <rect x="40" y="40" width="24" height="24" fill="#fff" stroke="#000"/><rect x="64" y="40" width="24" height="24" fill="#000"/><rect x="88" y="40" width="24" height="24" fill="#fff" stroke="#000"/>
+        <text x="200" y="46" text-anchor="middle" font-size="10" fill="#000" font-weight="700">17 Symmetry Groups</text>`,
+      "levant-mezze": `
+        <circle cx="75" cy="48" r="28" fill="#fff" stroke="#000" stroke-width="2"/><circle cx="75" cy="48" r="14" fill="#e6e6e6" stroke="#000"/>
+        <circle cx="145" cy="48" r="22" fill="#fff" stroke="#000" stroke-width="2"/>
+        <text x="228" y="52" text-anchor="middle" font-size="10" fill="#000" font-weight="700">Shared Mezze</text>`,
+      "maori-whakairo": `
+        <polygon points="45,70 95,18 145,70" fill="#fff" stroke="#000" stroke-width="2"/>
+        <rect x="58" y="70" width="74" height="16" fill="#000"/>
+        <text x="215" y="52" text-anchor="middle" font-size="10" fill="#000" font-weight="700">Wharenui House</text>`,
+      "dia-de-muertos": `
+        <rect x="75" y="18" width="50" height="16" fill="#000"/><rect x="58" y="38" width="84" height="18" fill="#444"/><rect x="40" y="60" width="120" height="20" fill="#000"/>
+        <text x="222" y="52" text-anchor="middle" font-size="10" fill="#000" font-weight="700">3-Tier Ofrenda</text>`
+    };
+    return `<svg viewBox="0 0 280 92" width="100%" height="88" role="img" aria-label="${lesson.title} illustration">${artByLesson[lesson.id] || ""}</svg>`;
+  }
+  if (index === 1) {
+    return `
+      <svg viewBox="0 0 280 92" width="100%" height="88" role="img" aria-label="How it works">
+        <rect x="8" y="24" width="76" height="42" rx="6" fill="#f4f4f4" stroke="#000"/>
+        <text x="46" y="49" text-anchor="middle" font-size="10" font-weight="700" fill="#000">1. Observe</text>
+        <line x1="84" y1="45" x2="100" y2="45" stroke="#000" stroke-width="2"/>
+        <rect x="100" y="24" width="76" height="42" rx="6" fill="#e6e6e6" stroke="#000"/>
+        <text x="138" y="49" text-anchor="middle" font-size="10" font-weight="700" fill="#000">2. Apply</text>
+        <line x1="176" y1="45" x2="192" y2="45" stroke="#000" stroke-width="2"/>
+        <rect x="192" y="24" width="80" height="42" rx="6" fill="#000" stroke="#000"/>
+        <text x="232" y="49" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">3. Master</text>
+      </svg>`;
+  }
+  return `
+    <svg viewBox="0 0 280 92" width="100%" height="88" role="img" aria-label="${lesson.schoolTopic}">
+      <rect x="8" y="10" width="264" height="32" rx="6" fill="#000"/>
+      <text x="140" y="30" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">${lesson.schoolSubject}</text>
+      <rect x="8" y="50" width="264" height="32" rx="6" fill="#f4f4f4" stroke="#000"/>
+      <text x="140" y="70" text-anchor="middle" font-size="10" font-weight="700" fill="#000">${lesson.schoolTopic}</text>
+    </svg>`;
+}
+
 function buildDiagramSvg(lesson) {
   return `
     <div class="diagram-box">
-      <div class="diagram-title">Visual School Topic: ${lesson.schoolTopic}</div>
-      <svg viewBox="0 0 360 110" width="100%" height="105" role="img" aria-label="${lesson.schoolTopic}">
-        <rect x="4" y="6" width="104" height="44" rx="8" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
-        <text x="56" y="32" text-anchor="middle" font-size="10" font-weight="700" fill="#000000">${lesson.schoolSubject}</text>
-        <line x1="108" y1="28" x2="128" y2="28" stroke="#000000" stroke-width="2"/>
-        <rect x="128" y="6" width="104" height="44" rx="8" fill="#f4f4f4" stroke="#000000" stroke-width="1.5"/>
-        <text x="180" y="32" text-anchor="middle" font-size="10" font-weight="700" fill="#000000">${lesson.region}</text>
-        <line x1="232" y1="28" x2="252" y2="28" stroke="#000000" stroke-width="2"/>
-        <rect x="252" y="6" width="104" height="44" rx="8" fill="#000000" stroke="#000000" stroke-width="1.5"/>
-        <text x="304" y="32" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">${lesson.era.slice(0, 16)}</text>
-        <rect x="4" y="62" width="352" height="38" rx="8" fill="#e6e6e6" stroke="#000000"/>
-        <text x="180" y="85" text-anchor="middle" font-size="10" font-weight="700" fill="#000000">${lesson.schoolTopic}</text>
-      </svg>
+      <div class="diagram-title">Visual Picture Gallery: ${lesson.schoolTopic}</div>
+      <div class="picture-gallery">
+        <div class="picture-card">
+          ${getTopicPictureSvg(lesson, 0)}
+          <div class="picture-caption">Fig 1: Heritage Structure (${lesson.origin})</div>
+        </div>
+        <div class="picture-card">
+          ${getTopicPictureSvg(lesson, 1)}
+          <div class="picture-caption">Fig 2: How It Works</div>
+        </div>
+        <div class="picture-card">
+          ${getTopicPictureSvg(lesson, 2)}
+          <div class="picture-caption">Fig 3: Textbook Concept (${lesson.schoolSubject})</div>
+        </div>
+      </div>
     </div>
   `;
 }

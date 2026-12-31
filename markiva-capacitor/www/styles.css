@@ -206,6 +206,41 @@ select {
   padding: 12px;
 }
 
+.picture-gallery {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+@media (min-width: 600px) {
+  .picture-gallery {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.picture-card {
+  background: #ffffff;
+  border: 1px solid #000000;
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.picture-caption {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #000000;
+  margin-top: 6px;
+}
+
+.card-thumb {
+  margin-bottom: 10px;
+  border: 1px solid #000000;
+  border-radius: 10px;
+  background: #ffffff;
+  padding: 6px;
+}
+
 .diagram-title {
   font-size: 0.78rem;
   font-weight: 700;
