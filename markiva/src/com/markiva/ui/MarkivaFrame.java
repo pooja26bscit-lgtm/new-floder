@@ -842,13 +842,14 @@ public class MarkivaFrame extends JFrame {
         articleCard.add(buildTextbookCompanionBox(lesson));
         articleCard.add(Box.createVerticalStrut(12));
 
-        JPanel pictureGallery = new JPanel(new GridLayout(1, 3, 10, 0));
+        JPanel pictureGallery = new JPanel(new GridLayout(2, 2, 10, 10));
         pictureGallery.setOpaque(false);
         pictureGallery.setAlignmentX(Component.LEFT_ALIGNMENT);
-        pictureGallery.setMaximumSize(new Dimension(Integer.MAX_VALUE, 180));
+        pictureGallery.setMaximumSize(new Dimension(Integer.MAX_VALUE, 365));
         pictureGallery.add(new VisualDiagramPanel(lesson, 0));
         pictureGallery.add(new VisualDiagramPanel(lesson, 1));
         pictureGallery.add(new VisualDiagramPanel(lesson, 2));
+        pictureGallery.add(new VisualDiagramPanel(lesson, 3));
 
         articleCard.add(pictureGallery);
         articleCard.add(Box.createVerticalStrut(14));
