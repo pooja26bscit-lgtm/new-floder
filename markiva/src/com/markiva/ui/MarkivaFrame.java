@@ -3,6 +3,7 @@ package com.markiva.ui;
 import com.markiva.model.HeritageCategory;
 import com.markiva.model.HeritageRegion;
 import com.markiva.model.LearnerProgress;
+import com.markiva.model.LearningClass;
 import com.markiva.model.Lesson;
 import com.markiva.model.Lesson.LessonSection;
 import com.markiva.model.QuizQuestion;
@@ -15,6 +16,7 @@ import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.ButtonGroup;
 import javax.swing.JButton;
+import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -63,6 +65,7 @@ public class MarkivaFrame extends JFrame {
     // Sidebar status labels
     private JLabel sidebarLearnerLabel;
     private JLabel sidebarEmailLabel;
+    private JLabel sidebarClassLabel;
     private JLabel sidebarRankLabel;
     private JLabel sidebarXpLabel;
 
@@ -78,6 +81,7 @@ public class MarkivaFrame extends JFrame {
     private JTextField searchField;
     private JComboBox<HeritageRegion> regionCombo;
     private JComboBox<HeritageCategory> categoryCombo;
+    private JCheckBox myClassOnlyCheck;
     private JPanel lessonListContainer;
     private boolean showingBookmarksOnly = false;
 
@@ -146,7 +150,7 @@ public class MarkivaFrame extends JFrame {
                 BorderFactory.createLineBorder(Theme.GOLD, 2),
                 BorderFactory.createEmptyBorder(28, 32, 28, 32)
         ));
-        card.setPreferredSize(new Dimension(430, 440));
+        card.setPreferredSize(new Dimension(430, 510));
 
         JLabel brand = new JLabel("MARKIVA");
         brand.setFont(Theme.FONT_BRAND);
@@ -178,6 +182,12 @@ public class MarkivaFrame extends JFrame {
         passwordField.setMaximumSize(new Dimension(Integer.MAX_VALUE, 36));
         passwordField.setAlignmentX(Component.LEFT_ALIGNMENT);
 
+        JComboBox<LearningClass> classCombo = new JComboBox<>(LearningClass.values());
+        classCombo.setSelectedItem(service.getProgress().getLearningClass());
+        classCombo.setFont(Theme.FONT_BODY);
+        classCombo.setMaximumSize(new Dimension(Integer.MAX_VALUE, 36));
+        classCombo.setAlignmentX(Component.LEFT_ALIGNMENT);
+
         JLabel errorLabel = new JLabel(" ");
         errorLabel.setFont(Theme.FONT_SMALL);
         errorLabel.setForeground(Theme.TERRACOTTA);
@@ -191,7 +201,8 @@ public class MarkivaFrame extends JFrame {
             AuthService.ValidationResult res = service.login(
                     nameField.getText(),
                     emailField.getText(),
-                    new String(passwordField.getPassword())
+                    new String(passwordField.getPassword()),
+                    (LearningClass) classCombo.getSelectedItem()
             );
             if (!res.isValid()) {
                 errorLabel.setText(res.getMessage());
@@ -224,6 +235,10 @@ public class MarkivaFrame extends JFrame {
         card.add(fieldLabel("Password * (min 6 characters)"));
         card.add(Box.createVerticalStrut(4));
         card.add(passwordField);
+        card.add(Box.createVerticalStrut(12));
+        card.add(fieldLabel("Which Class Are You Learning? *"));
+        card.add(Box.createVerticalStrut(4));
+        card.add(classCombo);
         card.add(Box.createVerticalStrut(10));
         card.add(errorLabel);
         card.add(Box.createVerticalStrut(10));
@@ -294,6 +309,10 @@ public class MarkivaFrame extends JFrame {
         sidebarEmailLabel.setFont(Theme.FONT_SMALL);
         sidebarEmailLabel.setForeground(new Color(0xB8, 0xC2, 0xD0));
 
+        sidebarClassLabel = new JLabel("");
+        sidebarClassLabel.setFont(Theme.FONT_SMALL);
+        sidebarClassLabel.setForeground(Theme.GOLD);
+
         sidebarRankLabel = new JLabel("Apprentice Traveler");
         sidebarRankLabel.setFont(Theme.FONT_SMALL);
         sidebarRankLabel.setForeground(new Color(0xD4, 0xDB, 0xE5));
@@ -312,6 +331,8 @@ public class MarkivaFrame extends JFrame {
         profileCard.add(sidebarLearnerLabel);
         profileCard.add(Box.createVerticalStrut(2));
         profileCard.add(sidebarEmailLabel);
+        profileCard.add(Box.createVerticalStrut(2));
+        profileCard.add(sidebarClassLabel);
         profileCard.add(Box.createVerticalStrut(4));
         profileCard.add(sidebarRankLabel);
         profileCard.add(Box.createVerticalStrut(6));
@@ -389,11 +410,17 @@ public class MarkivaFrame extends JFrame {
         categoryCombo.setFont(Theme.FONT_BODY);
         categoryCombo.addActionListener(e -> refreshLessonList());
 
+        myClassOnlyCheck = new JCheckBox("My Class Only");
+        myClassOnlyCheck.setFont(Theme.FONT_SMALL);
+        myClassOnlyCheck.setOpaque(false);
+        myClassOnlyCheck.addActionListener(e -> refreshLessonList());
+
         JButton clearBtn = Theme.secondaryButton("Reset");
         clearBtn.addActionListener(e -> {
             searchField.setText("");
             regionCombo.setSelectedItem(HeritageRegion.ALL);
             categoryCombo.setSelectedItem(HeritageCategory.ALL);
+            myClassOnlyCheck.setSelected(false);
         });
 
         filterBarPanel.add(new JLabel("Search:"));
@@ -402,6 +429,7 @@ public class MarkivaFrame extends JFrame {
         filterBarPanel.add(regionCombo);
         filterBarPanel.add(new JLabel("Topic:"));
         filterBarPanel.add(categoryCombo);
+        filterBarPanel.add(myClassOnlyCheck);
         filterBarPanel.add(clearBtn);
 
         header.add(filterBarPanel, BorderLayout.CENTER);
@@ -486,8 +514,25 @@ public class MarkivaFrame extends JFrame {
         String query = searchField.getText();
         HeritageRegion region = (HeritageRegion) regionCombo.getSelectedItem();
         HeritageCategory category = (HeritageCategory) categoryCombo.getSelectedItem();
+        boolean myClassOnly = myClassOnlyCheck.isSelected();
+        LearningClass activeClass = service.getProgress().getLearningClass();
 
-        List<Lesson> lessons = service.searchLessons(query, region, category, showingBookmarksOnly);
+        JPanel classBanner = new JPanel(new BorderLayout());
+        classBanner.setBackground(Theme.SANDSTONE_BG);
+        classBanner.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(Theme.GOLD, 1),
+                BorderFactory.createEmptyBorder(10, 14, 10, 14)
+        ));
+        classBanner.setMaximumSize(new Dimension(Integer.MAX_VALUE, 54));
+        JLabel bannerText = new JLabel(
+                "Tailored for " + activeClass.getDisplayName() + " — " + activeClass.getFocusNote());
+        bannerText.setFont(Theme.FONT_SMALL.deriveFont(Font.BOLD));
+        bannerText.setForeground(Theme.INDIGO_DARK);
+        classBanner.add(bannerText, BorderLayout.CENTER);
+        lessonListContainer.add(classBanner);
+        lessonListContainer.add(Box.createVerticalStrut(12));
+
+        List<Lesson> lessons = service.searchLessons(query, region, category, showingBookmarksOnly, myClassOnly);
         if (lessons.isEmpty()) {
             JPanel emptyPanel = new JPanel(new BorderLayout());
             emptyPanel.setBackground(Theme.CARD_BG);
@@ -526,6 +571,9 @@ public class MarkivaFrame extends JFrame {
         topBadges.add(Theme.badgeLabel(lesson.getRegion().getDisplayName(), Theme.SANDSTONE_BG, Theme.INDIGO_DARK));
         topBadges.add(Theme.badgeLabel(lesson.getCategory().getDisplayName(), new Color(0xF6, 0xE7, 0xE4), Theme.TERRACOTTA));
         topBadges.add(Theme.badgeLabel(lesson.getEstimatedMinutes() + " min read", Theme.PARCHMENT_BG, Theme.TEXT_MUTED));
+        if (lesson.getRecommendedClass() == progress.getLearningClass()) {
+            topBadges.add(Theme.badgeLabel("Recommended for Your Class", new Color(0xFB, 0xF1, 0xDC), Theme.GOLD));
+        }
         if (completed) {
             topBadges.add(Theme.badgeLabel("Completed", Theme.OLIVE_SOFT, Theme.OLIVE_SUCCESS));
         }
@@ -1019,6 +1067,7 @@ public class MarkivaFrame extends JFrame {
         LearnerProgress p = service.getProgress();
         sidebarLearnerLabel.setText(p.getLearnerName());
         sidebarEmailLabel.setText(p.getLearnerEmail());
+        sidebarClassLabel.setText(p.getLearningClass().getDisplayName());
         sidebarRankLabel.setText(p.getRankTitle());
         sidebarXpLabel.setText(p.getTotalXp() + " XP");
     }

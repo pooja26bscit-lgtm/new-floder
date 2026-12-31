@@ -4,6 +4,7 @@ import com.markiva.data.CurriculumRepository;
 import com.markiva.model.HeritageCategory;
 import com.markiva.model.HeritageRegion;
 import com.markiva.model.LearnerProgress;
+import com.markiva.model.LearningClass;
 import com.markiva.model.Lesson;
 import com.markiva.model.QuizQuestion;
 import com.markiva.service.LearningService;
@@ -80,19 +81,25 @@ public final class MarkivaTest {
         require(result.getXpEarned() == expectedCorrect * LearningService.XP_PER_CORRECT_ANSWER,
                 "Unexpected quiz XP");
 
-        // 5. Mandatory Login & Logout validation
-        require(!service.login("", "a@b.com", "secret123").isValid(), "Blank name should fail login");
-        require(!service.login("Aarav", "not-an-email", "secret123").isValid(), "Invalid email should fail login");
-        require(!service.login("Aarav", "aarav@example.com", "123").isValid(), "Short password should fail login");
-        require(service.login("Aarav", "aarav@example.com", "secret123").isValid(), "Valid login should succeed");
+        // 5. Mandatory Login & LearningClass validation
+        require(!service.login("", "a@b.com", "secret123", LearningClass.HIGH).isValid(), "Blank name should fail login");
+        require(!service.login("Aarav", "not-an-email", "secret123", LearningClass.HIGH).isValid(), "Invalid email should fail login");
+        require(!service.login("Aarav", "aarav@example.com", "123", LearningClass.HIGH).isValid(), "Short password should fail login");
+        require(!service.login("Aarav", "aarav@example.com", "secret123", null).isValid(), "Null class should fail login");
+        require(service.login("Aarav", "aarav@example.com", "secret123", LearningClass.HIGH).isValid(), "Valid login should succeed");
         require(service.getProgress().isLoggedIn(), "Learner should be logged in");
         require("aarav@example.com".equals(service.getProgress().getLearnerEmail()), "Email should be saved");
+        require(service.getProgress().getLearningClass() == LearningClass.HIGH, "Learning class should be saved");
+
+        List<Lesson> highClassOnly = service.searchLessons("", HeritageRegion.ALL, HeritageCategory.ALL, false, true);
+        require(highClassOnly.size() == 2, "Expected 2 tailored lessons for High School class, found " + highClassOnly.size());
 
         // 6. Persistence round-trip
         ProgressStorage reloadedStorage = new ProgressStorage(storageFile);
         LearnerProgress reloaded = reloadedStorage.load();
         require("Aarav".equals(reloaded.getLearnerName()), "Learner name did not persist");
         require("aarav@example.com".equals(reloaded.getLearnerEmail()), "Learner email did not persist");
+        require(reloaded.getLearningClass() == LearningClass.HIGH, "Learning class did not persist");
         require(reloaded.isLoggedIn(), "Login state did not persist");
         require(reloaded.isCompleted("indus-stepwells"), "Completed lesson did not persist");
         require(reloaded.isBookmarked("indus-stepwells"), "Bookmarked lesson did not persist");

@@ -4,6 +4,7 @@ import com.markiva.data.CurriculumRepository;
 import com.markiva.model.HeritageCategory;
 import com.markiva.model.HeritageRegion;
 import com.markiva.model.LearnerProgress;
+import com.markiva.model.LearningClass;
 import com.markiva.model.Lesson;
 import com.markiva.model.QuizQuestion;
 
@@ -48,15 +49,27 @@ public class LearningService {
             HeritageRegion region,
             HeritageCategory category,
             boolean bookmarkedOnly) {
+        return searchLessons(query, region, category, bookmarkedOnly, false);
+    }
+
+    public List<Lesson> searchLessons(
+            String query,
+            HeritageRegion region,
+            HeritageCategory category,
+            boolean bookmarkedOnly,
+            boolean myClassOnly) {
         String normalized = query == null ? "" : query.trim().toLowerCase(Locale.ROOT);
         HeritageRegion targetRegion = region == null ? HeritageRegion.ALL : region;
         HeritageCategory targetCategory = category == null ? HeritageCategory.ALL : category;
+        LearningClass activeClass = progress.getLearningClass();
 
         return repository.getLessons().stream()
                 .filter(lesson -> targetRegion == HeritageRegion.ALL || lesson.getRegion() == targetRegion)
                 .filter(lesson -> targetCategory == HeritageCategory.ALL || lesson.getCategory() == targetCategory)
                 .filter(lesson -> !bookmarkedOnly || progress.isBookmarked(lesson.getId()))
+                .filter(lesson -> !myClassOnly || lesson.getRecommendedClass() == activeClass)
                 .filter(lesson -> matchesQuery(lesson, normalized))
+                .sorted((a, b) -> Boolean.compare(b.getRecommendedClass() == activeClass, a.getRecommendedClass() == activeClass))
                 .collect(Collectors.toList());
     }
 
@@ -128,13 +141,14 @@ public class LearningService {
         storage.save(progress);
     }
 
-    public AuthService.ValidationResult login(String name, String email, String password) {
-        AuthService.ValidationResult result = AuthService.validateLogin(name, email, password);
+    public AuthService.ValidationResult login(String name, String email, String password, LearningClass learningClass) {
+        AuthService.ValidationResult result = AuthService.validateLogin(name, email, password, learningClass);
         if (!result.isValid()) {
             return result;
         }
         progress.setLearnerName(name.trim());
         progress.setLearnerEmail(email.trim());
+        progress.setLearningClass(learningClass);
         progress.setLoggedIn(true);
         storage.save(progress);
         return result;

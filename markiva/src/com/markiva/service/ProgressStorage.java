@@ -1,6 +1,7 @@
 package com.markiva.service;
 
 import com.markiva.model.LearnerProgress;
+import com.markiva.model.LearningClass;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -18,6 +19,7 @@ import java.util.Properties;
 public class ProgressStorage {
     private static final String KEY_LEARNER_NAME = "learnerName";
     private static final String KEY_LEARNER_EMAIL = "learnerEmail";
+    private static final String KEY_LEARNING_CLASS = "learningClass";
     private static final String KEY_LOGGED_IN = "loggedIn";
     private static final String KEY_TOTAL_XP = "totalXp";
     private static final String KEY_COMPLETED = "completedLessons";
@@ -56,6 +58,12 @@ public class ProgressStorage {
             progress.setLearnerName(name);
         }
         progress.setLearnerEmail(props.getProperty(KEY_LEARNER_EMAIL, ""));
+        try {
+            String rawClass = props.getProperty(KEY_LEARNING_CLASS, LearningClass.MIDDLE.name());
+            progress.setLearningClass(LearningClass.valueOf(rawClass));
+        } catch (IllegalArgumentException ignored) {
+            progress.setLearningClass(LearningClass.MIDDLE);
+        }
         progress.setLoggedIn(Boolean.parseBoolean(props.getProperty(KEY_LOGGED_IN, "false")));
 
         String xpRaw = props.getProperty(KEY_TOTAL_XP, "0");
@@ -86,6 +94,7 @@ public class ProgressStorage {
         Properties props = new Properties();
         props.setProperty(KEY_LEARNER_NAME, progress.getLearnerName());
         props.setProperty(KEY_LEARNER_EMAIL, progress.getLearnerEmail());
+        props.setProperty(KEY_LEARNING_CLASS, progress.getLearningClass().name());
         props.setProperty(KEY_LOGGED_IN, String.valueOf(progress.isLoggedIn()));
         props.setProperty(KEY_TOTAL_XP, String.valueOf(progress.getTotalXp()));
         props.setProperty(KEY_COMPLETED, String.join(",", progress.getCompletedLessonIds()));

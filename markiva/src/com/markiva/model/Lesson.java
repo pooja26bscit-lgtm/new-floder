@@ -12,6 +12,7 @@ public class Lesson {
     private final String subtitle;
     private final HeritageRegion region;
     private final HeritageCategory category;
+    private final LearningClass recommendedClass;
     private final String era;
     private final String origin;
     private final int estimatedMinutes;
@@ -25,6 +26,7 @@ public class Lesson {
             String subtitle,
             HeritageRegion region,
             HeritageCategory category,
+            LearningClass recommendedClass,
             String era,
             String origin,
             int estimatedMinutes,
@@ -36,6 +38,7 @@ public class Lesson {
         this.subtitle = subtitle;
         this.region = region;
         this.category = category;
+        this.recommendedClass = recommendedClass;
         this.era = era;
         this.origin = origin;
         this.estimatedMinutes = estimatedMinutes;
@@ -62,6 +65,10 @@ public class Lesson {
 
     public HeritageCategory getCategory() {
         return category;
+    }
+
+    public LearningClass getRecommendedClass() {
+        return recommendedClass;
     }
 
     public String getEra() {

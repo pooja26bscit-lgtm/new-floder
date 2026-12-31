@@ -12,6 +12,7 @@ import java.util.Set;
 public class LearnerProgress {
     private String learnerName;
     private String learnerEmail;
+    private LearningClass learningClass;
     private boolean loggedIn;
     private final Set<String> completedLessonIds;
     private final Set<String> bookmarkedLessonIds;
@@ -21,6 +22,7 @@ public class LearnerProgress {
     public LearnerProgress(String learnerName) {
         this.learnerName = learnerName;
         this.learnerEmail = "";
+        this.learningClass = LearningClass.MIDDLE;
         this.loggedIn = false;
         this.completedLessonIds = new HashSet<>();
         this.bookmarkedLessonIds = new HashSet<>();
@@ -44,6 +46,16 @@ public class LearnerProgress {
 
     public void setLearnerEmail(String learnerEmail) {
         this.learnerEmail = learnerEmail == null ? "" : learnerEmail.trim();
+    }
+
+    public LearningClass getLearningClass() {
+        return learningClass;
+    }
+
+    public void setLearningClass(LearningClass learningClass) {
+        if (learningClass != null) {
+            this.learningClass = learningClass;
+        }
     }
 
     public boolean isLoggedIn() {

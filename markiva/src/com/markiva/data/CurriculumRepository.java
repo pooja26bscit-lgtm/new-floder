@@ -2,6 +2,7 @@ package com.markiva.data;
 
 import com.markiva.model.HeritageCategory;
 import com.markiva.model.HeritageRegion;
+import com.markiva.model.LearningClass;
 import com.markiva.model.Lesson;
 import com.markiva.model.Lesson.LessonSection;
 import com.markiva.model.QuizQuestion;
@@ -40,6 +41,7 @@ public final class CurriculumRepository {
                 "Rani ki Vav and the Sacred Geometry of Water",
                 HeritageRegion.ASIA,
                 HeritageCategory.ARCHITECTURE,
+                LearningClass.HIGH,
                 "11th Century CE",
                 "Patan, Gujarat, India",
                 8,
@@ -68,6 +70,7 @@ public final class CurriculumRepository {
                 "Mending Broken Ceramics with Lacquer and Gold",
                 HeritageRegion.ASIA,
                 HeritageCategory.CRAFTS_TEXTILES,
+                LearningClass.MIDDLE,
                 "15th Century – Present",
                 "Kyoto & Honshu, Japan",
                 6,
@@ -96,6 +99,7 @@ public final class CurriculumRepository {
                 "Oral History, Genealogy, and the Kora",
                 HeritageRegion.AFRICA,
                 HeritageCategory.LITERATURE_SCRIPTS,
+                LearningClass.COLLEGE,
                 "13th Century – Present",
                 "Mali, Senegal, Guinea & The Gambia",
                 7,
@@ -124,6 +128,7 @@ public final class CurriculumRepository {
                 "Tactile Information Systems of the Inca Empire",
                 HeritageRegion.AMERICAS,
                 HeritageCategory.LITERATURE_SCRIPTS,
+                LearningClass.COLLEGE,
                 "c. 1400 – 1532 CE (and earlier Wari precedents)",
                 "Cusco & Andean South America",
                 7,
@@ -152,6 +157,7 @@ public final class CurriculumRepository {
                 "Mathematics, Light, and Poetry in Nasrid Granada",
                 HeritageRegion.EUROPE,
                 HeritageCategory.ARCHITECTURE,
+                LearningClass.HIGH,
                 "13th – 14th Century CE",
                 "Granada, Spain",
                 8,
@@ -180,6 +186,7 @@ public final class CurriculumRepository {
                 "Bread, Olive Oil, and Shared Tables Across the Eastern Mediterranean",
                 HeritageRegion.MIDDLE_EAST,
                 HeritageCategory.CULINARY_TRADITIONS,
+                LearningClass.PRIMARY,
                 "Ancient – Present",
                 "Lebanon, Syria, Jordan & Palestine",
                 6,
@@ -208,6 +215,7 @@ public final class CurriculumRepository {
                 "Carved Whakapapa and Living Performance in Aotearoa",
                 HeritageRegion.OCEANIA,
                 HeritageCategory.PERFORMING_ARTS,
+                LearningClass.MIDDLE,
                 "Pre-European – Present",
                 "Aotearoa (New Zealand)",
                 7,
@@ -236,6 +244,7 @@ public final class CurriculumRepository {
                 "Ofrendas, Marigolds, and Mesoamerican Remembrance",
                 HeritageRegion.AMERICAS,
                 HeritageCategory.FESTIVALS_RITUALS,
+                LearningClass.PRIMARY,
                 "Pre-Hispanic Roots – Present",
                 "Mexico & Mesoamerica",
                 6,

@@ -22,6 +22,15 @@
         <label class="field-label" for="loginPassword">Password * (min 6 characters)</label>
         <input type="password" id="loginPassword" class="search-input" placeholder="Enter password" required />
 
+        <label class="field-label" for="loginClass">Which Class Are You Learning? *</label>
+        <select id="loginClass" required>
+          <option value="">-- Select your class --</option>
+          <option value="PRIMARY">Primary (Classes 1–5)</option>
+          <option value="MIDDLE">Middle School (Classes 6–8)</option>
+          <option value="HIGH">High School (Classes 9–12)</option>
+          <option value="COLLEGE">College &amp; Adult Learner</option>
+        </select>
+
         <p id="loginError" class="login-error" aria-live="polite"></p>
         <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 8px;">Login to Markiva</button>
       </form>
@@ -50,6 +59,10 @@
           <select id="regionSelect" aria-label="Filter by region"></select>
           <select id="categorySelect" aria-label="Filter by topic"></select>
         </div>
+        <label class="class-toggle">
+          <input type="checkbox" id="myClassOnlyToggle" />
+          <span>Show lessons tailored for my class only</span>
+        </label>
       </div>
     </header>
 

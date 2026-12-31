@@ -2,6 +2,13 @@ const STORAGE_KEY = "markiva_learner_progress_v1";
 const XP_PER_LESSON = 50;
 const XP_PER_CORRECT = 25;
 
+const CLASS_META = {
+  PRIMARY: { label: "Primary (Classes 1–5)", note: "Storytelling, festivals, and hands-on cultural traditions." },
+  MIDDLE: { label: "Middle School (Classes 6–8)", note: "Civilizations, crafts, culinary roots, and oral histories." },
+  HIGH: { label: "High School (Classes 9–12)", note: "Architecture, mathematics, scripts, and historical analysis." },
+  COLLEGE: { label: "College & Adult Learner", note: "In-depth cultural preservation, historiography, and global heritage." }
+};
+
 const REGIONS = ["All Regions", "Asia", "Europe", "Africa", "Americas", "Middle East", "Oceania"];
 const CATEGORIES = [
   "All Categories",
@@ -20,6 +27,7 @@ const LESSONS = [
     subtitle: "Rani ki Vav and the Sacred Geometry of Water",
     region: "Asia",
     category: "Architecture & Monuments",
+    recommendedClass: "HIGH",
     era: "11th Century CE",
     origin: "Patan, Gujarat, India",
     minutes: 8,
@@ -50,6 +58,7 @@ const LESSONS = [
     subtitle: "Mending Broken Ceramics with Lacquer and Gold",
     region: "Asia",
     category: "Crafts & Textiles",
+    recommendedClass: "MIDDLE",
     era: "15th Century – Present",
     origin: "Kyoto & Honshu, Japan",
     minutes: 6,
@@ -80,6 +89,7 @@ const LESSONS = [
     subtitle: "Oral History, Genealogy, and the Kora",
     region: "Africa",
     category: "Scripts & Oral Traditions",
+    recommendedClass: "COLLEGE",
     era: "13th Century – Present",
     origin: "Mali, Senegal, Guinea & The Gambia",
     minutes: 7,
@@ -106,6 +116,7 @@ const LESSONS = [
     subtitle: "Tactile Information Systems of the Inca Empire",
     region: "Americas",
     category: "Scripts & Oral Traditions",
+    recommendedClass: "COLLEGE",
     era: "c. 1400 – 1532 CE",
     origin: "Cusco & Andean South America",
     minutes: 7,
@@ -132,6 +143,7 @@ const LESSONS = [
     subtitle: "Mathematics, Light, and Poetry in Nasrid Granada",
     region: "Europe",
     category: "Architecture & Monuments",
+    recommendedClass: "HIGH",
     era: "13th – 14th Century CE",
     origin: "Granada, Spain",
     minutes: 8,
@@ -158,6 +170,7 @@ const LESSONS = [
     subtitle: "Bread, Olive Oil, and Shared Tables Across the Eastern Mediterranean",
     region: "Middle East",
     category: "Culinary Traditions",
+    recommendedClass: "PRIMARY",
     era: "Ancient – Present",
     origin: "Lebanon, Syria, Jordan & Palestine",
     minutes: 6,
@@ -184,6 +197,7 @@ const LESSONS = [
     subtitle: "Carved Whakapapa and Living Performance in Aotearoa",
     region: "Oceania",
     category: "Performing Arts & Music",
+    recommendedClass: "MIDDLE",
     era: "Pre-European – Present",
     origin: "Aotearoa (New Zealand)",
     minutes: 7,
@@ -210,6 +224,7 @@ const LESSONS = [
     subtitle: "Ofrendas, Marigolds, and Mesoamerican Remembrance",
     region: "Americas",
     category: "Festivals & Rituals",
+    recommendedClass: "PRIMARY",
     era: "Pre-Hispanic Roots – Present",
     origin: "Mexico & Mesoamerica",
     minutes: 6,
@@ -381,6 +396,7 @@ function loadState() {
       return {
         learnerName: parsed.learnerName || "Heritage Learner",
         learnerEmail: parsed.learnerEmail || "",
+        learningClass: CLASS_META[parsed.learningClass] ? parsed.learningClass : "MIDDLE",
         loggedIn: Boolean(parsed.loggedIn),
         completed: Array.isArray(parsed.completed) ? parsed.completed : [],
         bookmarked: Array.isArray(parsed.bookmarked) ? parsed.bookmarked : [],
@@ -389,7 +405,7 @@ function loadState() {
       };
     }
   } catch (_) {}
-  return { learnerName: "Heritage Learner", learnerEmail: "", loggedIn: false, completed: [], bookmarked: [], quizScores: {}, totalXp: 0 };
+  return { learnerName: "Heritage Learner", learnerEmail: "", learningClass: "MIDDLE", loggedIn: false, completed: [], bookmarked: [], quizScores: {}, totalXp: 0 };
 }
 
 function saveState() {
@@ -424,6 +440,7 @@ function init() {
   document.getElementById("searchInput").addEventListener("input", render);
   regionSelect.addEventListener("change", render);
   categorySelect.addEventListener("change", render);
+  document.getElementById("myClassOnlyToggle").addEventListener("change", render);
 
   document.querySelectorAll(".nav-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -442,6 +459,7 @@ function init() {
     const name = document.getElementById("loginName").value.trim();
     const email = document.getElementById("loginEmail").value.trim();
     const password = document.getElementById("loginPassword").value;
+    const learningClass = document.getElementById("loginClass").value;
     const errorEl = document.getElementById("loginError");
 
     if (name.length < 2) {
@@ -456,10 +474,15 @@ function init() {
       errorEl.textContent = "Password must be at least 6 characters.";
       return;
     }
+    if (!CLASS_META[learningClass]) {
+      errorEl.textContent = "Please select which class you are learning in.";
+      return;
+    }
 
     errorEl.textContent = "";
     state.learnerName = name;
     state.learnerEmail = email;
+    state.learningClass = learningClass;
     state.loggedIn = true;
     document.getElementById("loginPassword").value = "";
     saveState();
@@ -483,6 +506,7 @@ function syncAuthGate() {
     appShell.classList.add("hidden");
     document.getElementById("loginName").value = state.learnerName === "Heritage Learner" ? "" : state.learnerName;
     document.getElementById("loginEmail").value = state.learnerEmail || "";
+    document.getElementById("loginClass").value = state.learningClass || "";
   }
 }
 
@@ -521,14 +545,22 @@ function renderLessonList(container, bookmarksOnly) {
   heading.textContent = bookmarksOnly ? "Saved Heritage Bookmarks" : "Explore Global Heritage";
   container.appendChild(heading);
 
+  const activeClassInfo = CLASS_META[state.learningClass] || CLASS_META.MIDDLE;
+  const banner = document.createElement("div");
+  banner.className = "class-banner";
+  banner.textContent = `Tailored for ${activeClassInfo.label} — ${activeClassInfo.note}`;
+  container.appendChild(banner);
+
   const q = document.getElementById("searchInput").value.trim().toLowerCase();
   const region = document.getElementById("regionSelect").value;
   const category = document.getElementById("categorySelect").value;
+  const myClassOnly = document.getElementById("myClassOnlyToggle").checked;
 
   const filtered = LESSONS.filter((l) => {
     if (region !== "All Regions" && l.region !== region) return false;
     if (category !== "All Categories" && l.category !== category) return false;
     if (bookmarksOnly && !state.bookmarked.includes(l.id)) return false;
+    if (myClassOnly && l.recommendedClass !== state.learningClass) return false;
     if (!q) return true;
     return (
       l.title.toLowerCase().includes(q) ||
@@ -536,7 +568,7 @@ function renderLessonList(container, bookmarksOnly) {
       l.origin.toLowerCase().includes(q) ||
       l.summary.toLowerCase().includes(q)
     );
-  });
+  }).sort((a, b) => Number(b.recommendedClass === state.learningClass) - Number(a.recommendedClass === state.learningClass));
 
   if (filtered.length === 0) {
     const empty = document.createElement("div");
@@ -559,6 +591,7 @@ function renderLessonList(container, bookmarksOnly) {
         <span class="badge badge-region">${lesson.region}</span>
         <span class="badge badge-category">${lesson.category}</span>
         <span class="badge badge-time">${lesson.minutes} min read</span>
+        ${lesson.recommendedClass === state.learningClass ? '<span class="badge badge-rec">Recommended for Your Class</span>' : ""}
         ${done ? '<span class="badge badge-done">Completed</span>' : ""}
       </div>
       <h3 class="lesson-title">${lesson.title}</h3>
@@ -776,7 +809,7 @@ function renderProgress(container) {
   const profile = document.createElement("div");
   profile.className = "progress-card";
   profile.innerHTML = `
-    <p class="lesson-meta">Email: <strong>${state.learnerEmail || "Not set"}</strong> • Rank: <strong>${getRankTitle(state.totalXp)}</strong></p>
+    <p class="lesson-meta">Email: <strong>${state.learnerEmail || "Not set"}</strong> • Class: <strong>${(CLASS_META[state.learningClass] || CLASS_META.MIDDLE).label}</strong> • Rank: <strong>${getRankTitle(state.totalXp)}</strong></p>
     <div style="display:flex; gap:8px; margin-bottom:12px;">
       <input type="text" id="nameInput" class="search-input" value="${state.learnerName}" aria-label="Learner name" />
       <button class="btn btn-primary" id="saveNameBtn">Save</button>

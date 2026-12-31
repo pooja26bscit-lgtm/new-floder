@@ -153,6 +153,30 @@ select {
   gap: 8px;
 }
 
+.class-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: #e6ebf2;
+}
+
+.class-banner {
+  background: var(--sandstone);
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--indigo);
+}
+
+.badge-rec {
+  background: #fbf1dc;
+  color: var(--gold);
+}
+
 .main-content {
   flex: 1;
   padding: 16px;

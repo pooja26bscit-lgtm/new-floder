@@ -1,9 +1,11 @@
 package com.markiva.service;
 
+import com.markiva.model.LearningClass;
+
 import java.util.regex.Pattern;
 
 /**
- * Validates mandatory user login credentials (Name, Email ID, and Password) for Markiva.
+ * Validates mandatory user login credentials (Name, Email ID, Password, and Learning Class) for Markiva.
  */
 public final class AuthService {
     private static final Pattern EMAIL_PATTERN =
@@ -13,7 +15,7 @@ public final class AuthService {
     private AuthService() {
     }
 
-    public static ValidationResult validateLogin(String name, String email, String password) {
+    public static ValidationResult validateLogin(String name, String email, String password, LearningClass learningClass) {
         if (name == null || name.trim().length() < 2) {
             return ValidationResult.fail("Please enter your full name (at least 2 characters).");
         }
@@ -22,6 +24,9 @@ public final class AuthService {
         }
         if (password == null || password.length() < MIN_PASSWORD_LENGTH) {
             return ValidationResult.fail("Password must be at least " + MIN_PASSWORD_LENGTH + " characters.");
+        }
+        if (learningClass == null) {
+            return ValidationResult.fail("Please select the class you are learning in.");
         }
         return ValidationResult.ok();
     }
