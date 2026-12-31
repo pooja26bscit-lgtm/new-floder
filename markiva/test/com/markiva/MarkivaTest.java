@@ -8,6 +8,7 @@ import com.markiva.model.LearningClass;
 import com.markiva.model.Lesson;
 import com.markiva.model.QuizQuestion;
 import com.markiva.model.SchoolSubject;
+import com.markiva.service.LearnerProcessor;
 import com.markiva.service.LearningService;
 import com.markiva.service.LearningService.QuizResult;
 import com.markiva.service.ProgressStorage;
@@ -33,9 +34,9 @@ public final class MarkivaTest {
 
         // 1. Curriculum integrity
         List<Lesson> lessons = service.getAllLessons();
-        require(lessons.size() == 9, "Expected 9 Indian heritage lessons, found " + lessons.size());
+        require(lessons.size() == 10, "Expected 10 Indian heritage lessons, found " + lessons.size());
         List<QuizQuestion> allQuestions = service.getAllQuestions();
-        require(allQuestions.size() == 18, "Expected 18 quiz questions, found " + allQuestions.size());
+        require(allQuestions.size() == 20, "Expected 20 quiz questions, found " + allQuestions.size());
 
         for (Lesson lesson : lessons) {
             require(!lesson.getSections().isEmpty(), "Lesson missing sections: " + lesson.getId());
@@ -116,6 +117,11 @@ public final class MarkivaTest {
         require(reloaded.isCompleted("indus-stepwells"), "Completed lesson did not persist");
         require(reloaded.isBookmarked("indus-stepwells"), "Bookmarked lesson did not persist");
         require(reloaded.getTotalXp() == service.getProgress().getTotalXp(), "Total XP did not persist");
+
+        LearnerProcessor.Summary summary = LearnerProcessor.summarize(service.getProgress(), lessons);
+        require(summary.getOverallPercent() == 10, "Expected 10% mastery after 1 of 10 lessons");
+        require("Heritage Explorer".equals(summary.getNextRank()), "Expected Heritage Explorer as next rank");
+        require(summary.getNextRecommendedLesson() != null, "Expected next recommended lesson");
 
         service.logout();
         require(!service.getProgress().isLoggedIn(), "Logout should clear loggedIn flag");

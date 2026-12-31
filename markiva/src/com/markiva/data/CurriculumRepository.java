@@ -383,6 +383,44 @@ public final class CurriculumRepository {
                 )
         ));
 
+        list.add(new Lesson(
+                "warli-tribal-art",
+                "Warli Traditional Art of Maharashtra",
+                "Circles, Triangles & Village Life in White Rice Paste",
+                HeritageRegion.WEST_INDIA,
+                HeritageCategory.CRAFTS_TEXTILES,
+                LearningClass.PRIMARY,
+                SchoolSubject.ART_LITERATURE,
+                "Geometric Shapes in Traditional Indian Art",
+                "Mathematics & Art Ch. 2: Basic Shapes in Indian Folk Art",
+                "Your textbook teaches circles, triangles, and squares. Warli artists in Maharashtra use only these three simple shapes—with white rice paste on brown mud walls—to draw dancing people, trees, and farming.",
+                List.of(
+                        "Warli art uses circles (sun/moon), triangles (mountains/trees), and squares (sacred space).",
+                        "White paint is made from rice paste mixed with water and gum."
+                ),
+                "Ancient – Present",
+                "Palghar & Thane, Maharashtra, India",
+                5,
+                "See how Warli tribal artists in Maharashtra draw lively village scenes using only circles, triangles, and squares.",
+                List.of(
+                        new LessonSection(
+                                "Three Simple Shapes",
+                                "In Warli art, two triangles joined at the tip make a person, a circle shows the sun or moon, and a square frames the painting."),
+                        new LessonSection(
+                                "Painted with Rice Paste",
+                                "Artists paint with white rice paste using a chewed bamboo stick as a brush on red-brown mud walls.")
+                ),
+                List.of(
+                        "Comes from the Warli community of Maharashtra.",
+                        "Famous for the Tarpa circle dance motif.",
+                        "Uses only white rice paste on earthen walls."
+                ),
+                List.of(
+                        new Flashcard("Warli Art", "Traditional Maharashtra art using circles, triangles, and rice paste."),
+                        new Flashcard("Tarpa Dance", "Circle dance often shown in Warli paintings.")
+                )
+        ));
+
         return list;
     }
 
@@ -545,6 +583,23 @@ public final class CurriculumRepository {
                 List.of("A fast-growing giant grass", "A cactus", "A mushroom", "A seaweed"),
                 0,
                 "Bamboo is a fast-growing grass widely used for eco-friendly crafts in Northeast India."
+        ));
+
+        list.add(new QuizQuestion(
+                "q-warli-1",
+                "warli-tribal-art",
+                "Which three basic shapes are used in Warli traditional art of Maharashtra?",
+                List.of("Circle, triangle, and square", "Cube, cone, and sphere", "Hexagon, star, and oval", "Cylinder and prism"),
+                0,
+                "Warli artists use circles, triangles, and squares to draw people, nature, and village life."
+        ));
+        list.add(new QuizQuestion(
+                "q-warli-2",
+                "warli-tribal-art",
+                "What natural material is used to make white paint in traditional Warli art?",
+                List.of("Rice paste", "Chalk dust", "White plastic", "Milk powder"),
+                0,
+                "Artists grind rice into a white paste mixed with water and natural gum."
         ));
 
         return list;

@@ -263,6 +263,32 @@ const LESSONS = [
       { heading: "Bamboo for Everything", body: "Across Assam and Nagaland, artisans weave bamboo into water bottles, houses, baskets, and musical flutes—a zero-waste tradition." }
     ],
     keyFacts: ["Bamboo is actually a giant, fast-growing grass.", "Meghalaya's living root bridges can hold dozens of people safely.", "Showcases deep harmony between Indian communities and forest ecology."]
+  },
+  {
+    id: "warli-tribal-art",
+    title: "Warli Traditional Art of Maharashtra",
+    subtitle: "Circles, Triangles & Village Life in White Rice Paste",
+    region: "West India",
+    category: "Crafts & Textiles",
+    recommendedClass: "PRIMARY",
+    schoolSubject: "Art & Literature",
+    schoolTopic: "Geometric Shapes in Traditional Indian Art",
+    textbookChapter: "Mathematics & Art Ch. 2: Basic Shapes in Indian Folk Art",
+    textbookExplanation: "Your textbook teaches circles, triangles, and squares. Warli artists in Maharashtra use only these three simple shapes—with white rice paste on brown mud walls—to draw dancing people, trees, and farming.",
+    examTakeaways: ["Warli art uses circles, triangles, and squares.", "White paint is made from rice paste mixed with water and gum."],
+    flashcards: [
+      { front: "Warli Art", back: "Traditional Maharashtra art using circles, triangles, and rice paste." },
+      { front: "Tarpa Dance", back: "Circle dance often shown in Warli paintings." }
+    ],
+    era: "Ancient – Present",
+    origin: "Palghar & Thane, Maharashtra, India",
+    minutes: 5,
+    summary: "See how Warli tribal artists in Maharashtra draw lively village scenes using only circles, triangles, and squares.",
+    sections: [
+      { heading: "Three Simple Shapes", body: "In Warli art, two triangles joined at the tip make a person, a circle shows the sun or moon, and a square frames the painting." },
+      { heading: "Painted with Rice Paste", body: "Artists paint with white rice paste using a chewed bamboo stick as a brush on red-brown mud walls." }
+    ],
+    keyFacts: ["Comes from the Warli community of Maharashtra.", "Famous for the Tarpa circle dance motif.", "Uses only white rice paste on earthen walls."]
   }
 ];
 
@@ -284,7 +310,9 @@ const QUIZ_QUESTIONS = [
   { id: "q-festivals-1", lessonId: "diwali-pongal-festivals", prompt: "Which South Indian festival celebrates the winter rice harvest?", options: ["Pongal", "Holi", "Raksha Bandhan", "Eid"], correctIndex: 0, explanation: "Pongal is celebrated in Tamil Nadu to thank the sun, nature, and farmers for the harvest." },
   { id: "q-festivals-2", lessonId: "diwali-pongal-festivals", prompt: "What are traditional rangoli patterns often made with so birds and ants can eat too?", options: ["Rice flour", "Glass", "Iron powder", "Plastic"], correctIndex: 0, explanation: "Many families draw rangoli using rice flour as a kind gesture toward small creatures." },
   { id: "q-ne-1", lessonId: "northeast-bamboo-craft", prompt: "In which Indian state do communities grow living root bridges across rivers?", options: ["Meghalaya", "Rajasthan", "Punjab", "Gujarat"], correctIndex: 0, explanation: "Khasi and Jaintia communities in Meghalaya guide rubber-tree roots into living bridges." },
-  { id: "q-ne-2", lessonId: "northeast-bamboo-craft", prompt: "Botanically, what kind of plant is bamboo?", options: ["A fast-growing giant grass", "A cactus", "A mushroom", "A seaweed"], correctIndex: 0, explanation: "Bamboo is a fast-growing grass widely used for eco-friendly crafts in Northeast India." }
+  { id: "q-ne-2", lessonId: "northeast-bamboo-craft", prompt: "Botanically, what kind of plant is bamboo?", options: ["A fast-growing giant grass", "A cactus", "A mushroom", "A seaweed"], correctIndex: 0, explanation: "Bamboo is a fast-growing grass widely used for eco-friendly crafts in Northeast India." },
+  { id: "q-warli-1", lessonId: "warli-tribal-art", prompt: "Which three basic shapes are used in Warli traditional art of Maharashtra?", options: ["Circle, triangle, and square", "Cube, cone, and sphere", "Hexagon, star, and oval", "Cylinder and prism"], correctIndex: 0, explanation: "Warli artists use circles, triangles, and squares to draw people, nature, and village life." },
+  { id: "q-warli-2", lessonId: "warli-tribal-art", prompt: "What natural material is used to make white paint in traditional Warli art?", options: ["Rice paste", "Chalk dust", "White plastic", "Milk powder"], correctIndex: 0, explanation: "Artists grind rice into a white paste mixed with water and natural gum." }
 ];
 
 let state = loadState();
@@ -637,6 +665,25 @@ function renderHomePage(container) {
     grid.appendChild(tile);
   });
   container.appendChild(galleryCard);
+
+  const artCard = document.createElement("section");
+  artCard.className = "ref-card";
+  artCard.innerHTML = `
+    <div class="ref-card-header" style="margin-bottom:4px;">
+      <h2 class="ref-card-title">Indian Traditional Art Studio</h2>
+      <span class="ref-pill">Folk &amp; Textile Art</span>
+    </div>
+    <p class="ref-body-text" style="margin-bottom:8px;">Explore Madhubani (Bihar), Warli (Maharashtra), and Kalamkari (Andhra Pradesh)</p>
+    <div class="activity-chips">
+      <button class="activity-chip" id="artMadhubani">Madhubani Art</button>
+      <button class="activity-chip" id="artWarli">Warli Art</button>
+      <button class="activity-chip" id="artKalamkari">Kalamkari</button>
+    </div>
+  `;
+  artCard.querySelector("#artMadhubani").addEventListener("click", () => { activeLessonId = "madhubani-folk-art"; render(); });
+  artCard.querySelector("#artWarli").addEventListener("click", () => { activeLessonId = "warli-tribal-art"; render(); });
+  artCard.querySelector("#artKalamkari").addEventListener("click", () => { activeLessonId = "kalamkari-textiles"; render(); });
+  container.appendChild(artCard);
 }
 
 function renderScanBookmarkPage(container) {
@@ -963,7 +1010,12 @@ function getTopicPictureSvg(lesson, index) {
         <text x="195" y="48" text-anchor="middle" font-size="10" font-weight="700" fill="#000">Clay Diya &amp; Harvest</text>`,
       "northeast-bamboo-craft": `
         <path d="M24,62 Q76,28 132,62" fill="none" stroke="#000" stroke-width="4"/><line x1="24" y1="68" x2="132" y2="68" stroke="#000" stroke-width="2"/>
-        <text x="205" y="50" text-anchor="middle" font-size="10" font-weight="700" fill="#000">Living Root Bridge</text>`
+        <text x="205" y="50" text-anchor="middle" font-size="10" font-weight="700" fill="#000">Living Root Bridge</text>`,
+      "warli-tribal-art": `
+        <rect x="24" y="14" width="90" height="64" fill="#1a1a1a" stroke="#000"/>
+        <circle cx="48" cy="30" r="8" fill="#fff"/>
+        <polygon points="78,34 68,50 88,50" fill="#fff"/><polygon points="78,66 68,50 88,50" fill="#fff"/>
+        <text x="200" y="50" text-anchor="middle" font-size="10" font-weight="700" fill="#000">Warli Shapes</text>`
     };
     return `<svg viewBox="0 0 280 92" width="100%" height="88" role="img" aria-label="${lesson.title} illustration">${artByLesson[lesson.id] || ""}</svg>`;
   }
@@ -1250,11 +1302,34 @@ function renderQuiz(container) {
   container.appendChild(card);
 }
 
+function processLearnerProgress() {
+  const xp = state.totalXp;
+  let nextRank = "Max Rank Reached";
+  let xpLeft = 0;
+  if (xp < 150) { nextRank = "Heritage Explorer"; xpLeft = 150 - xp; }
+  else if (xp < 350) { nextRank = "Cultural Archivist"; xpLeft = 350 - xp; }
+  else if (xp < 600) { nextRank = "Master Heritage Curator"; xpLeft = 600 - xp; }
+
+  const nextLesson = LESSONS.find((l) => !state.completed.includes(l.id) && l.recommendedClass === state.learningClass)
+    || LESSONS.find((l) => !state.completed.includes(l.id))
+    || null;
+
+  const subjectMap = {};
+  LESSONS.forEach((l) => {
+    if (!subjectMap[l.schoolSubject]) subjectMap[l.schoolSubject] = { done: 0, total: 0 };
+    subjectMap[l.schoolSubject].total += 1;
+    if (state.completed.includes(l.id)) subjectMap[l.schoolSubject].done += 1;
+  });
+
+  return { nextRank, xpLeft, nextLesson, subjectMap };
+}
+
 function renderProgress(container) {
   const pct = Math.round((state.completed.length * 100) / LESSONS.length);
+  const proc = processLearnerProgress();
   const heading = document.createElement("h2");
   heading.className = "section-heading";
-  heading.textContent = "User Account & Progress";
+  heading.textContent = "User Account & Learner Progressor";
   container.appendChild(heading);
 
   const stats = document.createElement("div");
@@ -1274,8 +1349,13 @@ function renderProgress(container) {
       <input type="text" id="nameInput" class="search-input" value="${state.learnerName}" aria-label="Learner name" />
       <button class="btn btn-primary" id="saveNameBtn">Save</button>
     </div>
-    <p style="font-size:0.9rem; font-weight:700;">Curriculum Mastery: ${pct}%</p>
+    <p style="font-size:0.9rem; font-weight:700;">Learner Progressor: ${pct}% Complete</p>
     <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+    <p class="ref-note-small">Next Rank: <strong>${proc.nextRank}</strong> (${proc.xpLeft} XP left)${proc.nextLesson ? ` • Next Lesson: <strong>${proc.nextLesson.title}</strong>` : ""}</p>
+    <div class="facts-box" style="margin-top:12px;">
+      <h4>Subject Mastery Breakdown</h4>
+      <ul>${Object.entries(proc.subjectMap).map(([sub, c]) => `<li><strong>${sub}:</strong> ${c.done}/${c.total} completed</li>`).join("")}</ul>
+    </div>
     <div class="facts-box" style="margin-top:14px;">
       <h4>100% Offline &amp; Student-Friendly</h4>
       <p style="font-size:0.86rem;">All ${LESSONS.length} Indian heritage lessons, textbook explanations, visual diagrams, flashcards, and quizzes are stored inside this app—no internet required.</p>

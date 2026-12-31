@@ -10,6 +10,7 @@ import com.markiva.model.Lesson.LessonSection;
 import com.markiva.model.QuizQuestion;
 import com.markiva.model.SchoolSubject;
 import com.markiva.service.AuthService;
+import com.markiva.service.LearnerProcessor;
 import com.markiva.service.LearningService;
 import com.markiva.service.LearningService.QuizResult;
 
@@ -1437,8 +1438,14 @@ public class MarkivaFrame extends JFrame {
         barPanel.setMaximumSize(new Dimension(Integer.MAX_VALUE, 95));
 
         int pct = service.getCompletionPercentage();
-        JLabel pctLabel = new JLabel("Curriculum Mastery: " + pct + "%");
-        pctLabel.setFont(Theme.FONT_SUBHEADING);
+        LearnerProcessor.Summary proc = LearnerProcessor.summarize(progress, service.getAllLessons());
+        String nextStepTitle = proc.getNextRecommendedLesson() != null
+                ? proc.getNextRecommendedLesson().getTitle()
+                : "All lessons completed!";
+        JLabel pctLabel = new JLabel(
+                "Learner Progressor: " + pct + "% Complete  •  Next Rank: "
+                        + proc.getNextRank() + " (" + proc.getXpToNextRank() + " XP left)  •  Next Lesson: " + nextStepTitle);
+        pctLabel.setFont(Theme.FONT_SMALL.deriveFont(Font.BOLD));
         pctLabel.setForeground(Theme.INDIGO_DARK);
 
         JProgressBar bar = new JProgressBar(0, 100);
