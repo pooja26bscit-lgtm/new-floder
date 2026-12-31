@@ -7,6 +7,7 @@ import com.markiva.model.LearnerProgress;
 import com.markiva.model.LearningClass;
 import com.markiva.model.Lesson;
 import com.markiva.model.QuizQuestion;
+import com.markiva.model.SchoolSubject;
 import com.markiva.service.LearningService;
 import com.markiva.service.LearningService.QuizResult;
 import com.markiva.service.ProgressStorage;
@@ -39,9 +40,15 @@ public final class MarkivaTest {
         for (Lesson lesson : lessons) {
             require(!lesson.getSections().isEmpty(), "Lesson missing sections: " + lesson.getId());
             require(!lesson.getKeyFacts().isEmpty(), "Lesson missing key facts: " + lesson.getId());
+            require(!lesson.getFlashcards().isEmpty(), "Lesson missing flashcards: " + lesson.getId());
+            require(lesson.getSchoolSubject() != null && lesson.getSchoolSubject() != SchoolSubject.ALL,
+                    "Lesson missing school subject: " + lesson.getId());
             List<QuizQuestion> lessonQuestions = service.getQuestionsForLesson(lesson.getId());
             require(lessonQuestions.size() == 2, "Expected 2 questions for " + lesson.getId());
         }
+
+        List<Lesson> mathLessons = service.searchLessons("", HeritageRegion.ALL, HeritageCategory.ALL, SchoolSubject.MATH_GEOMETRY, false, false);
+        require(mathLessons.size() == 2, "Expected 2 Math & Geometry lessons, found " + mathLessons.size());
 
         // 2. Search & filter
         List<Lesson> asiaArch = service.searchLessons("", HeritageRegion.ASIA, HeritageCategory.ARCHITECTURE, false);

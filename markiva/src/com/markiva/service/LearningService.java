@@ -7,6 +7,7 @@ import com.markiva.model.LearnerProgress;
 import com.markiva.model.LearningClass;
 import com.markiva.model.Lesson;
 import com.markiva.model.QuizQuestion;
+import com.markiva.model.SchoolSubject;
 
 import java.util.List;
 import java.util.Locale;
@@ -58,14 +59,26 @@ public class LearningService {
             HeritageCategory category,
             boolean bookmarkedOnly,
             boolean myClassOnly) {
+        return searchLessons(query, region, category, SchoolSubject.ALL, bookmarkedOnly, myClassOnly);
+    }
+
+    public List<Lesson> searchLessons(
+            String query,
+            HeritageRegion region,
+            HeritageCategory category,
+            SchoolSubject schoolSubject,
+            boolean bookmarkedOnly,
+            boolean myClassOnly) {
         String normalized = query == null ? "" : query.trim().toLowerCase(Locale.ROOT);
         HeritageRegion targetRegion = region == null ? HeritageRegion.ALL : region;
         HeritageCategory targetCategory = category == null ? HeritageCategory.ALL : category;
+        SchoolSubject targetSubject = schoolSubject == null ? SchoolSubject.ALL : schoolSubject;
         LearningClass activeClass = progress.getLearningClass();
 
         return repository.getLessons().stream()
                 .filter(lesson -> targetRegion == HeritageRegion.ALL || lesson.getRegion() == targetRegion)
                 .filter(lesson -> targetCategory == HeritageCategory.ALL || lesson.getCategory() == targetCategory)
+                .filter(lesson -> targetSubject == SchoolSubject.ALL || lesson.getSchoolSubject() == targetSubject)
                 .filter(lesson -> !bookmarkedOnly || progress.isBookmarked(lesson.getId()))
                 .filter(lesson -> !myClassOnly || lesson.getRecommendedClass() == activeClass)
                 .filter(lesson -> matchesQuery(lesson, normalized))
@@ -82,7 +95,9 @@ public class LearningService {
                 || lesson.getOrigin().toLowerCase(Locale.ROOT).contains(normalizedQuery)
                 || lesson.getSummary().toLowerCase(Locale.ROOT).contains(normalizedQuery)
                 || lesson.getRegion().getDisplayName().toLowerCase(Locale.ROOT).contains(normalizedQuery)
-                || lesson.getCategory().getDisplayName().toLowerCase(Locale.ROOT).contains(normalizedQuery);
+                || lesson.getCategory().getDisplayName().toLowerCase(Locale.ROOT).contains(normalizedQuery)
+                || lesson.getSchoolSubject().getDisplayName().toLowerCase(Locale.ROOT).contains(normalizedQuery)
+                || lesson.getSchoolTopicTitle().toLowerCase(Locale.ROOT).contains(normalizedQuery);
     }
 
     public List<QuizQuestion> getQuestionsForLesson(String lessonId) {

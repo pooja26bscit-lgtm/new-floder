@@ -177,6 +177,49 @@ select {
   color: var(--gold);
 }
 
+.badge-subject {
+  background: #e6eef8;
+  color: var(--indigo);
+}
+
+.diagram-box {
+  margin-top: 14px;
+  background: var(--parchment);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.diagram-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--terracotta);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.flashcard-box {
+  margin-top: 14px;
+  background: var(--sandstone);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.flashcard-face {
+  background: var(--card);
+  border-radius: 10px;
+  padding: 14px;
+  margin: 10px 0;
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-weight: 600;
+  color: var(--indigo);
+}
+
 .main-content {
   flex: 1;
   padding: 16px;

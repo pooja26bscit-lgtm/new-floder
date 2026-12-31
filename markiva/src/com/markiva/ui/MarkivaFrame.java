@@ -5,8 +5,10 @@ import com.markiva.model.HeritageRegion;
 import com.markiva.model.LearnerProgress;
 import com.markiva.model.LearningClass;
 import com.markiva.model.Lesson;
+import com.markiva.model.Lesson.Flashcard;
 import com.markiva.model.Lesson.LessonSection;
 import com.markiva.model.QuizQuestion;
+import com.markiva.model.SchoolSubject;
 import com.markiva.service.AuthService;
 import com.markiva.service.LearningService;
 import com.markiva.service.LearningService.QuizResult;
@@ -81,6 +83,7 @@ public class MarkivaFrame extends JFrame {
     private JTextField searchField;
     private JComboBox<HeritageRegion> regionCombo;
     private JComboBox<HeritageCategory> categoryCombo;
+    private JComboBox<SchoolSubject> subjectCombo;
     private JCheckBox myClassOnlyCheck;
     private JPanel lessonListContainer;
     private boolean showingBookmarksOnly = false;
@@ -410,6 +413,10 @@ public class MarkivaFrame extends JFrame {
         categoryCombo.setFont(Theme.FONT_BODY);
         categoryCombo.addActionListener(e -> refreshLessonList());
 
+        subjectCombo = new JComboBox<>(SchoolSubject.values());
+        subjectCombo.setFont(Theme.FONT_BODY);
+        subjectCombo.addActionListener(e -> refreshLessonList());
+
         myClassOnlyCheck = new JCheckBox("My Class Only");
         myClassOnlyCheck.setFont(Theme.FONT_SMALL);
         myClassOnlyCheck.setOpaque(false);
@@ -420,6 +427,7 @@ public class MarkivaFrame extends JFrame {
             searchField.setText("");
             regionCombo.setSelectedItem(HeritageRegion.ALL);
             categoryCombo.setSelectedItem(HeritageCategory.ALL);
+            subjectCombo.setSelectedItem(SchoolSubject.ALL);
             myClassOnlyCheck.setSelected(false);
         });
 
@@ -429,6 +437,8 @@ public class MarkivaFrame extends JFrame {
         filterBarPanel.add(regionCombo);
         filterBarPanel.add(new JLabel("Topic:"));
         filterBarPanel.add(categoryCombo);
+        filterBarPanel.add(new JLabel("School Subject:"));
+        filterBarPanel.add(subjectCombo);
         filterBarPanel.add(myClassOnlyCheck);
         filterBarPanel.add(clearBtn);
 
@@ -514,6 +524,7 @@ public class MarkivaFrame extends JFrame {
         String query = searchField.getText();
         HeritageRegion region = (HeritageRegion) regionCombo.getSelectedItem();
         HeritageCategory category = (HeritageCategory) categoryCombo.getSelectedItem();
+        SchoolSubject subject = (SchoolSubject) subjectCombo.getSelectedItem();
         boolean myClassOnly = myClassOnlyCheck.isSelected();
         LearningClass activeClass = service.getProgress().getLearningClass();
 
@@ -532,7 +543,7 @@ public class MarkivaFrame extends JFrame {
         lessonListContainer.add(classBanner);
         lessonListContainer.add(Box.createVerticalStrut(12));
 
-        List<Lesson> lessons = service.searchLessons(query, region, category, showingBookmarksOnly, myClassOnly);
+        List<Lesson> lessons = service.searchLessons(query, region, category, subject, showingBookmarksOnly, myClassOnly);
         if (lessons.isEmpty()) {
             JPanel emptyPanel = new JPanel(new BorderLayout());
             emptyPanel.setBackground(Theme.CARD_BG);
@@ -569,6 +580,7 @@ public class MarkivaFrame extends JFrame {
         JPanel topBadges = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
         topBadges.setOpaque(false);
         topBadges.add(Theme.badgeLabel(lesson.getRegion().getDisplayName(), Theme.SANDSTONE_BG, Theme.INDIGO_DARK));
+        topBadges.add(Theme.badgeLabel(lesson.getSchoolSubject().getDisplayName(), new Color(0xE6, 0xEE, 0xF8), Theme.INDIGO_DARK));
         topBadges.add(Theme.badgeLabel(lesson.getCategory().getDisplayName(), new Color(0xF6, 0xE7, 0xE4), Theme.TERRACOTTA));
         topBadges.add(Theme.badgeLabel(lesson.getEstimatedMinutes() + " min read", Theme.PARCHMENT_BG, Theme.TEXT_MUTED));
         if (lesson.getRecommendedClass() == progress.getLearningClass()) {
@@ -685,6 +697,10 @@ public class MarkivaFrame extends JFrame {
         articleCard.add(subtitle);
         articleCard.add(Box.createVerticalStrut(4));
         articleCard.add(meta);
+        articleCard.add(Box.createVerticalStrut(12));
+        articleCard.add(new VisualDiagramPanel(lesson));
+        articleCard.add(Box.createVerticalStrut(14));
+        articleCard.add(buildFlashcardDeck(lesson));
         articleCard.add(Box.createVerticalStrut(14));
 
         for (LessonSection section : lesson.getSections()) {
@@ -735,6 +751,72 @@ public class MarkivaFrame extends JFrame {
         readerContainer.repaint();
 
         cardLayout.show(contentCards, CARD_READER);
+    }
+
+    private JPanel buildFlashcardDeck(Lesson lesson) {
+        List<Flashcard> cards = lesson.getFlashcards();
+        JPanel deck = new JPanel(new BorderLayout(10, 8));
+        deck.setBackground(Theme.SANDSTONE_BG);
+        deck.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(Theme.BORDER_WARM, 1),
+                BorderFactory.createEmptyBorder(12, 14, 12, 14)
+        ));
+        deck.setAlignmentX(Component.LEFT_ALIGNMENT);
+        deck.setMaximumSize(new Dimension(Integer.MAX_VALUE, 145));
+
+        if (cards.isEmpty()) {
+            return deck;
+        }
+
+        final int[] idx = {0};
+        final boolean[] flipped = {false};
+
+        JLabel title = new JLabel("Interactive School Flashcards (" + lesson.getSchoolSubject().getDisplayName() + ")");
+        title.setFont(Theme.FONT_SMALL.deriveFont(Font.BOLD));
+        title.setForeground(Theme.INDIGO_DARK);
+
+        JTextArea cardText = new JTextArea(cards.get(0).getFront());
+        cardText.setFont(Theme.FONT_HEADING);
+        cardText.setForeground(Theme.TERRACOTTA);
+        cardText.setLineWrap(true);
+        cardText.setWrapStyleWord(true);
+        cardText.setEditable(false);
+        cardText.setOpaque(false);
+
+        JPanel controls = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
+        controls.setOpaque(false);
+        JLabel counter = new JLabel("1 / " + cards.size());
+        counter.setFont(Theme.FONT_SMALL);
+
+        JButton flipBtn = Theme.primaryButton("Flip Card");
+        JButton nextBtn = Theme.secondaryButton("Next →");
+
+        Runnable refreshCard = () -> {
+            Flashcard c = cards.get(idx[0]);
+            cardText.setText(flipped[0] ? c.getBack() : c.getFront());
+            cardText.setFont(flipped[0] ? Theme.FONT_BODY : Theme.FONT_HEADING);
+            cardText.setForeground(flipped[0] ? Theme.TEXT_PRIMARY : Theme.TERRACOTTA);
+            counter.setText((idx[0] + 1) + " / " + cards.size());
+        };
+
+        flipBtn.addActionListener(e -> {
+            flipped[0] = !flipped[0];
+            refreshCard.run();
+        });
+        nextBtn.addActionListener(e -> {
+            idx[0] = (idx[0] + 1) % cards.size();
+            flipped[0] = false;
+            refreshCard.run();
+        });
+
+        controls.add(counter);
+        controls.add(flipBtn);
+        controls.add(nextBtn);
+
+        deck.add(title, BorderLayout.NORTH);
+        deck.add(cardText, BorderLayout.CENTER);
+        deck.add(controls, BorderLayout.SOUTH);
+        return deck;
     }
 
     private void startQuiz(String lessonId) {

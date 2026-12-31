@@ -10,6 +10,14 @@ const CLASS_META = {
 };
 
 const REGIONS = ["All Regions", "Asia", "Europe", "Africa", "Americas", "Middle East", "Oceania"];
+const SCHOOL_SUBJECTS = [
+  "All School Subjects",
+  "History & Civics",
+  "Geography & Environment",
+  "Math & Geometry",
+  "Science & Materials",
+  "Art & Literature"
+];
 const CATEGORIES = [
   "All Categories",
   "Architecture & Monuments",
@@ -28,6 +36,12 @@ const LESSONS = [
     region: "Asia",
     category: "Architecture & Monuments",
     recommendedClass: "HIGH",
+    schoolSubject: "Geography & Environment",
+    schoolTopic: "Water Conservation & Groundwater Table",
+    flashcards: [
+      { front: "Water Table", back: "Underground level where soil and rock are saturated with water—stepwells descend to reach it year-round." },
+      { front: "Passive Cooling", back: "Using thick stone walls and deep shade below ground to lower air temperature without electricity." }
+    ],
     era: "11th Century CE",
     origin: "Patan, Gujarat, India",
     minutes: 8,
@@ -59,6 +73,12 @@ const LESSONS = [
     region: "Asia",
     category: "Crafts & Textiles",
     recommendedClass: "MIDDLE",
+    schoolSubject: "Science & Materials",
+    schoolTopic: "Natural Polymers & Material Curing",
+    flashcards: [
+      { front: "Urushi Polymer", back: "Natural tree sap that hardens via moisture-activated polymerization into a waterproof, food-safe resin." },
+      { front: "Wabi-Sabi", back: "Aesthetic principle appreciating natural aging, asymmetry, and repair." }
+    ],
     era: "15th Century – Present",
     origin: "Kyoto & Honshu, Japan",
     minutes: 6,
@@ -90,6 +110,12 @@ const LESSONS = [
     region: "Africa",
     category: "Scripts & Oral Traditions",
     recommendedClass: "COLLEGE",
+    schoolSubject: "History & Civics",
+    schoolTopic: "Oral Historiography & Medieval Mali Empire",
+    flashcards: [
+      { front: "Jali / Griot", back: "West African oral historian, genealogist, poet, and diplomatic mediator." },
+      { front: "Kora Acoustics", back: "21-string calabash harp-lute whose gourd acts as a natural sound resonator." }
+    ],
     era: "13th Century – Present",
     origin: "Mali, Senegal, Guinea & The Gambia",
     minutes: 7,
@@ -117,6 +143,12 @@ const LESSONS = [
     region: "Americas",
     category: "Scripts & Oral Traditions",
     recommendedClass: "COLLEGE",
+    schoolSubject: "Math & Geometry",
+    schoolTopic: "Base-10 Positional Number Systems",
+    flashcards: [
+      { front: "Base-10 Place Value", back: "Higher knots on a cord represent 100s and 10s, while the lowest knot represents 1s." },
+      { front: "Quipucamayoc", back: "Trained Inca record-keeper who encoded census and tribute data in knotted cords." }
+    ],
     era: "c. 1400 – 1532 CE",
     origin: "Cusco & Andean South America",
     minutes: 7,
@@ -144,6 +176,12 @@ const LESSONS = [
     region: "Europe",
     category: "Architecture & Monuments",
     recommendedClass: "HIGH",
+    schoolSubject: "Math & Geometry",
+    schoolTopic: "Geometric Tessellations & Plane Symmetry",
+    flashcards: [
+      { front: "Tessellation", back: "Covering a flat surface with repeating geometric tiles without gaps or overlaps." },
+      { front: "17 Symmetry Groups", back: "All mathematically possible 2D repeating patterns—rotations, reflections, and glide reflections." }
+    ],
     era: "13th – 14th Century CE",
     origin: "Granada, Spain",
     minutes: 8,
@@ -171,6 +209,12 @@ const LESSONS = [
     region: "Middle East",
     category: "Culinary Traditions",
     recommendedClass: "PRIMARY",
+    schoolSubject: "Science & Materials",
+    schoolTopic: "Food Preservation & Mediterranean Plants",
+    flashcards: [
+      { front: "Fermentation", back: "Beneficial bacteria turn yogurt into tangy labneh and preserve vegetables naturally." },
+      { front: "Za'atar Blend", back: "Wild thyme + toasted sesame seeds + tangy sumac berries." }
+    ],
     era: "Ancient – Present",
     origin: "Lebanon, Syria, Jordan & Palestine",
     minutes: 6,
@@ -198,6 +242,12 @@ const LESSONS = [
     region: "Oceania",
     category: "Performing Arts & Music",
     recommendedClass: "MIDDLE",
+    schoolSubject: "Art & Literature",
+    schoolTopic: "Symbolism, Carving & Oral Storytelling",
+    flashcards: [
+      { front: "Whakapapa", back: "Genealogical framework connecting people, ancestors, and the natural environment." },
+      { front: "Wharenui", back: "Carved Māori meeting house symbolically structured like an ancestor's body." }
+    ],
     era: "Pre-European – Present",
     origin: "Aotearoa (New Zealand)",
     minutes: 7,
@@ -225,6 +275,12 @@ const LESSONS = [
     region: "Americas",
     category: "Festivals & Rituals",
     recommendedClass: "PRIMARY",
+    schoolSubject: "Art & Literature",
+    schoolTopic: "Cultural Symbolism & Folk Art",
+    flashcards: [
+      { front: "Ofrenda", back: "Multi-tiered remembrance altar featuring photos, candles, water, and favorite foods." },
+      { front: "Cempasúchil", back: "Bright orange Mexican marigold whose scent and color symbolize guiding light." }
+    ],
     era: "Pre-Hispanic Roots – Present",
     origin: "Mexico & Mesoamerica",
     minutes: 6,
@@ -437,9 +493,18 @@ function init() {
     categorySelect.appendChild(opt);
   });
 
+  const subjectSelect = document.getElementById("subjectSelect");
+  SCHOOL_SUBJECTS.forEach((s) => {
+    const opt = document.createElement("option");
+    opt.value = s;
+    opt.textContent = s;
+    subjectSelect.appendChild(opt);
+  });
+
   document.getElementById("searchInput").addEventListener("input", render);
   regionSelect.addEventListener("change", render);
   categorySelect.addEventListener("change", render);
+  subjectSelect.addEventListener("change", render);
   document.getElementById("myClassOnlyToggle").addEventListener("change", render);
 
   document.querySelectorAll(".nav-btn").forEach((btn) => {
@@ -554,11 +619,13 @@ function renderLessonList(container, bookmarksOnly) {
   const q = document.getElementById("searchInput").value.trim().toLowerCase();
   const region = document.getElementById("regionSelect").value;
   const category = document.getElementById("categorySelect").value;
+  const subject = document.getElementById("subjectSelect").value;
   const myClassOnly = document.getElementById("myClassOnlyToggle").checked;
 
   const filtered = LESSONS.filter((l) => {
     if (region !== "All Regions" && l.region !== region) return false;
     if (category !== "All Categories" && l.category !== category) return false;
+    if (subject !== "All School Subjects" && l.schoolSubject !== subject) return false;
     if (bookmarksOnly && !state.bookmarked.includes(l.id)) return false;
     if (myClassOnly && l.recommendedClass !== state.learningClass) return false;
     if (!q) return true;
@@ -566,6 +633,7 @@ function renderLessonList(container, bookmarksOnly) {
       l.title.toLowerCase().includes(q) ||
       l.subtitle.toLowerCase().includes(q) ||
       l.origin.toLowerCase().includes(q) ||
+      l.schoolTopic.toLowerCase().includes(q) ||
       l.summary.toLowerCase().includes(q)
     );
   }).sort((a, b) => Number(b.recommendedClass === state.learningClass) - Number(a.recommendedClass === state.learningClass));
@@ -589,6 +657,7 @@ function renderLessonList(container, bookmarksOnly) {
     card.innerHTML = `
       <div class="badge-row">
         <span class="badge badge-region">${lesson.region}</span>
+        <span class="badge badge-subject">${lesson.schoolSubject}</span>
         <span class="badge badge-category">${lesson.category}</span>
         <span class="badge badge-time">${lesson.minutes} min read</span>
         ${lesson.recommendedClass === state.learningClass ? '<span class="badge badge-rec">Recommended for Your Class</span>' : ""}
@@ -614,18 +683,41 @@ function renderLessonList(container, bookmarksOnly) {
   });
 }
 
+function buildDiagramSvg(lesson) {
+  return `
+    <div class="diagram-box">
+      <div class="diagram-title">Visual School Topic: ${lesson.schoolTopic}</div>
+      <svg viewBox="0 0 360 110" width="100%" height="105" role="img" aria-label="${lesson.schoolTopic}">
+        <rect x="4" y="6" width="104" height="44" rx="8" fill="#ffffff" stroke="#b84a39" stroke-width="1.5"/>
+        <text x="56" y="32" text-anchor="middle" font-size="10" font-weight="700" fill="#1e2a3a">${lesson.schoolSubject}</text>
+        <line x1="108" y1="28" x2="128" y2="28" stroke="#c58b2a" stroke-width="2"/>
+        <rect x="128" y="6" width="104" height="44" rx="8" fill="#ffffff" stroke="#c58b2a" stroke-width="1.5"/>
+        <text x="180" y="32" text-anchor="middle" font-size="10" font-weight="700" fill="#1e2a3a">${lesson.region}</text>
+        <line x1="232" y1="28" x2="252" y2="28" stroke="#3d6b4f" stroke-width="2"/>
+        <rect x="252" y="6" width="104" height="44" rx="8" fill="#e8f2ec" stroke="#3d6b4f" stroke-width="1.5"/>
+        <text x="304" y="32" text-anchor="middle" font-size="10" font-weight="700" fill="#3d6b4f">${lesson.era.slice(0, 16)}</text>
+        <rect x="4" y="62" width="352" height="38" rx="8" fill="#f1e8d8" stroke="#ded2be"/>
+        <text x="180" y="85" text-anchor="middle" font-size="10" font-weight="600" fill="#22252a">${lesson.schoolTopic}</text>
+      </svg>
+    </div>
+  `;
+}
+
 function renderLessonReader(container, lessonId) {
   const lesson = LESSONS.find((l) => l.id === lessonId);
   if (!lesson) return;
 
   const done = state.completed.includes(lesson.id);
   const saved = state.bookmarked.includes(lesson.id);
+  let cardIdx = 0;
+  let flipped = false;
 
   const card = document.createElement("article");
   card.className = "reader-card";
   card.innerHTML = `
     <div class="btn-row" style="margin-bottom: 12px;">
       <button class="btn btn-secondary" id="backBtn">← Back</button>
+      <button class="btn btn-secondary" id="listenBtn">🔊 Listen</button>
       <button class="btn btn-secondary" id="bookmarkBtn">${saved ? "Bookmarked" : "Bookmark"}</button>
       <button class="btn btn-primary" id="completeBtn" ${done ? "disabled" : ""}>
         ${done ? "Completed (+50 XP)" : "Mark Complete (+50 XP)"}
@@ -634,7 +726,16 @@ function renderLessonReader(container, lessonId) {
     </div>
     <h2 class="section-heading" style="margin-bottom: 4px;">${lesson.title}</h2>
     <p class="reader-subtitle">${lesson.subtitle}</p>
-    <p class="lesson-meta">${lesson.region} • ${lesson.category} • ${lesson.origin} (${lesson.era})</p>
+    <p class="lesson-meta">${lesson.schoolSubject} • ${lesson.region} • ${lesson.origin} (${lesson.era})</p>
+    ${buildDiagramSvg(lesson)}
+    <div class="flashcard-box">
+      <div class="diagram-title" style="margin-bottom:4px;">Interactive School Flashcards (<span id="fcCount">1/${lesson.flashcards.length}</span>)</div>
+      <div class="flashcard-face" id="fcFace">${lesson.flashcards[0].front}</div>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="fcFlipBtn">Flip Card</button>
+        <button class="btn btn-secondary" id="fcNextBtn">Next Card →</button>
+      </div>
+    </div>
     ${lesson.sections
       .map(
         (s) => `
@@ -650,6 +751,32 @@ function renderLessonReader(container, lessonId) {
       <ul>${lesson.keyFacts.map((f) => `<li>${f}</li>`).join("")}</ul>
     </div>
   `;
+
+  card.querySelector("#backBtn").addEventListener("click", () => {
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    activeLessonId = null;
+    render();
+  });
+  card.querySelector("#listenBtn").addEventListener("click", () => {
+    if (!window.speechSynthesis) return;
+    window.speechSynthesis.cancel();
+    const text = `${lesson.title}. ${lesson.summary}. ` + lesson.sections.map((s) => `${s.heading}. ${s.body}`).join(" ");
+    window.speechSynthesis.speak(new SpeechSynthesisUtterance(text));
+  });
+  const refreshFc = () => {
+    const c = lesson.flashcards[cardIdx];
+    card.querySelector("#fcFace").textContent = flipped ? c.back : c.front;
+    card.querySelector("#fcCount").textContent = `${cardIdx + 1}/${lesson.flashcards.length}`;
+  };
+  card.querySelector("#fcFlipBtn").addEventListener("click", () => {
+    flipped = !flipped;
+    refreshFc();
+  });
+  card.querySelector("#fcNextBtn").addEventListener("click", () => {
+    cardIdx = (cardIdx + 1) % lesson.flashcards.length;
+    flipped = false;
+    refreshFc();
+  });
 
   card.querySelector("#backBtn").addEventListener("click", () => {
     activeLessonId = null;

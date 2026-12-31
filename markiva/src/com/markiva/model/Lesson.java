@@ -13,12 +13,15 @@ public class Lesson {
     private final HeritageRegion region;
     private final HeritageCategory category;
     private final LearningClass recommendedClass;
+    private final SchoolSubject schoolSubject;
+    private final String schoolTopicTitle;
     private final String era;
     private final String origin;
     private final int estimatedMinutes;
     private final String summary;
     private final List<LessonSection> sections;
     private final List<String> keyFacts;
+    private final List<Flashcard> flashcards;
 
     public Lesson(
             String id,
@@ -27,24 +30,30 @@ public class Lesson {
             HeritageRegion region,
             HeritageCategory category,
             LearningClass recommendedClass,
+            SchoolSubject schoolSubject,
+            String schoolTopicTitle,
             String era,
             String origin,
             int estimatedMinutes,
             String summary,
             List<LessonSection> sections,
-            List<String> keyFacts) {
+            List<String> keyFacts,
+            List<Flashcard> flashcards) {
         this.id = id;
         this.title = title;
         this.subtitle = subtitle;
         this.region = region;
         this.category = category;
         this.recommendedClass = recommendedClass;
+        this.schoolSubject = schoolSubject;
+        this.schoolTopicTitle = schoolTopicTitle;
         this.era = era;
         this.origin = origin;
         this.estimatedMinutes = estimatedMinutes;
         this.summary = summary;
         this.sections = Collections.unmodifiableList(sections);
         this.keyFacts = Collections.unmodifiableList(keyFacts);
+        this.flashcards = Collections.unmodifiableList(flashcards);
     }
 
     public String getId() {
@@ -69,6 +78,18 @@ public class Lesson {
 
     public LearningClass getRecommendedClass() {
         return recommendedClass;
+    }
+
+    public SchoolSubject getSchoolSubject() {
+        return schoolSubject;
+    }
+
+    public String getSchoolTopicTitle() {
+        return schoolTopicTitle;
+    }
+
+    public List<Flashcard> getFlashcards() {
+        return flashcards;
     }
 
     public String getEra() {
@@ -113,6 +134,27 @@ public class Lesson {
 
         public String getBody() {
             return body;
+        }
+    }
+
+    /**
+     * Interactive study flashcard pairing a school/heritage term with its visual/conceptual explanation.
+     */
+    public static class Flashcard {
+        private final String front;
+        private final String back;
+
+        public Flashcard(String front, String back) {
+            this.front = front;
+            this.back = back;
+        }
+
+        public String getFront() {
+            return front;
+        }
+
+        public String getBack() {
+            return back;
         }
     }
 }

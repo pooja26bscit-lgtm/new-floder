@@ -4,8 +4,10 @@ import com.markiva.model.HeritageCategory;
 import com.markiva.model.HeritageRegion;
 import com.markiva.model.LearningClass;
 import com.markiva.model.Lesson;
+import com.markiva.model.Lesson.Flashcard;
 import com.markiva.model.Lesson.LessonSection;
 import com.markiva.model.QuizQuestion;
+import com.markiva.model.SchoolSubject;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -42,6 +44,8 @@ public final class CurriculumRepository {
                 HeritageRegion.ASIA,
                 HeritageCategory.ARCHITECTURE,
                 LearningClass.HIGH,
+                SchoolSubject.GEOGRAPHY,
+                "Water Conservation & Groundwater Table",
                 "11th Century CE",
                 "Patan, Gujarat, India",
                 8,
@@ -61,6 +65,11 @@ public final class CurriculumRepository {
                         "Rani ki Vav was inscribed as a UNESCO World Heritage Site in 2014.",
                         "Built in the Maru-Gurjara architectural style using sandstone.",
                         "Features seven terraced levels reaching roughly 27 meters below ground."
+                ),
+                List.of(
+                        new Flashcard("Water Table", "The underground level where soil and rock are saturated with water—stepwells descend to reach it year-round."),
+                        new Flashcard("Passive Cooling", "Using thick stone walls and deep shade below ground to lower air temperature without electricity."),
+                        new Flashcard("Maru-Gurjara Style", "11th-century western Indian stone architecture combining symmetry, pillars, and sculptural friezes.")
                 )
         ));
 
@@ -71,6 +80,8 @@ public final class CurriculumRepository {
                 HeritageRegion.ASIA,
                 HeritageCategory.CRAFTS_TEXTILES,
                 LearningClass.MIDDLE,
+                SchoolSubject.SCIENCE_MATERIALS,
+                "Natural Polymers & Material Curing",
                 "15th Century – Present",
                 "Kyoto & Honshu, Japan",
                 6,
@@ -90,6 +101,11 @@ public final class CurriculumRepository {
                         "Uses natural urushi tree sap rather than synthetic glue in traditional practice.",
                         "Closely linked to the aesthetics of wabi-sabi and chanoyu.",
                         "Three classic styles include crack (hibi), piece-method (makienaoshi), and joint-call (yobitsugi)."
+                ),
+                List.of(
+                        new Flashcard("Urushi Polymer", "Natural tree sap that hardens via moisture-activated polymerization into a waterproof, food-safe resin."),
+                        new Flashcard("Wabi-Sabi", "Aesthetic principle appreciating natural aging, asymmetry, and repair."),
+                        new Flashcard("Mottainai", "Cultural value of respecting resources and avoiding unnecessary waste.")
                 )
         ));
 
@@ -100,6 +116,8 @@ public final class CurriculumRepository {
                 HeritageRegion.AFRICA,
                 HeritageCategory.LITERATURE_SCRIPTS,
                 LearningClass.COLLEGE,
+                SchoolSubject.HISTORY_CIVICS,
+                "Oral Historiography & Medieval Mali Empire",
                 "13th Century – Present",
                 "Mali, Senegal, Guinea & The Gambia",
                 7,
@@ -119,6 +137,11 @@ public final class CurriculumRepository {
                         "The Mandé Charter (Kouroukan Fouga) is preserved through griot oral transmission.",
                         "A traditional kora has 21 strings—11 played by the left hand and 10 by the right.",
                         "Griots historically acted as royal advisors and conflict mediators."
+                ),
+                List.of(
+                        new Flashcard("Jali / Griot", "West African oral historian, genealogist, poet, and diplomatic mediator."),
+                        new Flashcard("Kora Acoustics", "21-string calabash harp-lute whose gourd acts as a natural sound resonator."),
+                        new Flashcard("Kouroukan Fouga", "The 13th-century Mandé Charter outlining social laws and civic rights.")
                 )
         ));
 
@@ -129,6 +152,8 @@ public final class CurriculumRepository {
                 HeritageRegion.AMERICAS,
                 HeritageCategory.LITERATURE_SCRIPTS,
                 LearningClass.COLLEGE,
+                SchoolSubject.MATH_GEOMETRY,
+                "Base-10 Positional Number Systems",
                 "c. 1400 – 1532 CE (and earlier Wari precedents)",
                 "Cusco & Andean South America",
                 7,
@@ -148,6 +173,11 @@ public final class CurriculumRepository {
                         "Quipucamayocs ('keepers of the knots') managed imperial censuses and storehouses.",
                         "Made from spun cotton or alpaca and llama wool.",
                         "Used a base-10 positional system with distinct knot types."
+                ),
+                List.of(
+                        new Flashcard("Base-10 Place Value", "Higher knots on a cord represent 100s and 10s, while the lowest knot represents 1s—just like decimal digits."),
+                        new Flashcard("Quipucamayoc", "Trained Inca record-keeper who encoded census and tribute data in knotted cords."),
+                        new Flashcard("Figure-Eight Knot", "Used specifically to represent the digit 1 in the units position.")
                 )
         ));
 
@@ -158,6 +188,8 @@ public final class CurriculumRepository {
                 HeritageRegion.EUROPE,
                 HeritageCategory.ARCHITECTURE,
                 LearningClass.HIGH,
+                SchoolSubject.MATH_GEOMETRY,
+                "Geometric Tessellations & Plane Symmetry",
                 "13th – 14th Century CE",
                 "Granada, Spain",
                 8,
@@ -177,6 +209,11 @@ public final class CurriculumRepository {
                         "Built primarily under the Nasrid dynasty in the Emirate of Granada.",
                         "Famed for muqarnas (honeycomb) vaulting and carved stucco.",
                         "Inspired M. C. Escher's 20th-century studies of regular plane division."
+                ),
+                List.of(
+                        new Flashcard("Tessellation", "Covering a flat surface with repeating geometric tiles without gaps or overlaps."),
+                        new Flashcard("17 Symmetry Groups", "All mathematically possible 2D repeating patterns—rotations, reflections, and glide reflections."),
+                        new Flashcard("Muqarnas", "Three-dimensional honeycomb vaulting used in Islamic architecture.")
                 )
         ));
 
@@ -187,6 +224,8 @@ public final class CurriculumRepository {
                 HeritageRegion.MIDDLE_EAST,
                 HeritageCategory.CULINARY_TRADITIONS,
                 LearningClass.PRIMARY,
+                SchoolSubject.SCIENCE_MATERIALS,
+                "Food Preservation & Mediterranean Plants",
                 "Ancient – Present",
                 "Lebanon, Syria, Jordan & Palestine",
                 6,
@@ -206,6 +245,11 @@ public final class CurriculumRepository {
                         "Sumac provides bright citrus-like acidity without lemon juice.",
                         "Ancient olive trees in the Levant can live for over a thousand years.",
                         "Hospitality (karam) is a central cultural value expressed through shared food."
+                ),
+                List.of(
+                        new Flashcard("Fermentation", "Beneficial bacteria turn yogurt into tangy labneh and preserve vegetables naturally."),
+                        new Flashcard("Za'atar Blend", "Wild thyme + toasted sesame seeds + tangy sumac berries."),
+                        new Flashcard("Mediterranean Climate", "Hot, dry summers and mild, wet winters ideal for olive groves and herbs.")
                 )
         ));
 
@@ -216,6 +260,8 @@ public final class CurriculumRepository {
                 HeritageRegion.OCEANIA,
                 HeritageCategory.PERFORMING_ARTS,
                 LearningClass.MIDDLE,
+                SchoolSubject.ART_LITERATURE,
+                "Symbolism, Carving & Oral Storytelling",
                 "Pre-European – Present",
                 "Aotearoa (New Zealand)",
                 7,
@@ -235,6 +281,11 @@ public final class CurriculumRepository {
                         "Whakapapa traces interconnected lineage between people, ancestors, and the natural world.",
                         "Kapa haka combines vocal harmony, rhythmic movement, and storytelling.",
                         "Te Matatini is the premier national kapa haka festival in Aotearoa."
+                ),
+                List.of(
+                        new Flashcard("Whakapapa", "Genealogical framework connecting people, ancestors, and the natural environment."),
+                        new Flashcard("Wharenui", "Carved Māori meeting house symbolically structured like an ancestor's body."),
+                        new Flashcard("Kapa Haka", "Traditional Māori performing arts uniting song (waiata), poi, and posture dance.")
                 )
         ));
 
@@ -245,6 +296,8 @@ public final class CurriculumRepository {
                 HeritageRegion.AMERICAS,
                 HeritageCategory.FESTIVALS_RITUALS,
                 LearningClass.PRIMARY,
+                SchoolSubject.ART_LITERATURE,
+                "Cultural Symbolism & Folk Art",
                 "Pre-Hispanic Roots – Present",
                 "Mexico & Mesoamerica",
                 6,
@@ -264,6 +317,11 @@ public final class CurriculumRepository {
                         "Recognized by UNESCO as Intangible Cultural Heritage of Humanity in 2008.",
                         "Ofrendas traditionally include elements of earth, wind, fire, and water.",
                         "Cempasúchil comes from the Nahuatl word cempohualxochitl ('twenty flowers')."
+                ),
+                List.of(
+                        new Flashcard("Ofrenda", "Multi-tiered remembrance altar featuring photos, candles, water, and favorite foods."),
+                        new Flashcard("Cempasúchil", "Bright orange Mexican marigold whose scent and color symbolize guiding light."),
+                        new Flashcard("Syncretism", "Blending of Indigenous Mesoamerican beliefs and later European traditions.")
                 )
         ));
 
