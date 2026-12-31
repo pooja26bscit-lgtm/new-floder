@@ -523,6 +523,18 @@ function getFeaturedIndianBookmarkSvg() {
 }
 
 function renderHomePage(container) {
+  const introCard = document.createElement("section");
+  introCard.className = "ref-card";
+  introCard.innerHTML = `
+    <div class="ref-card-header" style="margin-bottom:6px;">
+      <h2 class="ref-card-title">What Is Culture &amp; Heritage?</h2>
+      <span class="ref-pill">Easy English</span>
+    </div>
+    <p class="ref-body-text" style="margin-bottom:6px;"><strong>Culture</strong> is how we live—our festivals, food, music, dances, and art.</p>
+    <p class="ref-body-text" style="margin-bottom:0;"><strong>Heritage</strong> is the special buildings, stories, and skills passed down from our elders to us.</p>
+  `;
+  container.appendChild(introCard);
+
   const scanCard = document.createElement("section");
   scanCard.className = "ref-card";
   scanCard.innerHTML = `
@@ -1037,6 +1049,10 @@ function renderLessonReader(container, lessonId) {
     <h2 class="section-heading" style="margin-bottom: 4px;">${lesson.title}</h2>
     <p class="reader-subtitle">${lesson.subtitle}</p>
     <p class="lesson-meta">${lesson.schoolSubject} • ${lesson.region} • ${lesson.origin} (${lesson.era})</p>
+    <div class="facts-box" style="margin-top:10px;">
+      <h4>In Simple Words</h4>
+      <p style="font-size:0.92rem;">${lesson.summary}</p>
+    </div>
     <div class="textbook-box">
       <div class="textbook-chapter">Textbook Companion: ${lesson.textbookChapter}</div>
       <p style="font-size:0.9rem;">${lesson.textbookExplanation}</p>

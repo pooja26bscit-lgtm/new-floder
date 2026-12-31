@@ -577,6 +577,11 @@ public class MarkivaFrame extends JFrame {
         sub.setFont(Theme.FONT_BODY);
         sub.setForeground(Theme.TEXT_MUTED);
 
+        JLabel easyExplain = new JLabel(
+                "<html><b>Culture</b> is how we live (food, festivals, dance, art). <b>Heritage</b> is the special buildings, stories, and skills passed down from our elders.</html>");
+        easyExplain.setFont(Theme.FONT_BODY);
+        easyExplain.setForeground(Color.BLACK);
+
         JPanel quickRow = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 0));
         quickRow.setOpaque(false);
         JButton scanBtn = Theme.primaryButton("Scan Heritage Bookmark");
@@ -600,6 +605,8 @@ public class MarkivaFrame extends JFrame {
         hero.add(welcome);
         hero.add(Box.createVerticalStrut(6));
         hero.add(sub);
+        hero.add(Box.createVerticalStrut(8));
+        hero.add(easyExplain);
         hero.add(Box.createVerticalStrut(14));
         hero.add(quickRow);
 
@@ -898,6 +905,11 @@ public class MarkivaFrame extends JFrame {
         articleCard.add(subtitle);
         articleCard.add(Box.createVerticalStrut(4));
         articleCard.add(meta);
+        articleCard.add(Box.createVerticalStrut(8));
+        JLabel simpleWords = new JLabel("<html><b>In Simple Words:</b> " + lesson.getSummary() + "</html>");
+        simpleWords.setFont(Theme.FONT_BODY);
+        simpleWords.setForeground(Color.BLACK);
+        articleCard.add(simpleWords);
         articleCard.add(Box.createVerticalStrut(12));
         articleCard.add(buildTextbookCompanionBox(lesson));
         articleCard.add(Box.createVerticalStrut(12));
